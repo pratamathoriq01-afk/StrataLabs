@@ -56,7 +56,7 @@ export interface MarginRecipePreset {
 export const DEMO_BRAND = {
   name: "Kedai Nusantara",
   suiteName: "ServeCore Suite v4.2",
-  city: "Malang — Mode Simulasi",
+  city: "Malang · Mode Simulasi",
   hours: "Buka 24 Jam (Mode Demo)",
   rating: "4.9",
   reviews: "240+ ulasan simulasi",

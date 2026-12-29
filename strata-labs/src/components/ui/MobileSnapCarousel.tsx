@@ -136,7 +136,7 @@ export function MobileSnapCarousel({
                 className={cn(
                   "h-2 rounded-full transition-all duration-200 cursor-pointer",
                   active
-                    ? "w-6 bg-[#141416]"
+                    ? "w-6 bg-indigo-600"
                     : "w-2 bg-[#CFCFD9] hover:bg-[#9B9BA8]"
                 )}
               />
@@ -145,7 +145,7 @@ export function MobileSnapCarousel({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] font-semibold tabular-nums text-[#64646E]">
+          <span className="font-sans text-[11px] font-semibold tabular-nums text-[#64646E]">
             {activeIndex + 1} / {itemCount}
           </span>
           <div className="flex items-center gap-1">
@@ -154,7 +154,7 @@ export function MobileSnapCarousel({
               onClick={() => scrollToSlide(activeIndex - 1)}
               disabled={activeIndex === 0}
               aria-label="Sebelumnya"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E6EC] bg-white text-[#141416] transition-colors hover:border-[#141416] disabled:opacity-35 cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#E5E6EC] bg-white text-[#18181B] transition-colors hover:border-indigo-400 disabled:opacity-35 cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -163,7 +163,7 @@ export function MobileSnapCarousel({
               onClick={() => scrollToSlide(activeIndex + 1)}
               disabled={activeIndex >= itemCount - 1}
               aria-label="Selanjutnya"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E6EC] bg-white text-[#141416] transition-colors hover:border-[#141416] disabled:opacity-35 cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#E5E6EC] bg-white text-[#18181B] transition-colors hover:border-indigo-400 disabled:opacity-35 cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

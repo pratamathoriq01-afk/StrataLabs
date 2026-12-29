@@ -1,20 +1,9 @@
 "use client";
 
 import { Suspense, useRef, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Minus,
-  Calculator,
-  LineChart,
-  UtensilsCrossed,
-  ReceiptText,
-} from "lucide-react";
+import { ArrowRight, Check, Minus } from "lucide-react";
 import { SERVICE_FORMATS, SITE_CONFIG } from "@/data/config";
-import { PROJECTS, type ProjectSlug } from "@/data/projects";
 import { Navbar } from "@/components/sections/Navbar";
 import { HeroEngineShowcase } from "@/components/sections/HeroEngineShowcase";
 import { ProcessStepsInteractive } from "@/components/sections/ProcessStepsInteractive";
@@ -33,32 +22,6 @@ import { BorderBeam } from "@/components/magicui/BorderBeam";
 import { EcosystemBeam } from "@/components/magicui/EcosystemBeam";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
-
-function EcosystemIcon({ slug }: { slug: ProjectSlug }) {
-  switch (slug) {
-    case "marginlab":
-      return <Calculator className="h-5 w-5 text-emerald-700" />;
-    case "equilens":
-      return <LineChart className="h-5 w-5 text-indigo-700" />;
-    case "menu-digital":
-      return <UtensilsCrossed className="h-5 w-5 text-amber-700" />;
-    case "kasir-pos":
-      return <ReceiptText className="h-5 w-5 text-sky-700" />;
-  }
-}
-
-function ecosystemIconSurface(slug: ProjectSlug) {
-  switch (slug) {
-    case "marginlab":
-      return "border-emerald-100 bg-emerald-50/80";
-    case "equilens":
-      return "border-indigo-100 bg-indigo-50/80";
-    case "menu-digital":
-      return "border-amber-100 bg-amber-50/80";
-    case "kasir-pos":
-      return "border-sky-100 bg-sky-50/80";
-  }
-}
 
 export function StudioSiteClient() {
   const { t, c } = useLanguage();
@@ -91,15 +54,15 @@ export function StudioSiteClient() {
   };
 
   const saasCard = (
-    <div className="flex h-full min-w-0 flex-col justify-between rounded-[24px] border border-[#E8E8EC] bg-white p-5 sm:p-6">
+    <div className="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[#E6E7EE] bg-white p-5 sm:p-6">
       <div>
         <p className="text-xs font-semibold text-[#64646E]">
           {t.sections.saasEyebrow}
         </p>
-        <h3 className="mt-1.5 text-lg font-bold tracking-[-0.02em] text-[#141416]">
+        <h3 className="mt-1.5 text-lg font-bold tracking-[-0.02em] text-[#18181B]">
           {t.sections.saasTitle}
         </h3>
-        <p className="mt-1 font-mono text-xs text-[#52525C]">
+        <p className="mt-1 font-sans text-xs font-semibold tabular-nums text-[#52525C]">
           {c.ownership.saasPrice}
         </p>
         <p className="mt-0.5 text-[11px] text-[#7E7E8A]">
@@ -119,20 +82,20 @@ export function StudioSiteClient() {
   );
 
   const strataCard = (
-    <div className="relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-[24px] border border-[#DCE0F7] bg-gradient-to-b from-[#F5F6FF] via-white to-white p-5 shadow-[0_14px_40px_rgba(79,70,229,0.08)] sm:p-6">
+    <div className="relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#D4D8FA] bg-gradient-to-b from-[#F5F6FF] via-white to-white p-5 shadow-[0_14px_40px_rgba(79,70,229,0.08)] sm:p-6">
       <BorderBeam duration={11} colorFrom="#6366F1" colorTo="#10B981" />
       <div className="relative z-10">
-        <span className="inline-flex rounded-full bg-indigo-100/80 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
+        <span className="inline-flex rounded-lg bg-indigo-100/80 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
           {t.sections.oneTimeBadge}
         </span>
-        <h3 className="mt-3 text-lg font-bold tracking-[-0.02em] text-[#141416]">
+        <h3 className="mt-3 text-lg font-bold tracking-[-0.02em] text-[#18181B]">
           {t.sections.oneTimeTitle}
         </h3>
-        <p className="mt-1 font-mono text-xs font-semibold text-indigo-700">
+        <p className="mt-1 font-sans text-xs font-semibold tabular-nums text-indigo-700">
           {t.sections.oneTimeSub}
         </p>
 
-        <ul className="mt-5 space-y-3 border-t border-[#E8EAF6] pt-5 text-sm leading-[1.55] text-[#141416]">
+        <ul className="mt-5 space-y-3 border-t border-[#E8EAF6] pt-5 text-sm leading-[1.55] text-[#18181B]">
           {c.ownership.strataBullets.map((line) => (
             <li key={line} className="flex items-start gap-2.5">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
@@ -145,7 +108,7 @@ export function StudioSiteClient() {
       <div className="relative z-10 mt-6">
         <a
           href="#brief"
-          className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full bg-[#141416] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#2A2A30]"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(79,70,229,0.2)] transition-colors hover:bg-indigo-700"
         >
           {t.sections.oneTimeCta}
           <ArrowRight className="h-3.5 w-3.5" />
@@ -155,35 +118,35 @@ export function StudioSiteClient() {
   );
 
   return (
-    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#F9F9FB] text-[#141416]">
+    <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#F9F9FB] text-[#18181B]">
       <Navbar />
 
       <main className="w-full min-w-0">
-        {/* BAB 1: HERO TENANG & INTERACTIVE 4-DEMO SHOWCASE */}
-        <section className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-14 sm:pb-16 lg:px-8 lg:pt-20 lg:pb-20">
+        {/* BAB 1: CLEAN ENTERPRISE HERO (Full Above-the-Fold Framing, Zero Sliced Showcase) */}
+        <section className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-14 sm:pb-16 lg:px-8 lg:pt-20 lg:pb-24">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <BlurFade className="min-w-0 lg:col-span-7">
               <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
                 {t.hero.badge}
               </p>
 
-              <h1 className="mt-3 text-balance text-[clamp(1.85rem,4.3vw,3.35rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#141416] sm:mt-4">
+              <h1 className="mt-3 text-balance text-[clamp(1.85rem,4.1vw,3.15rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B] sm:mt-4">
                 {t.hero.headline}
               </h1>
 
-              <p className="mt-4 max-w-xl text-pretty text-sm leading-[1.65] text-[#52525C] sm:mt-5 sm:text-[17px]">
+              <p className="mt-4 max-w-xl text-pretty text-sm leading-[1.7] text-[#52525C] sm:mt-5 sm:text-[17px]">
                 {t.hero.subBeforeName}{" "}
-                <strong className="font-semibold text-[#141416]">
+                <strong className="font-semibold text-[#18181B]">
                   {SITE_CONFIG.FOUNDER_NAME}
                 </strong>{" "}
                 {t.hero.subMiddle}{" "}
-                <strong className="font-semibold text-[#141416]">
+                <strong className="font-semibold text-[#18181B]">
                   {t.hero.subBold}
                 </strong>
               </p>
 
               {/* Compact Founder Strip on Mobile (< lg) */}
-              <div className="mt-5 flex min-w-0 items-center gap-3 rounded-2xl border border-[#E8E8EC] bg-white p-3 shadow-2xs lg:hidden">
+              <div className="mt-5 flex min-w-0 items-center gap-3 rounded-2xl border border-[#E6E7EE] bg-white p-3 shadow-2xs lg:hidden">
                 <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#ECECF2] bg-[#F3F4F8]">
                   <Image
                     src={SITE_CONFIG.FOUNDER_IMAGE}
@@ -195,7 +158,7 @@ export function StudioSiteClient() {
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold tracking-[-0.01em] text-[#141416]">
+                  <p className="truncate text-sm font-bold tracking-[-0.01em] text-[#18181B]">
                     {SITE_CONFIG.FOUNDER_NAME}
                   </p>
                   <p className="truncate text-xs text-[#64646E]">
@@ -208,14 +171,14 @@ export function StudioSiteClient() {
               <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <a
                   href="#ekosistem"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#141416] px-4 py-3 text-xs font-semibold text-white transition-all hover:bg-[#2A2A30] sm:px-6 sm:text-sm"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-3 text-xs font-semibold text-white shadow-[0_8px_22px_rgba(79,70,229,0.22)] transition-all hover:bg-indigo-700 sm:px-6 sm:text-sm"
                 >
                   <span className="truncate">{t.hero.ctaDemos}</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </a>
                 <a
                   href="#brief"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[#DDDDE4] bg-white px-4 py-3 text-xs font-semibold text-[#141416] transition-colors hover:border-[#141416] sm:px-6 sm:text-sm"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-[#DCE0EC] bg-white px-4 py-3 text-xs font-semibold text-indigo-700 transition-colors hover:border-indigo-300 hover:bg-[#F5F6FF] sm:px-6 sm:text-sm"
                 >
                   <span className="truncate">{t.hero.ctaDiscuss}</span>
                 </a>
@@ -230,132 +193,36 @@ export function StudioSiteClient() {
               <FounderAvatar variant="portrait" priority />
             </BlurFade>
           </div>
-
-          {/* Interactive 4-Tab Frosted Glass Showcase */}
-          <BlurFade delay={0.12} className="mt-8 min-w-0 sm:mt-14 lg:mt-16">
-            <HeroEngineShowcase />
-          </BlurFade>
         </section>
 
-        {/* BAB 2: EMPAT SISTEM BISNIS & ARSITEKTUR TERINTEGRASI */}
+        {/* BAB 2: FLAGSHIP INTERACTIVE 4-SYSTEM SHOWCASE (Single Unified Showcase, Zero Duplication!) */}
         <section
           id="ekosistem"
-          className="scroll-mt-20 border-y border-[#EAEBF0] bg-white"
+          className="scroll-mt-24 border-t border-[#EAEBF0] bg-white"
         >
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
             <BlurFade className="max-w-2xl">
               <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
                 {t.sections.ecosystemEyebrow}
               </p>
-              <h2 className="mt-2 text-balance text-[clamp(1.5rem,2.8vw,2.35rem)] font-extrabold leading-[1.14] tracking-[-0.035em] text-[#141416]">
+              <h2 className="mt-2 text-balance text-[clamp(1.5rem,2.8vw,2.25rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B]">
                 {t.sections.ecosystemTitle}
               </h2>
-              <p className="mt-3 text-pretty text-sm leading-[1.65] text-[#52525C] sm:text-base">
+              <p className="mt-3 text-pretty text-sm leading-[1.68] text-[#52525C] sm:text-base">
                 {t.sections.ecosystemSub}
               </p>
             </BlurFade>
 
-            {/* Full-Width Carousel on Mobile (100% width per slide, zero sliced cards!), 2x2 Grid on Desktop */}
-            <MobileSnapCarousel
-              itemCount={PROJECTS.length}
-              gridFrom="md"
-              desktopGridClassName="md:grid-cols-2 md:gap-6"
-              className="mt-7 sm:mt-10"
-              ariaLabel={t.sections.ecosystemTitle}
-            >
-              {PROJECTS.map((project) => {
-                const locProj = c.projects[project.slug];
-                const locStat = c.showcase.stats[project.slug];
-                return (
-                  <article
-                    key={project.slug}
-                    className="group flex h-full min-w-0 flex-col justify-between rounded-[24px] border border-[#E8E8EC] bg-[#FAFAFC]/60 p-5 transition-all hover:border-[#C8CAD6] hover:bg-white hover:shadow-[0_14px_38px_rgba(20,20,22,0.06)] sm:p-6"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex min-w-0 items-center gap-3">
-                          <span
-                            className={cn(
-                              "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border",
-                              ecosystemIconSurface(project.slug)
-                            )}
-                          >
-                            <EcosystemIcon slug={project.slug} />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-[11px] font-semibold text-[#64646E]">
-                              {project.number} · {project.category}
-                            </p>
-                            <h3 className="truncate text-lg font-bold tracking-[-0.025em] text-[#141416] sm:text-xl">
-                              {project.title}
-                            </h3>
-                          </div>
-                        </div>
-                        <span className="shrink-0 rounded-full border border-[#E8E8EE] bg-white px-2.5 py-1 font-mono text-[10px] font-semibold text-[#52525C]">
-                          {project.shortTag}
-                        </span>
-                      </div>
+            <BlurFade delay={0.08} className="mt-7 min-w-0 sm:mt-10">
+              <HeroEngineShowcase />
+            </BlurFade>
+          </div>
+        </section>
 
-                      <p className="mt-4 text-pretty text-sm leading-[1.6] text-[#52525C]">
-                        {locProj.tagline}
-                      </p>
-
-                      {/* 2 Proof Metrics (Full text, zero awkward truncation!) */}
-                      <div className="mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-[#ECECF2] bg-white p-3.5">
-                        <div className="min-w-0">
-                          <p className="text-[11px] text-[#64646E]">
-                            {locStat.stat1Label}
-                          </p>
-                          <p className="mt-1 font-mono text-xs font-bold text-[#141416] sm:text-sm">
-                            {project.metrics[0]?.value}
-                          </p>
-                        </div>
-                        <div className="min-w-0 border-l border-[#EFEFF5] pl-3">
-                          <p className="text-[11px] text-[#64646E]">
-                            {locStat.stat2Label}
-                          </p>
-                          <p className="mt-1 font-mono text-xs font-bold text-emerald-700 sm:text-sm">
-                            {locStat.stat2Text}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Clean 1-Row Action Pair */}
-                    <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-[#EFEFF5] pt-4 sm:flex sm:items-center">
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-[#E2E2E8] bg-white px-3.5 py-2 text-xs font-semibold text-[#141416] transition-colors hover:border-[#141416] sm:px-4"
-                      >
-                        {t.sections.caseStudyBtn}
-                      </Link>
-                      {project.isInternalDemo ? (
-                        <Link
-                          href={project.liveUrl}
-                          className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-full bg-[#141416] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2A2A30] sm:px-4"
-                        >
-                          {t.sections.openDemoBtn}
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      ) : (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-full bg-[#141416] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2A2A30] sm:px-4"
-                        >
-                          {t.sections.openDemoBtn}
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </MobileSnapCarousel>
-
-            {/* Connected Architecture Flow */}
-            <BlurFade delay={0.08} className="mt-10 min-w-0 sm:mt-14">
+        {/* BAB 2B: FULL-BLEED SOFT LAVENDER ARCHITECTURE BAND (Mekari Surface Alternation, Zero Nested White Card) */}
+        <section className="border-y border-[#E6E4F8] bg-[#F4F3FF]/75">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+            <BlurFade className="min-w-0">
               <EcosystemBeam />
             </BlurFade>
           </div>
@@ -364,7 +231,7 @@ export function StudioSiteClient() {
         {/* BAB 3: BAYAR SEKALI VS SAAS (SWIPEABLE DI HP) + KALKULATOR HEMAT */}
         <section
           id="kepemilikan"
-          className="scroll-mt-20 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
+          className="scroll-mt-24 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
         >
           {/* Mobile Swipeable 2-Tab Comparison (< lg) */}
           <div className="min-w-0 lg:hidden">
@@ -377,7 +244,7 @@ export function StudioSiteClient() {
                 className="h-10 w-10 shrink-0 rounded-xl object-contain"
               />
               <div className="min-w-0">
-                <h2 className="text-balance text-[clamp(1.45rem,2.8vw,2.35rem)] font-extrabold leading-[1.14] tracking-[-0.035em] text-[#141416]">
+                <h2 className="text-balance text-[clamp(1.45rem,2.8vw,2.25rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B]">
                   {t.sections.ownershipTitle}
                 </h2>
                 <p className="mt-2 text-pretty text-xs leading-[1.65] text-[#52525C] sm:text-sm">
@@ -393,8 +260,8 @@ export function StudioSiteClient() {
                 className={cn(
                   "min-h-[42px] rounded-xl px-3 py-2 text-xs font-bold transition-all cursor-pointer",
                   mobileOwnershipTab === "strata"
-                    ? "bg-[#141416] text-white shadow-xs"
-                    : "text-[#52525C]"
+                    ? "bg-indigo-600 text-white shadow-xs"
+                    : "text-[#52525C] hover:text-[#18181B]"
                 )}
               >
                 {c.ownership.tabStrata}
@@ -405,8 +272,8 @@ export function StudioSiteClient() {
                 className={cn(
                   "min-h-[42px] rounded-xl px-3 py-2 text-xs font-bold transition-all cursor-pointer",
                   mobileOwnershipTab === "saas"
-                    ? "bg-[#141416] text-white shadow-xs"
-                    : "text-[#52525C]"
+                    ? "bg-indigo-600 text-white shadow-xs"
+                    : "text-[#52525C] hover:text-[#18181B]"
                 )}
               >
                 {c.ownership.tabSaas}
@@ -437,46 +304,45 @@ export function StudioSiteClient() {
                     className={cn(
                       "h-2 rounded-full transition-all cursor-pointer",
                       mobileOwnershipTab === tabKey
-                        ? "w-6 bg-[#141416]"
+                        ? "w-6 bg-indigo-600"
                         : "w-2 bg-[#CFCFD9]"
                     )}
                   />
                 ))}
               </div>
-              <span className="font-mono text-[11px] font-semibold tabular-nums text-[#64646E]">
+              <span className="font-sans text-[11px] font-semibold tabular-nums text-[#64646E]">
                 {mobileOwnershipTab === "strata" ? "1 / 2" : "2 / 2"}
               </span>
             </div>
           </div>
 
-          {/* Desktop 3-Column Comparison (lg+) */}
-          <div className="hidden items-stretch gap-6 lg:grid lg:grid-cols-12">
-            <BlurFade className="flex min-w-0 flex-col justify-between lg:col-span-4 lg:pr-4">
-              <div>
-                <Image
-                  src="/images/stratalab-mark.png"
-                  alt={SITE_CONFIG.STUDIO_NAME}
-                  width={42}
-                  height={42}
-                  className="h-10 w-10 rounded-xl object-contain"
-                />
-                <h2 className="mt-5 text-balance text-[clamp(1.5rem,2.8vw,2.35rem)] font-extrabold leading-[1.14] tracking-[-0.035em] text-[#141416]">
-                  {t.sections.ownershipTitle}
-                </h2>
-                <p className="mt-3 text-pretty text-sm leading-[1.65] text-[#52525C]">
-                  {t.sections.ownershipSub}
-                </p>
-              </div>
-              <p className="mt-6 text-xs font-medium text-[#64646E]">
+          {/* Desktop 3-Column Comparison (lg+) — Zero 140px Dead Space */}
+          <div className="hidden items-start gap-6 lg:grid lg:grid-cols-12">
+            <BlurFade className="min-w-0 lg:col-span-4 lg:pr-4 lg:pt-2">
+              <Image
+                src="/images/stratalab-mark.png"
+                alt={SITE_CONFIG.STUDIO_NAME}
+                width={42}
+                height={42}
+                className="h-10 w-10 rounded-xl object-contain"
+              />
+              <h2 className="mt-5 text-balance text-[clamp(1.5rem,2.6vw,2.15rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B]">
+                {t.sections.ownershipTitle}
+              </h2>
+              <p className="mt-3 text-pretty text-sm leading-[1.68] text-[#52525C]">
+                {t.sections.ownershipSub}
+              </p>
+              <p className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#E4E6F2] bg-white px-3.5 py-2 text-xs font-semibold text-indigo-700">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
                 {t.sections.ownershipNote}
               </p>
             </BlurFade>
 
-            <BlurFade delay={0.07} className="min-w-0 lg:col-span-4">
+            <BlurFade delay={0.07} className="h-full min-w-0 lg:col-span-4">
               {saasCard}
             </BlurFade>
 
-            <BlurFade delay={0.12} className="min-w-0 lg:col-span-4">
+            <BlurFade delay={0.12} className="h-full min-w-0 lg:col-span-4">
               {strataCard}
             </BlurFade>
           </div>
@@ -487,9 +353,9 @@ export function StudioSiteClient() {
           </BlurFade>
 
           {/* BAB 4: EMPAT FORMAT LAYANAN (100% FULL-WIDTH PER SLIDE ON MOBILE) */}
-          <div id="layanan" className="scroll-mt-20 mt-12 sm:mt-16">
+          <div id="layanan" className="scroll-mt-24 mt-14 sm:mt-16">
             <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
-              <h3 className="text-lg font-extrabold tracking-[-0.025em] text-[#141416] sm:text-xl">
+              <h3 className="text-lg font-extrabold tracking-[-0.02em] text-[#18181B] sm:text-xl">
                 {t.sections.formatsHeading}
               </h3>
               <p className="text-xs text-[#64646E]">{t.sections.formatsNote}</p>
@@ -507,25 +373,25 @@ export function StudioSiteClient() {
                   <a
                     key={fmt.id}
                     href={`?format=${encodeURIComponent(fmt.title)}#brief`}
-                    className="group flex h-full min-w-0 flex-col justify-between rounded-[22px] border border-[#E8E8EC] bg-white p-5 transition-all hover:border-[#141416] hover:shadow-sm"
+                    className="group flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[#E6E7EE] bg-white p-5 transition-all hover:border-indigo-300 hover:shadow-[0_10px_28px_rgba(79,70,229,0.07)]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-semibold text-indigo-600">
+                        <span className="font-sans text-xs font-bold tabular-nums text-indigo-600">
                           {fmt.number}
                         </span>
-                        <span className="rounded-full bg-[#F4F5F8] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#52525C]">
+                        <span className="rounded-lg bg-[#F4F5FA] px-2.5 py-0.5 text-[11px] font-medium text-[#52525C]">
                           {locFmt.duration}
                         </span>
                       </div>
-                      <h4 className="mt-3.5 text-[15px] font-bold tracking-[-0.02em] text-[#141416]">
+                      <h4 className="mt-3.5 text-[15px] font-bold tracking-[-0.015em] text-[#18181B]">
                         {locFmt.title}
                       </h4>
                       <p className="mt-2 text-pretty text-xs leading-[1.65] text-[#52525C]">
                         {locFmt.description}
                       </p>
                     </div>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#141416] group-hover:underline">
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 group-hover:underline">
                       {t.sections.chooseFormat}
                       <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                     </span>
@@ -539,7 +405,7 @@ export function StudioSiteClient() {
         {/* BAB 5: ALUR KERJA 4 TAHAP (SWIPEABLE + STEPPER) */}
         <section
           id="alur"
-          className="scroll-mt-20 border-y border-[#EAEBF0] bg-white"
+          className="scroll-mt-24 border-y border-[#EAEBF0] bg-white"
         >
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
             <BlurFade className="min-w-0">
@@ -551,17 +417,17 @@ export function StudioSiteClient() {
         {/* BAB 6: FAQ RINGKAS + INLINE PROMPT AI */}
         <section
           id="faq"
-          className="scroll-mt-20 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
+          className="scroll-mt-24 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
         >
           <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
             <BlurFade className="min-w-0 lg:col-span-4">
               <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
                 {t.sections.faqEyebrow}
               </p>
-              <h2 className="mt-2 text-balance text-[clamp(1.5rem,2.8vw,2.35rem)] font-extrabold leading-[1.14] tracking-[-0.035em] text-[#141416]">
+              <h2 className="mt-2 text-balance text-[clamp(1.5rem,2.8vw,2.25rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B]">
                 {t.sections.faqTitle}
               </h2>
-              <p className="mt-3 text-pretty text-sm leading-[1.65] text-[#52525C]">
+              <p className="mt-3 text-pretty text-sm leading-[1.68] text-[#52525C]">
                 {t.sections.faqSub}
               </p>
               <StrataAiFaqBanner />
@@ -576,12 +442,12 @@ export function StudioSiteClient() {
         {/* BAB 7: PROJECT BRIEF FORM KE WHATSAPP */}
         <section
           id="brief"
-          className="scroll-mt-20 mx-auto max-w-6xl px-4 pt-2 pb-16 sm:px-6 sm:pt-4 sm:pb-20 lg:px-8 lg:pb-28"
+          className="scroll-mt-24 mx-auto max-w-6xl px-4 pt-2 pb-16 sm:px-6 sm:pt-4 sm:pb-20 lg:px-8 lg:pb-24"
         >
           <BlurFade className="min-w-0">
             <Suspense
               fallback={
-                <div className="h-[420px] rounded-[32px] border border-[#E8E8EC] bg-white" />
+                <div className="h-[420px] rounded-3xl border border-[#E6E7EE] bg-white" />
               }
             >
               <BriefFormWA />

@@ -18,60 +18,61 @@ export function EquiLensPreview({ expanded = false }: { expanded?: boolean }) {
     <div
       ref={ref}
       className={cn(
-        "relative overflow-hidden rounded-[18px] border border-[#E6E8F7] bg-gradient-to-br from-[#F1F3FF] via-[#F7F8FD] to-[#EEF4FF] p-4",
-        expanded && "p-6 md:p-7"
+        "relative overflow-hidden rounded-2xl border border-[#E4E7F7] bg-gradient-to-br from-[#F4F5FF] via-[#F9FAFE] to-[#EFF4FF] p-3.5",
+        expanded && "p-4 sm:p-6"
       )}
     >
       <div className="rounded-xl border border-white/90 bg-white/95 p-3.5 shadow-[0_6px_24px_rgba(79,70,229,0.06)] backdrop-blur-sm">
-        <div className="flex items-center justify-between border-b border-[#F1F1F4] pb-2.5">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64646E]">
+        <div className="flex items-center justify-between gap-2 border-b border-[#F1F1F5] pb-2.5">
+          <span className="truncate text-[11px] font-semibold text-[#52525C]">
             30 Indikator Fundamental · IDX
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-indigo-700">
+          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-indigo-50 px-2.5 py-0.5 font-sans text-[11px] font-semibold tabular-nums text-indigo-700">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
             841+ Emiten
           </span>
         </div>
 
-        <div className="mt-2.5 divide-y divide-[#F4F4F7]">
+        {/* Strict Grid Rows — Zero Mobile Collision on 390px! */}
+        <div className="mt-2 divide-y divide-[#F4F4F7]">
           {TICKERS.map((t, i) => (
             <motion.div
               key={t.code}
               initial={{ opacity: 0, x: -6 }}
               animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -6 }}
               transition={{ duration: 0.45, delay: i * 0.1 }}
-              className="flex items-center justify-between py-2 text-xs"
+              className="grid grid-cols-[48px_1fr_auto] items-center gap-2 py-2 text-xs sm:grid-cols-[54px_1fr_auto_auto] sm:gap-3"
             >
-              <div className="flex items-center gap-2">
-                <span className="font-mono font-bold text-[#141416]">
-                  {t.code}
-                </span>
-                <span className="text-[11px] text-[#64646E]">{t.metric}</span>
-              </div>
-              <div className="flex items-center gap-2.5 font-mono">
-                <span className="text-[#141416]">{t.val}</span>
-                <span
-                  className={cn(
-                    "rounded-md px-1.5 py-0.5 text-[10px] font-semibold",
-                    t.up
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "bg-rose-50 text-rose-600"
-                  )}
-                >
-                  {t.delta}
-                </span>
-              </div>
+              <span className="font-sans font-bold tracking-tight text-[#18181B]">
+                {t.code}
+              </span>
+              <span className="hidden truncate text-[11px] text-[#64646E] sm:inline">
+                {t.metric}
+              </span>
+              <span className="text-right font-sans text-xs font-medium tabular-nums text-[#18181B] whitespace-nowrap sm:text-left">
+                {t.val}
+              </span>
+              <span
+                className={cn(
+                  "shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-center font-sans text-[10px] font-semibold tabular-nums",
+                  t.up
+                    ? "bg-emerald-50 text-emerald-700"
+                    : "bg-rose-50 text-rose-600"
+                )}
+              >
+                {t.delta}
+              </span>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-2.5 flex items-center justify-between rounded-lg bg-[#F7F8FC] px-3 py-2">
-          <span className="font-mono text-[10px] text-[#64646E]">
+        <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg bg-[#F7F8FC] px-3 py-2">
+          <span className="truncate text-[10px] font-medium text-[#64646E]">
             TV · YF · GF · Supabase 4-Tier
           </span>
           <svg
             viewBox="0 0 88 22"
-            className="h-5 w-20 overflow-visible"
+            className="h-5 w-20 shrink-0 overflow-visible"
             aria-hidden="true"
           >
             <motion.path
@@ -89,12 +90,12 @@ export function EquiLensPreview({ expanded = false }: { expanded?: boolean }) {
         </div>
 
         {expanded && (
-          <div className="mt-3 flex flex-wrap gap-1.5 font-mono text-[10px] text-[#64646E]">
-            {["Altman Z-Score", "Margin of Safety", "88 Pro Chart", "Demo Rp 100M"].map(
+          <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-medium text-[#52525C]">
+            {["Altman Z-Score", "Margin of Safety", "Chart Live", "Demo Rp 100M"].map(
               (chip) => (
                 <span
                   key={chip}
-                  className="rounded-md border border-[#E8E8EC] bg-white px-2 py-0.5"
+                  className="whitespace-nowrap rounded-md border border-[#E8E8EC] bg-white px-2 py-0.5"
                 >
                   {chip}
                 </span>

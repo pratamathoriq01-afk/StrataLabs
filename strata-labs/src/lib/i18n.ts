@@ -109,7 +109,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       headline: "Sistem bisnis, dashboard profit, dan AI custom milik perusahaan Anda",
       subBeforeName: "Bersama",
       subMiddle:
-        "di Strata Labs, kelola HPP SAK EMKM, kasir POS realtime, menu digital QRIS, hingga laporan PSAK 118 dalam satu sistem terpadu.",
+        "di Strata Labs, kelola HPP SAK EMKM, kasir POS realtime, menu digital QRIS, hingga laporan laba rugi otomatis dalam satu sistem terpadu.",
       subBold: "Bayar sekali di awal tanpa biaya langganan bulanan.",
       ctaDemos: "Lihat 4 sistem live",
       ctaDiscuss: "Diskusi proyek",
@@ -127,7 +127,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       beamEyebrow: "Arsitektur terintegrasi",
       beamTitle: "Satu aliran data dari pesanan pelanggan hingga laba bersih",
       beamSub:
-        "Menu Digital AI, kalkulator HPP MarginLab, dan ServeCore POS terhubung otomatis untuk menyusun laporan PSAK 118 serta rekomendasi AI Copilot.",
+        "Menu Digital AI, kalkulator HPP MarginLab, dan ServeCore POS terhubung otomatis untuk menyusun laporan laba rugi serta rekomendasi AI Copilot.",
       ownershipTitle: "Bayar sekali, miliki sepenuhnya sebagai aset bisnis",
       ownershipSub:
         "Hentikan biaya sewa software per outlet yang terus bertambah setiap tahun. Bangun sistem yang mengikuti SOP usaha dan menjadi milik Anda sepenuhnya.",
@@ -148,7 +148,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       briefBadge: "Diskusi proyek · Respon cepat",
       briefTitle: "Siap membangun sistem untuk bisnis Anda?",
       briefSub:
-        "Isi brief singkat di samping agar pesan Anda otomatis tersusun rapi ke WhatsApp Thoriq untuk sesi bedah alur gratis selama 15 menit.",
+        "Isi brief singkat berikut agar pesan Anda otomatis tersusun rapi ke WhatsApp Thoriq untuk sesi bedah alur gratis selama 15 menit.",
       briefSubmit: "Kirim brief via WhatsApp",
       backToBio: "Kembali ke Link Bio",
       aiLauncher: "Tanya AI Strata Labs",
@@ -180,7 +180,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       headline: "Business systems, profit dashboards, and custom AI owned by your company",
       subBeforeName: "With",
       subMiddle:
-        "at Strata Labs, streamline SAK EMKM costing, realtime POS, QRIS digital menus, and PSAK 118 reports in one connected system.",
+        "at Strata Labs, streamline SAK EMKM costing, realtime POS, QRIS digital menus, and automated profit reports in one connected system.",
       subBold: "Pay once upfront with zero monthly software license fees.",
       ctaDemos: "Explore 4 live systems",
       ctaDiscuss: "Discuss a project",
@@ -198,7 +198,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       beamEyebrow: "Connected architecture",
       beamTitle: "One seamless data flow from customer order to net profit",
       beamSub:
-        "AI Digital Menu, MarginLab costing, and ServeCore POS connect automatically to power PSAK 118 profit reports and AI Copilot insights.",
+        "AI Digital Menu, MarginLab costing, and ServeCore POS connect automatically to power real-time profit reports and AI Copilot insights.",
       ownershipTitle: "Pay once, own it permanently as a business asset",
       ownershipSub:
         "Stop renting rigid per-outlet software that compounds every year. Build a custom system aligned with your exact SOPs.",

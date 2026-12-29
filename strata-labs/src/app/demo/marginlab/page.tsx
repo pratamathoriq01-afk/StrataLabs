@@ -145,7 +145,7 @@ export default function MarginLabDemoPage() {
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm text-[#64646E]">
               Ubah angka bahan baku, BOP variabel, kemasan, atau diskon ojol di
-              bawah ini — seluruh perhitungan HPP & net payout langsung berubah
+              bawah ini agar seluruh perhitungan HPP & net payout langsung berubah
               real-time menggunakan 100% data resep fiktif.
             </p>
           </div>

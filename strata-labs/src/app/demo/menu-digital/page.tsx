@@ -242,7 +242,7 @@ export default function MenuDigitalDemoPage() {
                 </span>
               </div>
               <h1 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[#141416] sm:text-3xl">
-                {DEMO_BRAND.name} — Pesan Instan Tanpa Antre
+                {DEMO_BRAND.name}: Pesan Instan Tanpa Antre
               </h1>
               <p className="mt-1.5 max-w-xl text-sm text-[#64646E]">
                 Simulasi menu digital F&B dengan Asisten Menu AI & QRIS Dinamis.

@@ -18,19 +18,19 @@ export function MarginLabPreview({ expanded = false }: { expanded?: boolean }) {
     <div
       ref={ref}
       className={cn(
-        "relative overflow-hidden rounded-[18px] border border-[#E6EFEA] bg-gradient-to-br from-[#F0FBF6] via-[#F7FCF9] to-[#F3F5FA] p-4",
-        expanded && "p-6 md:p-7"
+        "relative overflow-hidden rounded-2xl border border-[#E4EFEA] bg-gradient-to-br from-[#F2FBF7] via-[#F8FCFA] to-[#F4F5FA] p-3.5",
+        expanded && "p-4 sm:p-6"
       )}
     >
-      <div className="rounded-xl border border-white/90 bg-white/95 p-3.5 shadow-[0_6px_24px_rgba(16,185,129,0.06)] backdrop-blur-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F1F4] pb-2.5">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64646E]">
+      <div className="rounded-xl border border-white/90 bg-white/95 p-3.5 shadow-[0_6px_24px_rgba(16,185,129,0.05)] backdrop-blur-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F1F5] pb-2.5">
+          <span className="text-[11px] font-semibold text-[#52525C]">
             Kalkulator HPP 3 Pilar · SAK EMKM
           </span>
           <motion.span
             animate={inView ? { scale: [1, 1.03, 1] } : undefined}
             transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-            className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700"
+            className="whitespace-nowrap rounded-lg bg-emerald-50 px-2.5 py-0.5 font-sans text-[11px] font-semibold tabular-nums text-emerald-700"
           >
             Promo Aman +Rp 24.450
           </motion.span>
@@ -40,8 +40,8 @@ export function MarginLabPreview({ expanded = false }: { expanded?: boolean }) {
           {pillars.map((item, idx) => (
             <div key={item.label} className="space-y-1">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#64646E]">{item.label}</span>
-                <span className="font-mono font-semibold text-[#141416]">
+                <span className="text-[#52525C]">{item.label}</span>
+                <span className="font-sans font-semibold tabular-nums text-[#18181B]">
                   {item.value}
                 </span>
               </div>
@@ -61,32 +61,32 @@ export function MarginLabPreview({ expanded = false }: { expanded?: boolean }) {
           ))}
         </div>
 
-        <div className="mt-3 flex items-center justify-between border-t border-[#F1F1F4] pt-2.5">
-          <span className="text-xs font-medium text-[#64646E]">
+        <div className="mt-3 flex items-center justify-between border-t border-[#F1F1F5] pt-2.5">
+          <span className="text-xs font-medium text-[#52525C]">
             Total HPP Murni / Porsi (Contoh)
           </span>
-          <span className="font-mono text-sm font-bold text-[#141416]">
+          <span className="font-sans text-sm font-bold tabular-nums text-[#18181B]">
             Rp 10.450
           </span>
         </div>
 
         {expanded && (
-          <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg bg-[#F8F9FB] p-2.5 text-center">
+          <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg bg-[#F8F9FC] p-2.5 text-center">
             <div>
-              <p className="font-mono text-[10px] text-[#64646E]">Harga Toko</p>
-              <p className="font-mono text-xs font-semibold text-[#141416]">
+              <p className="text-[10px] font-medium text-[#64646E]">Harga Toko</p>
+              <p className="font-sans text-xs font-bold tabular-nums text-[#18181B]">
                 Rp 24.900
               </p>
             </div>
             <div>
-              <p className="font-mono text-[10px] text-[#64646E]">Harga Online</p>
-              <p className="font-mono text-xs font-semibold text-[#141416]">
+              <p className="text-[10px] font-medium text-[#64646E]">Harga Online</p>
+              <p className="font-sans text-xs font-bold tabular-nums text-[#18181B]">
                 Rp 32.400
               </p>
             </div>
             <div>
-              <p className="font-mono text-[10px] text-[#64646E]">Net Payout</p>
-              <p className="font-mono text-xs font-semibold text-emerald-700">
+              <p className="text-[10px] font-medium text-[#64646E]">Net Payout</p>
+              <p className="font-sans text-xs font-bold tabular-nums text-emerald-700">
                 Rp 61.760
               </p>
             </div>

@@ -32,7 +32,7 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
         <BlurFade>
           <Link
             href="/site#ekosistem"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E8EC] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#64646E] transition-colors hover:border-[#141416] hover:text-[#141416]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E4E6F0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#52525C] transition-colors hover:border-indigo-300 hover:text-indigo-700"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {cs.backToWork}
@@ -42,20 +42,20 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
         {/* Header */}
         <BlurFade delay={0.05} className="mt-7">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">
+            <span className="text-xs font-semibold text-indigo-600">
               {project.number} · {project.category}
             </span>
-            <span className="rounded-full bg-emerald-50 px-3 py-0.5 font-mono text-[11px] font-semibold text-emerald-700">
+            <span className="rounded-lg bg-emerald-50 px-3 py-0.5 text-[11px] font-semibold text-emerald-700">
               {locProj.highlightMetric}
             </span>
           </div>
 
           <div className="mt-4 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <h1 className="text-4xl font-extrabold tracking-[-0.04em] text-[#141416] sm:text-5xl">
+              <h1 className="text-3xl font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B] sm:text-5xl">
                 {project.title}
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-[#64646E] sm:text-lg">
+              <p className="mt-3 text-base leading-relaxed text-[#52525C] sm:text-lg">
                 {locProj.tagline}
               </p>
             </div>
@@ -63,7 +63,7 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
             {project.isInternalDemo ? (
               <Link
                 href={project.liveUrl}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#141416] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#2A2A30]"
+                className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(79,70,229,0.22)] transition-all hover:bg-indigo-700"
               >
                 {cs.openDemo}
                 <ArrowRight className="h-4 w-4" />
@@ -73,7 +73,7 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#141416] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#2A2A30]"
+                className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(79,70,229,0.22)] transition-all hover:bg-indigo-700"
               >
                 {cs.openDemo}
                 <ArrowUpRight className="h-4 w-4" />
@@ -86,12 +86,12 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
             {project.metrics.map((m) => (
               <div
                 key={m.label}
-                className="rounded-2xl border border-[#E8E8EC] bg-white px-5 py-4"
+                className="rounded-2xl border border-[#E6E7EE] bg-white px-5 py-4"
               >
-                <p className="font-mono text-[11px] text-[#64646E]">
+                <p className="text-xs font-medium text-[#64646E]">
                   {m.label}
                 </p>
-                <p className="mt-1 font-mono text-lg font-bold text-[#141416]">
+                <p className="mt-1 font-sans text-lg font-bold tabular-nums text-[#18181B]">
                   {m.value}
                 </p>
               </div>
@@ -171,7 +171,7 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
         <BlurFade delay={0.2} className="mt-8">
           <div className="rounded-[24px] border border-[#D8DCF5] bg-gradient-to-br from-[#F4F5FF] via-white to-[#F2FBF7] p-6 sm:p-8">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#141416] text-white">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <div>
@@ -213,7 +213,7 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href={`/site?format=${encodeURIComponent(project.recommendedFormat)}#brief`}
-                className="inline-flex items-center gap-2 rounded-full bg-[#141416] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#2A2A30]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(79,70,229,0.22)] transition-all hover:bg-indigo-700"
               >
                 {cs.ctaPrimary}
                 <ArrowRight className="h-4 w-4" />
@@ -221,7 +221,7 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
               {project.isInternalDemo ? (
                 <Link
                   href={project.liveUrl}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DDDDE4] bg-white px-6 py-3 text-sm font-semibold text-[#141416] transition-colors hover:border-[#141416]"
+                  className="inline-flex min-h-[46px] items-center gap-1.5 rounded-xl border border-[#DCE0EC] bg-white px-6 py-3 text-sm font-semibold text-indigo-700 transition-colors hover:border-indigo-300 hover:bg-[#F5F6FF]"
                 >
                   {cs.ctaSecondary}
                   <ArrowRight className="h-4 w-4" />
@@ -231,7 +231,7 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DDDDE4] bg-white px-6 py-3 text-sm font-semibold text-[#141416] transition-colors hover:border-[#141416]"
+                  className="inline-flex min-h-[46px] items-center gap-1.5 rounded-xl border border-[#DCE0EC] bg-white px-6 py-3 text-sm font-semibold text-indigo-700 transition-colors hover:border-indigo-300 hover:bg-[#F5F6FF]"
                 >
                   {cs.ctaSecondary}
                   <ArrowUpRight className="h-4 w-4" />

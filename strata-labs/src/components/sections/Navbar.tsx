@@ -53,7 +53,7 @@ export function Navbar() {
           <LanguageSwitcher />
           <Link
             href="/site#brief"
-            className="hidden min-h-[36px] items-center rounded-full bg-[#141416] px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-[#2A2A30] sm:inline-flex"
+            className="hidden min-h-[38px] items-center rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(79,70,229,0.22)] transition-all hover:bg-indigo-700 sm:inline-flex"
           >
             {t.nav.ctaWa}
           </Link>
@@ -61,7 +61,7 @@ export function Navbar() {
             type="button"
             onClick={() => setOpen((prev) => !prev)}
             aria-label="Toggle Menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E8E8EC] bg-white text-[#141416] md:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E4E6F0] bg-white text-[#18181B] md:hidden cursor-pointer"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -84,7 +84,7 @@ export function Navbar() {
             <Link
               href="/site#brief"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#141416] px-4 py-2.5 text-sm font-semibold text-white"
+              className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(79,70,229,0.2)] hover:bg-indigo-700"
             >
               {t.nav.ctaWa} →
             </Link>

@@ -8,7 +8,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       caseStudyShort: "Studi Kasus",
       kpiSystems: "4 Sistem Live",
       kpiZeroRent: "0% Sewa Bulanan",
-      kpiStandard: "SAK EMKM & PSAK 118",
+      kpiStandard: "Standar SAK EMKM",
       aiStripTitle: "Masih ragu pilih sistem yang cocok?",
       aiStripSub: "Tanya estimasi, fitur, & perbandingan SaaS instan 24/7.",
       aiStripBtn: "Tanya Strata AI",
@@ -41,7 +41,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         equilens: {
           stat1Label: "Cakupan Emiten BEI",
           stat2Label: "Kedalaman Analitik",
-          stat2Text: "30 Fund. · 88 Chart",
+          stat2Text: "30 Rasio · Chart Live",
         },
         "menu-digital": {
           stat1Label: "Menu Siap Diuji",
@@ -50,7 +50,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         },
         "kasir-pos": {
           stat1Label: "Omzet Simulasi",
-          stat2Label: "Laba Bersih SAK EMKM",
+          stat2Label: "Laba Bersih Estimasi",
           stat2Text: "+Rp 428.800 · PB1",
         },
       },
@@ -76,9 +76,9 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       },
       "kasir-pos": {
         tagline:
-          "Sistem Kasir Realtime, Laporan Laba Rugi PSAK 118 & AI Executive Summary",
-        shortBenefit: "Simulasi POS, PSAK 118 & AI Copilot",
-        highlightMetric: "ServeCore Suite v4.2 • Mode Simulasi PSAK 118",
+          "Sistem Kasir Realtime, Laporan Laba Rugi Otomatis & AI Executive Summary",
+        shortBenefit: "Simulasi POS, Laporan Laba Rugi & AI Copilot",
+        highlightMetric: "ServeCore Suite v4.2 • Mode Simulasi Aman",
       },
     },
     pillars: {
@@ -141,7 +141,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       coreEyebrow: "Core Engine · Realtime",
       coreSub: "Database Privat · 0% Biaya Sewa",
       output1Eyebrow: "Output 01 · Akuntansi",
-      output1Title: "Laba Rugi PSAK 118 & PB1",
+      output1Title: "Laporan Laba Rugi & PB1",
       output2Eyebrow: "Output 02 · Keputusan",
       output2Title: "AI Executive Copilot",
     },
@@ -158,7 +158,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       ],
       strataBullets: [
         "100% source code & database privat milik bisnis Anda",
-        "Alur kerja & laporan PSAK 118 / PB1 sesuai SOP usaha",
+        "Alur kerja & laporan laba rugi otomatis sesuai SOP usaha",
         "Terintegrasi HPP SAK EMKM & AI Copilot siap pakai",
         "Bebas biaya per-outlet saat bisnis Anda berkembang",
       ],
@@ -194,7 +194,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         title: "Sistem Kasir POS & Menu Digital Custom",
         duration: "Est. 2–3 minggu",
         description:
-          "Khusus kafe, restoran, & retail yang ingin transaksi realtime, QRIS dinamis, dan laporan laba rugi PSAK 118 tanpa tercekik biaya langganan per outlet.",
+          "Khusus kafe, restoran, & retail yang ingin transaksi realtime, QRIS dinamis, dan laporan laba rugi otomatis tanpa biaya langganan per outlet.",
       },
       {
         title: "Web App Operasional Bisnis",
@@ -316,7 +316,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       nameLabel: "Nama Lengkap",
       namePlaceholder: "Contoh: Budi Santoso",
       bizLabel: "Nama Bisnis / Bidang Usaha",
-      bizPlaceholder: "Contoh: Kedai Kopi Malang / F&B",
+      bizPlaceholder: "Contoh: Kedai Kopi Malang",
       formatLabel: "Format Sistem",
       budgetLabel: "Estimasi Budget",
       notesLabel: "Ceritakan Singkat Masalah atau Kebutuhan Bisnis Anda",
@@ -410,7 +410,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       caseStudyShort: "Case Study",
       kpiSystems: "4 Live Systems",
       kpiZeroRent: "0% Monthly Rent",
-      kpiStandard: "SAK EMKM & PSAK 118",
+      kpiStandard: "Standar SAK EMKM",
       aiStripTitle: "Not sure which system fits your workflow?",
       aiStripSub: "Ask about scope, pricing, & SaaS savings instantly 24/7.",
       aiStripBtn: "Ask Strata AI",
@@ -443,7 +443,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         equilens: {
           stat1Label: "IDX Stock Coverage",
           stat2Label: "Analytics Depth",
-          stat2Text: "30 Fund. · 88 Charts",
+          stat2Text: "30 Ratios · Live Chart",
         },
         "menu-digital": {
           stat1Label: "Testable Menu Items",
@@ -452,7 +452,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         },
         "kasir-pos": {
           stat1Label: "Simulated Revenue",
-          stat2Label: "Net Profit SAK EMKM",
+          stat2Label: "Est. Net Profit",
           stat2Text: "+Rp 428,800 · PB1",
         },
       },
@@ -543,7 +543,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       coreEyebrow: "Core Engine · Realtime",
       coreSub: "Private DB · 0% Software Rent",
       output1Eyebrow: "Output 01 · Accounting",
-      output1Title: "PSAK 118 P&L & PB1 Tax",
+      output1Title: "Automated P&L & PB1 Tax",
       output2Eyebrow: "Output 02 · Decisions",
       output2Title: "AI Executive Copilot",
     },
@@ -560,7 +560,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       ],
       strataBullets: [
         "100% private source code & database owned by your company",
-        "Workflows & PSAK 118 / PB1 reports tailored to your SOP",
+        "Workflows & automated P&L reports tailored to your SOP",
         "Integrated SAK EMKM COGS & AI Copilot out of the box",
         "Zero per-outlet license tax as your business expands",
       ],
@@ -812,7 +812,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       caseStudyShort: "Kajian Kes",
       kpiSystems: "4 Sistem Live",
       kpiZeroRent: "0% Sewa Bulanan",
-      kpiStandard: "SAK EMKM & PSAK 118",
+      kpiStandard: "Standar SAK EMKM",
       aiStripTitle: "Masih ragu memilih sistem yang sesuai?",
       aiStripSub: "Tanya bajet, ciri & perbandingan SaaS secara pantas 24/7.",
       aiStripBtn: "Tanya Strata AI",
@@ -845,7 +845,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         equilens: {
           stat1Label: "Liputan Saham BEI",
           stat2Label: "Kedalaman Analitik",
-          stat2Text: "30 Fund. · 88 Carta",
+          stat2Text: "30 Nisbah · Carta Live",
         },
         "menu-digital": {
           stat1Label: "Menu Sedia Diuji",
@@ -854,7 +854,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         },
         "kasir-pos": {
           stat1Label: "Jualan Simulasi",
-          stat2Label: "Untung Bersih SAK EMKM",
+          stat2Label: "Anggaran Untung Bersih",
           stat2Text: "+Rp 428.800 · PB1",
         },
       },
@@ -1247,7 +1247,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         equilens: {
           stat1Label: "Cobertura IDX",
           stat2Label: "Profundidad Analítica",
-          stat2Text: "30 Fund. · 88 Gráficos",
+          stat2Text: "30 Ratios · Gráfico Live",
         },
         "menu-digital": {
           stat1Label: "Menús de Prueba",
@@ -1256,7 +1256,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         },
         "kasir-pos": {
           stat1Label: "Ingresos Simulados",
-          stat2Label: "Utilidad Neta SAK EMKM",
+          stat2Label: "Utilidad Neta Estimada",
           stat2Text: "+Rp 428.800 · PB1",
         },
       },

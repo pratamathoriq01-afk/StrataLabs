@@ -41,7 +41,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         equilens: {
           stat1Label: "覆盖印尼上市股",
           stat2Label: "分析深度",
-          stat2Text: "30 基本面 · 88 图表",
+          stat2Text: "30 指标 · 实时图表",
         },
         "menu-digital": {
           stat1Label: "可测试菜品",
@@ -50,7 +50,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         },
         "kasir-pos": {
           stat1Label: "模拟营业额",
-          stat2Label: "SAK EMKM 净利润",
+          stat2Label: "预估净利润",
           stat2Text: "+Rp 428,800 · PB1",
         },
       },
@@ -428,7 +428,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         equilens: {
           stat1Label: "対象IDX銘柄数",
           stat2Label: "分析指標",
-          stat2Text: "30財務 · 88チャート",
+          stat2Text: "30指標 · ライブチャート",
         },
         "menu-digital": {
           stat1Label: "体験メニュー数",
@@ -437,7 +437,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         },
         "kasir-pos": {
           stat1Label: "デモ売上高",
-          stat2Label: "純利益 (SAK EMKM)",
+          stat2Label: "推計純利益",
           stat2Text: "+Rp 428,800 · PB1",
         },
       },
@@ -824,7 +824,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         equilens: {
           stat1Label: "IDX 상장사 커버리지",
           stat2Label: "분석 깊이",
-          stat2Text: "30 재무 · 88 차트",
+          stat2Text: "30 지표 · 실시간 차트",
         },
         "menu-digital": {
           stat1Label: "테스트 메뉴 수",
@@ -833,7 +833,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         },
         "kasir-pos": {
           stat1Label: "시뮬레이션 매출",
-          stat2Label: "순이익 (SAK EMKM)",
+          stat2Label: "추정 순이익",
           stat2Text: "+Rp 428,800 · PB1",
         },
       },
@@ -1220,7 +1220,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         equilens: {
           stat1Label: "تغطية أسهم IDX",
           stat2Label: "عمق التحليل",
-          stat2Text: "30 مؤشر · 88 رسم",
+          stat2Text: "30 مؤشر · رسم حي",
         },
         "menu-digital": {
           stat1Label: "أصناف جاهزة للتجربة",
@@ -1229,7 +1229,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         },
         "kasir-pos": {
           stat1Label: "إيرادات المحاكاة",
-          stat2Label: "صافي الربح SAK EMKM",
+          stat2Label: "صافي الربح التقديري",
           stat2Text: "+Rp 428,800 · PB1",
         },
       },

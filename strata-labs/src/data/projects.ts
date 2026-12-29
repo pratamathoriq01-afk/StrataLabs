@@ -123,8 +123,8 @@ export const PROJECTS: ProjectItem[] = [
     isInternalDemo: false,
     highlightMetric: "Mode Simulasi 24 Jam • QRIS & Asisten AI",
     metrics: [
-      { label: "Integrasi Dapur", value: "Live Sync POS" },
-      { label: "Pembayaran Instan", value: "QRIS Dinamis" },
+      { label: "Menu Siap Diuji", value: "8 Item Aktif" },
+      { label: "Pembayaran Instan", value: "QRIS & Live Sync" },
       { label: "Rekomendasi Menu", value: "Asisten AI 24/7" },
     ],
     roleInFunnel:
@@ -154,19 +154,19 @@ export const PROJECTS: ProjectItem[] = [
     slug: "kasir-pos",
     number: "04",
     category: "Operational Systems",
-    shortTag: "PSAK 118",
-    title: "ServeCore Kasir POS",
+    shortTag: "POS + AI",
+    title: "ServeCore POS",
     shortTitle: "ServeCore POS",
     tagline:
-      "Sistem Kasir Realtime, Laporan Laba Rugi PSAK 118 & AI Executive Summary",
-    shortBenefit: "Simulasi POS, PSAK 118 & AI Copilot",
+      "Sistem Kasir Realtime, Laporan Laba Rugi Otomatis & AI Executive Summary",
+    shortBenefit: "Simulasi POS, Laporan Laba Rugi & AI Copilot",
     liveUrl: "https://servecore-id.vercel.app/kasir?demo=true",
     isInternalDemo: false,
     highlightMetric: "ServeCore Suite v4.2 • Mode Simulasi PSAK 118",
     metrics: [
-      { label: "Standar Laporan", value: "PSAK 118 & SAK EMKM" },
+      { label: "Omzet Simulasi", value: "Rp 735.000" },
+      { label: "Laba Bersih Estimasi", value: "+Rp 428.800" },
       { label: "Kepatuhan Pajak", value: "Otomatis PB1 10%" },
-      { label: "Analitik Owner", value: "AI Copilot Live" },
     ],
     roleInFunnel:
       "Bukti sistem operasional internal & pembukuan laba rugi otomatis yang menggantikan aplikasi kasir berlangganan bulanan.",

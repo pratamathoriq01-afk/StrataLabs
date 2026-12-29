@@ -92,7 +92,7 @@ export const SERVICE_FORMATS: ServiceFormat[] = [
     shortTitle: "Kasir POS & Menu AI",
     duration: "Est. 2–3 minggu",
     description:
-      "Khusus kafe, restoran, & retail yang ingin transaksi realtime, QRIS dinamis, dan laporan laba rugi PSAK 118 tanpa tercekik biaya langganan per outlet.",
+      "Khusus kafe, restoran, & retail yang ingin transaksi realtime, QRIS dinamis, dan laporan laba rugi otomatis tanpa biaya langganan per outlet.",
     bestFor: "Kafe, resto, cloud kitchen, & bisnis F&B 1–5 cabang.",
   },
   {
@@ -128,8 +128,8 @@ export const BRIEF_FORMAT_OPTIONS = [
 export const BUDGET_OPTIONS = [
   "< Rp 3 Juta",
   "Rp 3 – 5 Juta",
-  "Rp 5 – 10 Juta",
-  "> Rp 10 Juta",
+  "Rp 5 – 15 Juta",
+  "> Rp 15 Juta / Custom",
 ] as const;
 
 export const PROCESS_STEPS: ProcessStep[] = [

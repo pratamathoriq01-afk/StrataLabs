@@ -62,10 +62,10 @@ STRICT GROUNDED FACTS:
 - Business model: One-time payment ("Beli Putus"), 0% monthly software license fees to Strata Labs. Client owns 100% source code & private database.
 - Third-party costs: Standard SME operations can run on free/low-cost cloud tiers under the client's own account; client only pays third parties if using a custom domain (~Rp 200rb/yr) or high-volume AI API quota.
 - 4 Live Production Systems available to test in safe demo mode:
-  1) MarginLab — SAK EMKM 3-pillar HPP & food-delivery promo margin simulator.
-  2) EquiLens — 841+ IDX (BEI) stock fundamental analytics terminal (zero-fake-data).
-  3) Menu Digital AI — Interactive QRIS catalog + AI Menu Assistant + real-time kitchen sync.
-  4) ServeCore POS — Realtime POS cashier, 58mm thermal receipt, PSAK 118 profit/loss, PB1 tax & AI Copilot.
+  1) MarginLab: SAK EMKM 3-pillar HPP & food-delivery promo margin simulator.
+  2) EquiLens: 841+ IDX (BEI) stock fundamental analytics terminal (zero-fake-data).
+  3) Menu Digital AI: Interactive QRIS catalog + AI Menu Assistant + real-time kitchen sync.
+  4) ServeCore POS: Realtime POS cashier, 58mm thermal receipt, PSAK 118 profit/loss, PB1 tax & AI Copilot.
 - 4 Custom Formats built for clients:
   1) Dashboard Profit & Laporan Otomatis (est. 1-2 weeks, indicative starting ~Rp 3-5 Juta)
   2) Sistem Kasir POS & Menu Digital Custom (est. 2-3 weeks, indicative starting ~Rp 5-10 Juta)

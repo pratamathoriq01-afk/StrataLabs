@@ -270,13 +270,13 @@ export function StrataAiFaqBanner() {
     <button
       type="button"
       onClick={handleOpen}
-      className="group mt-5 flex w-full items-center justify-between gap-3 rounded-2xl border border-[#E2E4F5] bg-[#F7F8FF] px-4 py-3 text-left transition-colors hover:border-indigo-400 hover:bg-white cursor-pointer"
+      className="group mt-5 flex w-full items-center justify-between gap-3 rounded-xl border border-[#DCE0F7] bg-[#F7F8FF] px-4 py-3 text-left transition-colors hover:border-indigo-400 hover:bg-white cursor-pointer"
     >
-      <span className="flex items-center gap-2.5 text-xs font-semibold text-[#141416]">
+      <span className="flex items-center gap-2.5 text-xs font-semibold text-[#18181B]">
         <Sparkles className="h-4 w-4 shrink-0 text-indigo-600" />
         <span>{c.ai.bannerTitle}</span>
       </span>
-      <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-semibold text-indigo-700 group-hover:translate-x-0.5 transition-transform">
+      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-indigo-700 group-hover:translate-x-0.5 transition-transform">
         AI 24/7
         <ArrowRight className="h-3.5 w-3.5" />
       </span>
@@ -392,33 +392,33 @@ export function StrataAiAgentWidget() {
 
   return (
     <>
-      {/* Floating AI Consultant Launcher: Compact 48x48 circle on Mobile (zero content overlap!), clean pill on Desktop */}
-      <div className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
+      {/* Floating AI Consultant Launcher: Compact 52x52 circle on BOTH Desktop & Mobile (Zero Overlap!) */}
+      <div className="fixed right-5 bottom-5 z-50">
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? c.ai.closeBtn : t.sections.aiLauncher}
           title={open ? c.ai.closeBtn : t.sections.aiLauncher}
           className={cn(
-            "group relative inline-flex h-12 w-12 items-center justify-center rounded-full border text-xs font-semibold shadow-[0_12px_30px_rgba(20,20,22,0.2)] transition-all hover:scale-[1.03] active:scale-[0.97] cursor-pointer sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-3",
+            "group relative inline-flex h-[52px] w-[52px] items-center justify-center rounded-full border transition-all hover:scale-[1.04] active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2",
             open
-              ? "border-[#E5E6EC] bg-white text-[#141416]"
-              : "border-[#2A2A32] bg-[#141416] text-white"
+              ? "border-[#E2E4EC] bg-white text-[#18181B] shadow-[0_10px_28px_rgba(24,24,27,0.12)]"
+              : "border-indigo-400/40 bg-gradient-to-br from-[#4F46E5] to-[#3730A3] text-white shadow-[0_12px_30px_rgba(79,70,229,0.34)]"
           )}
         >
           {open ? (
-            <>
-              <X className="h-4 w-4" />
-              <span className="hidden sm:inline">{c.ai.closeBtn}</span>
-            </>
+            <X className="h-5 w-5" />
           ) : (
             <>
-              <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3 sm:static sm:h-2.5 sm:w-2.5">
+              <span className="absolute top-0 right-0 flex h-3 w-3">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-white bg-emerald-400 sm:h-2.5 sm:w-2.5 sm:border-0" />
+                <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-white bg-emerald-400" />
               </span>
-              <Sparkles className="h-5 w-5 text-indigo-300 sm:h-3.5 sm:w-3.5" />
-              <span className="hidden sm:inline">{t.sections.aiLauncher}</span>
+              <Sparkles className="h-5 w-5 text-white" />
+              {/* Subtle Desktop Hover Tooltip — Zero Permanent Width Blocking Footer/Buttons */}
+              <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-xl border border-[#E4E6F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#18181B] opacity-0 shadow-md transition-opacity group-hover:opacity-100 sm:block">
+                {t.sections.aiLauncher}
+              </span>
             </>
           )}
         </button>
@@ -432,19 +432,19 @@ export function StrataAiAgentWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.97 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-3 bottom-20 z-50 flex h-[min(560px,calc(100dvh-110px))] w-[min(400px,calc(100vw-24px))] flex-col overflow-hidden rounded-[26px] border border-[#E2E3EC] bg-white shadow-[0_24px_64px_rgba(20,20,22,0.18)] sm:right-6"
+            className="fixed right-3 bottom-20 z-50 flex h-[min(560px,calc(100dvh-110px))] w-[min(400px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl border border-[#E2E4EC] bg-white shadow-[0_24px_64px_rgba(24,24,27,0.16)] sm:right-5"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#EFEFF4] bg-[#FAFAFC] px-4 py-3.5">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#141416] text-white">
-                  <Sparkles className="h-4 w-4 text-indigo-300" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white">
+                  <Sparkles className="h-4 w-4 text-white" />
                 </span>
                 <div>
-                  <p className="text-sm font-bold text-[#141416]">
+                  <p className="text-sm font-bold text-[#18181B]">
                     Strata AI Consultant
                   </p>
-                  <p className="font-mono text-[10px] font-medium text-emerald-700">
+                  <p className="text-[11px] font-medium text-emerald-700">
                     {c.ai.statusOnline}
                   </p>
                 </div>
@@ -489,7 +489,7 @@ export function StrataAiAgentWidget() {
                     className={cn(
                       "max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed",
                       msg.role === "user"
-                        ? "bg-[#141416] text-white"
+                        ? "bg-indigo-600 text-white"
                         : "border border-[#E8E8EC] bg-white text-[#484852] shadow-2xs"
                     )}
                   >
@@ -568,13 +568,13 @@ export function StrataAiAgentWidget() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={c.ai.inputPlaceholder}
-                  className="flex-1 rounded-full border border-[#E5E6EC] bg-[#FAFAFC] px-3.5 py-2 text-xs text-[#141416] outline-none placeholder:text-[#9A9AA6] focus:border-[#141416] focus:bg-white"
+                  className="flex-1 rounded-xl border border-[#E5E6EC] bg-[#FAFAFC] px-3.5 py-2 text-xs text-[#18181B] outline-none placeholder:text-[#9A9AA6] focus:border-indigo-500 focus:bg-white"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || isTyping}
                   aria-label="Kirim pesan"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#141416] text-white transition-colors hover:bg-[#2A2A30] disabled:bg-[#C8C8D2] cursor-pointer"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white transition-colors hover:bg-indigo-700 disabled:bg-[#C8C8D2] cursor-pointer"
                 >
                   <Send className="h-3.5 w-3.5" />
                 </button>

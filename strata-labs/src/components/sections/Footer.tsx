@@ -17,8 +17,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[#E6E7EE] bg-white">
-      <div className="mx-auto max-w-6xl px-4 pt-12 pb-24 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8">
+    <footer className="border-t border-[#E4E6EF] bg-[#F6F7FB]">
+      <div className="mx-auto max-w-6xl px-4 pt-12 pb-24 sm:px-6 sm:pt-14 sm:pb-14 lg:px-8">
         <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Brand & Positioning */}
           <div className="lg:col-span-4">
@@ -31,17 +31,17 @@ export function Footer() {
                 className="h-7 w-auto object-contain"
               />
             </Link>
-            <p className="mt-3 max-w-xs text-pretty text-xs leading-[1.65] text-[#52525C] sm:text-sm">
+            <p className="mt-3 max-w-xs text-pretty text-xs leading-[1.68] text-[#52525C] sm:text-sm">
               {f.studioTagline}
             </p>
-            <p className="mt-3 font-mono text-[11px] font-medium text-[#64646E]">
+            <p className="mt-3 text-xs font-medium text-[#64646E]">
               {SITE_CONFIG.LOCATION} · {SITE_CONFIG.HANDLE}
             </p>
           </div>
 
           {/* Column 2: 4 Live Systems */}
           <div className="lg:col-span-3">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#141416]">
+            <p className="text-xs font-bold text-[#18181B]">
               {f.colSystems}
             </p>
             <ul className="mt-3.5 space-y-2.5 text-sm text-[#52525C]">
@@ -49,10 +49,10 @@ export function Footer() {
                 <li key={proj.slug}>
                   <Link
                     href={`/projects/${proj.slug}`}
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[#141416]"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-indigo-700"
                   >
                     <span>{proj.title}</span>
-                    <span className="font-mono text-[10px] text-[#8E8E98]">
+                    <span className="text-[11px] font-medium text-[#8E8E98]">
                       {proj.shortTag}
                     </span>
                   </Link>
@@ -63,14 +63,14 @@ export function Footer() {
 
           {/* Column 3: Studio & Model */}
           <div className="lg:col-span-2">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#141416]">
+            <p className="text-xs font-bold text-[#18181B]">
               {f.colStudio}
             </p>
             <ul className="mt-3.5 space-y-2.5 text-sm text-[#52525C]">
               <li>
                 <Link
                   href="/site#kepemilikan"
-                  className="transition-colors hover:text-[#141416]"
+                  className="transition-colors hover:text-indigo-700"
                 >
                   {t.nav.ownership}
                 </Link>
@@ -78,7 +78,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/site#alur"
-                  className="transition-colors hover:text-[#141416]"
+                  className="transition-colors hover:text-indigo-700"
                 >
                   {t.nav.process}
                 </Link>
@@ -86,7 +86,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/site#faq"
-                  className="transition-colors hover:text-[#141416]"
+                  className="transition-colors hover:text-indigo-700"
                 >
                   {t.nav.faq}
                 </Link>
@@ -94,7 +94,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/"
-                  className="transition-colors hover:text-[#141416]"
+                  className="transition-colors hover:text-indigo-700"
                 >
                   {t.nav.linkBio}
                 </Link>
@@ -104,13 +104,13 @@ export function Footer() {
 
           {/* Column 4: Connect & AI */}
           <div className="lg:col-span-3">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#141416]">
+            <p className="text-xs font-bold text-[#18181B]">
               {f.colConnect}
             </p>
             <div className="mt-3.5 flex flex-col items-start gap-2.5 text-sm">
               <Link
                 href="/site#brief"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#141416] hover:underline"
+                className="inline-flex items-center gap-1.5 font-semibold text-indigo-700 hover:underline"
               >
                 {t.nav.ctaWa}
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -118,9 +118,9 @@ export function Footer() {
               <button
                 type="button"
                 onClick={openAi}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#52525C] transition-colors hover:text-indigo-700 cursor-pointer"
               >
-                <Sparkles className="h-3.5 w-3.5" />
+                <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
                 {f.openAiLink}
               </button>
               <div className="pt-1">
@@ -130,10 +130,10 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Legal & Ownership Bar */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-[#F0F0F5] pt-6 text-xs text-[#64646E] sm:flex-row sm:items-center">
+        {/* Bottom Legal & Ownership Bar (Extra Right Clearance for 52px Circular AI Button) */}
+        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-[#E4E6EF] pt-6 text-xs text-[#64646E] sm:flex-row sm:items-center sm:pr-16">
           <p>{t.bio.footer}</p>
-          <p className="font-mono text-[11px] text-[#64646E]">{f.legalRight}</p>
+          <p className="text-xs font-medium text-[#64646E]">{f.legalRight}</p>
         </div>
       </div>
     </footer>

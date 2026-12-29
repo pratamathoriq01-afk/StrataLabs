@@ -576,7 +576,7 @@ export default function KasirPosDemoPage() {
                       <option value="">Tanpa Voucher</option>
                       {DEMO_VOUCHERS.map((v) => (
                         <option key={v.code} value={v.code}>
-                          {v.code} — {v.label}
+                          {v.code} · {v.label}
                         </option>
                       ))}
                     </select>
@@ -642,7 +642,7 @@ export default function KasirPosDemoPage() {
                   Katalog Produk & Kontrol Margin HPP
                 </h2>
                 <p className="text-xs text-[#64646E]">
-                  Ubah status ketersediaan atau harga/HPP simulasi — perubahan
+                  Ubah status ketersediaan atau harga/HPP simulasi, dan perubahan
                   langsung tersinkron ke Menu Digital AI.
                 </p>
               </div>

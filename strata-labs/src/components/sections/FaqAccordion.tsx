@@ -22,13 +22,13 @@ export function FaqAccordion() {
               aria-expanded={isOpen}
               className="flex w-full items-center justify-between gap-4 text-left cursor-pointer"
             >
-              <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#141416] sm:text-base">
+              <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#18181B] sm:text-base">
                 {item.question}
               </span>
               <span
                 className={cn(
-                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#E8E8EC] bg-white text-[#141416] transition-transform duration-200",
-                  isOpen && "rotate-45 border-[#141416]"
+                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#E4E6F0] bg-white text-[#52525C] transition-all duration-200",
+                  isOpen && "rotate-45 border-indigo-600 bg-indigo-50 text-indigo-700"
                 )}
               >
                 <Plus className="h-3.5 w-3.5" />
