@@ -74,7 +74,7 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
   };
 
   return (
-    <main className="mist-bio-top min-h-[100dvh] px-4 pt-5 pb-24 sm:px-6 sm:py-10 lg:px-8">
+    <main className="mist-bio-top min-h-[100dvh] overflow-x-clip px-4 pt-5 pb-24 sm:px-6 sm:py-10 lg:px-8">
       <div className="mx-auto flex w-full max-w-5xl flex-col">
         {/* TOP UTILITY BAR */}
         <BlurFade
@@ -131,22 +131,22 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
                   <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl border border-white/75 bg-white/92 px-3.5 py-2.5 shadow-sm backdrop-blur-md">
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-[#141416]">
-                        {SITE_CONFIG.FOUNDER_NAME} — {SITE_CONFIG.STUDIO_NAME}
+                        {SITE_CONFIG.FOUNDER_ROLE}
                       </p>
                       <p className="truncate font-mono text-[10px] text-[#64646E]">
-                        {SITE_CONFIG.FOUNDER_ROLE} · {SITE_CONFIG.LOCATION}
+                        {SITE_CONFIG.LOCATION}
                       </p>
                     </div>
                     <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" />
                   </div>
                 </div>
 
-                {/* Pitch Copy */}
+                {/* Pitch Copy (Zero Double-Name Duplication) */}
                 <div className="mt-5">
-                  <h1 className="text-xl font-extrabold tracking-[-0.03em] text-[#141416] sm:text-2xl">
+                  <h1 className="text-balance text-xl font-extrabold tracking-[-0.03em] text-[#141416] sm:text-2xl">
                     {SITE_CONFIG.FOUNDER_NAME} — {SITE_CONFIG.STUDIO_NAME}
                   </h1>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64646E]">
+                  <p className="mt-2 text-pretty text-sm leading-[1.6] text-[#52525C]">
                     {t.bio.tagline}
                   </p>
                 </div>

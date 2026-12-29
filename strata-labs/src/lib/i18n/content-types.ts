@@ -69,6 +69,8 @@ export interface FullContentCopy {
     output2Title: string;
   };
   ownership: {
+    tabStrata: string;
+    tabSaas: string;
     saasPrice: string;
     saasSubnote: string;
     saasBullets: string[];
@@ -156,6 +158,14 @@ export interface FullContentCopy {
       title: string;
       desc: string;
     }>;
+  };
+  footer: {
+    studioTagline: string;
+    colSystems: string;
+    colStudio: string;
+    colConnect: string;
+    openAiLink: string;
+    legalRight: string;
   };
   caseStudy: {
     backToWork: string;

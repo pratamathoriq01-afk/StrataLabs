@@ -146,6 +146,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       output2Title: "AI Executive Copilot",
     },
     ownership: {
+      tabStrata: "Strata Labs (1×)",
+      tabSaas: "SaaS Langganan",
       saasPrice: "Rp 249rb–999rb / outlet / bulan selamanya",
       saasSubnote: "(Bisa mencapai Rp 12–24 Jt dalam 2 tahun tanpa hak milik)",
       saasBullets: [
@@ -307,9 +309,9 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       riskBadgeRest:
         "sebelum komitmen DP — Anda hanya lanjut jika blueprint benar-benar cocok.",
       checkmarks: [
-        "Bayar Sekali — Bebas Biaya Langganan Bulanan",
-        "Database & Source Code Privat 100% Milik Bisnis",
-        "Nyaman Dipakai di HP, Tablet, maupun Desktop",
+        "Respon langsung Founder maksimal 1×24 jam",
+        "Sesi bedah alur kerja gratis 15 menit (online / tatap muka Malang)",
+        "Blueprint fitur & estimasi beli putus jelas tanpa kewajiban lanjut",
       ],
       nameLabel: "Nama Lengkap",
       namePlaceholder: "Contoh: Budi Santoso",
@@ -369,6 +371,15 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
           desc: "Termasuk garansi perbaikan bug teknis pasca-rilis serta sesi onboarding 30 menit agar kasir dan admin langsung siap operasional.",
         },
       ],
+    },
+    footer: {
+      studioTagline:
+        "Studio pengembangan sistem bisnis, dashboard profit SAK EMKM, & AI custom berbasis kepemilikan penuh.",
+      colSystems: "Sistem Live",
+      colStudio: "Studio & Skema",
+      colConnect: "Konsultasi",
+      openAiLink: "Tanya Strata AI (24/7)",
+      legalRight: "0% Biaya Sewa Software · 100% Source Code & DB Privat",
     },
     caseStudy: {
       backToWork: "Kembali ke Karya Live",
@@ -537,6 +548,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       output2Title: "AI Executive Copilot",
     },
     ownership: {
+      tabStrata: "Strata Labs (1×)",
+      tabSaas: "SaaS Rental",
       saasPrice: "Rp 249k–999k / outlet / month forever",
       saasSubnote: "(Compounds to Rp 12–24M in 2 years with zero equity)",
       saasBullets: [
@@ -698,9 +711,9 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       riskBadgeRest:
         "before any deposit — you only proceed if the blueprint fits your business.",
       checkmarks: [
-        "One-Time Payment — Zero Monthly Software Rent",
-        "100% Private Source Code & Database Ownership",
-        "Responsive Across Mobile, Tablet & Desktop",
+        "Direct founder reply within 24 hours",
+        "Free 15-min workflow audit (online or in-person East Java)",
+        "Clear feature blueprint & fixed quote with zero obligation",
       ],
       nameLabel: "Full Name",
       namePlaceholder: "e.g., Alex Wijaya",
@@ -760,6 +773,15 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
           desc: "Includes post-launch bug-fix warranty plus hands-on onboarding so cashiers and admins operate smoothly from day one.",
         },
       ],
+    },
+    footer: {
+      studioTagline:
+        "Founder-led studio engineering custom business systems, SAK EMKM profit dashboards, & practical AI with full ownership.",
+      colSystems: "Live Systems",
+      colStudio: "Studio & Model",
+      colConnect: "Connect",
+      openAiLink: "Ask Strata AI (24/7)",
+      legalRight: "0% Monthly License · 100% Private Code & Database",
     },
     caseStudy: {
       backToWork: "Back to Live Work",
@@ -928,6 +950,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       output2Title: "AI Executive Copilot",
     },
     ownership: {
+      tabStrata: "Strata Labs (1×)",
+      tabSaas: "SaaS Langganan",
       saasPrice: "Rp 249rb–999rb / cawangan / bulan selamanya",
       saasSubnote: "(Mencecah Rp 12–24 Jt dalam 2 tahun tanpa hak milik)",
       saasBullets: [
@@ -1089,9 +1113,9 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       riskBadgeRest:
         "sebelum sebarang deposit — anda hanya teruskan jika pelannya benar-benar sesuai.",
       checkmarks: [
-        "Bayar Sekali — Tanpa Yuran Langganan Bulanan",
-        "Kod Sumber & Pangkalan Data Peribadi 100% Milik Anda",
-        "Responsif di Telefon, Tablet & Komputer",
+        "Maklum balas terus Pengasas dalam 24 jam",
+        "Sesi audit aliran kerja percuma 15 minit",
+        "Pelan ciri & anggaran telus tanpa komitmen awal",
       ],
       nameLabel: "Nama Penuh",
       namePlaceholder: "Contoh: Ahmad Faris",
@@ -1151,6 +1175,15 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
           desc: "Termasuk jaminan pembaikan pepijat teknikal dan sesi latihan supaya pasukan anda terus lancar.",
         },
       ],
+    },
+    footer: {
+      studioTagline:
+        "Studio pembangunan sistem perniagaan, papan pemuka untung & AI khas dengan pemilikan penuh.",
+      colSystems: "Sistem Live",
+      colStudio: "Studio & Skim",
+      colConnect: "Hubungi",
+      openAiLink: "Tanya Strata AI (24/7)",
+      legalRight: "0% Sewa Perisian · 100% Kod & Pangkalan Data Peribadi",
     },
     caseStudy: {
       backToWork: "Kembali ke Karya Live",
@@ -1319,6 +1352,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       output2Title: "AI Executive Copilot",
     },
     ownership: {
+      tabStrata: "Strata Labs (1×)",
+      tabSaas: "SaaS Mensual",
       saasPrice: "Rp 249k–999k / sucursal / mes para siempre",
       saasSubnote: "(Suma Rp 12–24M en 2 años sin ser dueño de nada)",
       saasBullets: [
@@ -1480,9 +1515,9 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       riskBadgeRest:
         "antes de cualquier anticipo — solo avanzas si el plan encaja con tu negocio.",
       checkmarks: [
-        "Pago Único — Sin Rentas Mensuales de Software",
-        "100% Código Fuente y Base de Datos Privada",
-        "Fluido en Móvil, Tablet y Escritorio",
+        "Respuesta directa del fundador en menos de 24 h",
+        "Auditoría gratuita de flujos de 15 minutos",
+        "Blueprint y presupuesto fijo sin compromiso inicial",
       ],
       nameLabel: "Nombre Completo",
       namePlaceholder: "Ej.: Carlos Mendoza",
@@ -1542,6 +1577,15 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
           desc: "Incluye garantía de corrección de errores post-lanzamiento y sesión de inducción para tu personal.",
         },
       ],
+    },
+    footer: {
+      studioTagline:
+        "Estudio independiente de sistemas de negocio, analítica de márgenes e IA a medida con propiedad total.",
+      colSystems: "Sistemas Live",
+      colStudio: "Estudio y Modelo",
+      colConnect: "Contacto",
+      openAiLink: "Preguntar a Strata AI",
+      legalRight: "0% Renta Mensual · 100% Código y BD Privada",
     },
     caseStudy: {
       backToWork: "Volver a Proyectos",

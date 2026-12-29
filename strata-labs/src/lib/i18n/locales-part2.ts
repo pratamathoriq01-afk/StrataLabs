@@ -142,6 +142,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       output2Title: "AI 经营副驾驶",
     },
     ownership: {
+      tabStrata: "Strata Labs (买断)",
+      tabSaas: "SaaS 月租",
       saasPrice: "每店每月 Rp 249k–999k 永久续费",
       saasSubnote: "（两年累计 Rp 12–24M 且无任何所有权）",
       saasBullets: [
@@ -293,9 +295,9 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       riskBadgeStrong: "免费 15 分钟流程诊断与演示",
       riskBadgeRest: "无需提前付定金 — 方案完全契合后再决定合作。",
       checkmarks: [
-        "一次付费 — 永久告别软件月租",
-        "100% 私有源码与企业独立数据库",
-        "完美适配手机、平板与桌面电脑",
+        "创始人 24 小时内亲自回复沟通",
+        "免费 15 分钟流程与利润诊断会议",
+        "清晰功能蓝图与买断报价，零前期绑定",
       ],
       nameLabel: "您的姓名",
       namePlaceholder: "例如：陈先生",
@@ -355,6 +357,15 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
           desc: "含上线后技术 Bug 修复质保与 30 分钟实操培训，确保收银与管理团队顺畅交接。",
         },
       ],
+    },
+    footer: {
+      studioTagline:
+        "专注一次买断制商业系统、利润分析看板与实用定制 AI 的独立工程工作室。",
+      colSystems: "在线系统",
+      colStudio: "工作室与模式",
+      colConnect: "联系咨询",
+      openAiLink: "咨询 Strata AI (24/7)",
+      legalRight: "0% 软件月租 · 100% 源码与私有数据库",
     },
     caseStudy: {
       backToWork: "返回在线作品",
@@ -518,6 +529,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       output2Title: "AI経営コパイロット",
     },
     ownership: {
+      tabStrata: "Strata Labs (買切)",
+      tabSaas: "月額SaaS",
       saasPrice: "1店舗あたり月額 Rp 249k–999k を永続支払い",
       saasSubnote: "（2年で Rp 12–24M 消費しても資産は残らない）",
       saasBullets: [
@@ -678,9 +691,9 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       riskBadgeRest:
         "着手金不要 — 提案内容にご納得いただいた場合のみ進行します。",
       checkmarks: [
-        "一括買い切り — 月額ソフト費ゼロ",
-        "100%専有コード & プライベートDB所有",
-        "スマホ・タブレット・PCに完全対応",
+        "代表より24時間以内に直接ご返信",
+        "15分間の業務フロー無料診断セッション",
+        "明朗な設計案とお見積り（無理な営業なし）",
       ],
       nameLabel: "お名前",
       namePlaceholder: "例：山田 太郎",
@@ -740,6 +753,15 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
           desc: "公開後の技術不具合修正保証とスタッフ向け導入説明会が含まれます。",
         },
       ],
+    },
+    footer: {
+      studioTagline:
+        "買い切り型の業務システム・利益分析ダッシュボード・カスタムAIを構築するスタジオ。",
+      colSystems: "稼働システム",
+      colStudio: "スタジオ案内",
+      colConnect: "お問い合わせ",
+      openAiLink: "Strata AIに質問 (24/7)",
+      legalRight: "月額ソフト費0% · 100%自社資産納品",
     },
     caseStudy: {
       backToWork: "稼働実績へ戻る",
@@ -903,6 +925,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       output2Title: "AI 경영 코파일럿",
     },
     ownership: {
+      tabStrata: "Strata Labs (1회)",
+      tabSaas: "월 구독 SaaS",
       saasPrice: "매장당 매월 Rp 249k–999k 영구 과금",
       saasSubnote: "(2년이면 Rp 12–24M 지출, 소유권은 0%)",
       saasBullets: [
@@ -1063,9 +1087,9 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       riskBadgeRest:
         "착수금 부담 없이 — 청사진이 딱 맞을 때만 진행하시면 됩니다.",
       checkmarks: [
-        "1회 결제 — 월 소프트웨어 임대료 없음",
-        "100% 전용 소스코드 및 프라이빗 DB 소유",
-        "모바일·태블릿·데스크톱 완벽 대응",
+        "파운더가 24시간 이내 직접 회신",
+        "15분 무료 업무 흐름 및 마진 진단",
+        "부담 없는 투명 청사진 및 일시불 견적 제공",
       ],
       nameLabel: "성함",
       namePlaceholder: "예: 김민수",
@@ -1125,6 +1149,15 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
           desc: "오픈 후 기술 버그 수정 보증과 직원들이 즉시 쓸 수 있는 온보딩 세션이 포함됩니다.",
         },
       ],
+    },
+    footer: {
+      studioTagline:
+        "100% 고객 자산 소유의 맞춤형 비즈니스 시스템, 수익 대시보드 및 AI 에이전트 스튜디오.",
+      colSystems: "라이브 시스템",
+      colStudio: "스튜디오 안내",
+      colConnect: "상담 연결",
+      openAiLink: "Strata AI 질문 (24/7)",
+      legalRight: "월 구독료 0% · 100% 코드 및 DB 소유",
     },
     caseStudy: {
       backToWork: "라이브 포트폴리오로",
@@ -1292,6 +1325,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       output2Title: "مساعد الإدارة الذكي",
     },
     ownership: {
+      tabStrata: "Strata Labs (1×)",
+      tabSaas: "اشتراك SaaS",
       saasPrice: "Rp 249k–999k / فرع / شهرياً إلى الأبد",
       saasSubnote: "(يصل إلى Rp 12–24M خلال سنتين دون أي ملكية)",
       saasBullets: [
@@ -1453,9 +1488,9 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       riskBadgeRest:
         "قبل أي دفعة — لا تستمر إلا إذا كان المخطط مناسباً تماماً لعملك.",
       checkmarks: [
-        "دفع لمرة واحدة — بدون إيجار شهري للبرنامج",
-        "ملكية 100% للكود المصدري وقاعدة البيانات الخاصة",
-        "سلس على الجوال والتابلت والحاسوب",
+        "رد مباشر من المؤسس خلال 24 ساعة",
+        "جلسة تشخيص مجانية لمدة 15 دقيقة",
+        "مخطط واضح وعرض سعر نهائي دون أي التزام مسبق",
       ],
       nameLabel: "الاسم الكامل",
       namePlaceholder: "مثال: أحمد كريم",
@@ -1515,6 +1550,15 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
           desc: "يشمل ضمان إصلاح الأعطال التقنية بعد الإطلاق وجلسة تدريب عملية لموظفيك.",
         },
       ],
+    },
+    footer: {
+      studioTagline:
+        "استوديو تطوير أنظمة الأعمال ولوحات الأرباح والذكاء الاصطناعي المخصص بملكية كاملة.",
+      colSystems: "الأنظمة الحية",
+      colStudio: "الاستوديو والنموذج",
+      colConnect: "التواصل",
+      openAiLink: "اسأل Strata AI (24/7)",
+      legalRight: "0% إيجار شهري · ملكية 100% للكود والبيانات",
     },
     caseStudy: {
       backToWork: "العودة للأعمال الحية",
