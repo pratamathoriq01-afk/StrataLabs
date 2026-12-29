@@ -1,12 +1,17 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
     <main className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#F9F9FB] px-4 text-center">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#141416] text-sm font-bold text-white">
-        SL
-      </span>
+      <Image
+        src="/images/stratalab-mark.png"
+        alt="Strata Labs"
+        width={48}
+        height={48}
+        className="h-12 w-12 rounded-2xl object-contain"
+      />
       <h1 className="mt-5 text-3xl font-extrabold tracking-[-0.04em] text-[#141416]">
         Halaman Tidak Ditemukan
       </h1>

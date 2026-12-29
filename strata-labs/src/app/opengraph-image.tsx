@@ -1,3 +1,5 @@
+import { readFileSync } from "fs";
+import path from "path";
 import { ImageResponse } from "next/og";
 
 export const alt =
@@ -8,7 +10,20 @@ export const size = {
 };
 export const contentType = "image/png";
 
+function getBrandMarkDataUri(): string {
+  const filePath = path.join(
+    process.cwd(),
+    "public",
+    "images",
+    "stratalab-mark.png"
+  );
+  const base64 = readFileSync(filePath).toString("base64");
+  return `data:image/png;base64,${base64}`;
+}
+
 export default function OpenGraphImage() {
+  const markSrc = getBrandMarkDataUri();
+
   return new ImageResponse(
     (
       <div
@@ -35,25 +50,16 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div
-              style={{
-                width: 48,
-                height: 48,
-                borderRadius: 14,
-                background: "#141416",
-                color: "#FFFFFF",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 22,
-                fontWeight: 800,
-                letterSpacing: "-0.04em",
-              }}
-            >
-              SL
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={markSrc}
+              alt="Strata Labs"
+              width={52}
+              height={52}
+              style={{ borderRadius: 12 }}
+            />
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: 24, fontWeight: 800 }}>Strata Labs</span>
+              <span style={{ fontSize: 26, fontWeight: 800 }}>Strata Labs</span>
               <span style={{ fontSize: 15, color: "#64646E" }}>
                 Founder-Led Portfolio & AI Systems Studio
               </span>

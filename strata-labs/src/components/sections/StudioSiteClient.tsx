@@ -2,6 +2,7 @@
 
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Check, Minus } from "lucide-react";
 import { SERVICE_FORMATS, SITE_CONFIG } from "@/data/config";
 import { PROJECTS } from "@/data/projects";
@@ -213,9 +214,13 @@ export function StudioSiteClient() {
             {/* Left Intro Column */}
             <BlurFade className="flex flex-col justify-between lg:col-span-4 lg:pr-4">
               <div>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#141416] text-xs font-bold text-white">
-                  SL
-                </span>
+                <Image
+                  src="/images/stratalab-mark.png"
+                  alt={SITE_CONFIG.STUDIO_NAME}
+                  width={42}
+                  height={42}
+                  className="h-10 w-10 rounded-xl object-contain"
+                />
                 <h2 className="mt-5 text-3xl font-extrabold tracking-[-0.04em] text-[#141416] sm:text-4xl">
                   {t.sections.ownershipTitle}
                 </h2>
