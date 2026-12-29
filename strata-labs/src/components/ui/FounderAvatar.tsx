@@ -30,7 +30,7 @@ export function FounderAvatar({
           <div className="relative aspect-[4/5] w-full bg-[#F3F4F8]">
             <Image
               src={SITE_CONFIG.FOUNDER_IMAGE}
-              alt={`${SITE_CONFIG.FOUNDER_NAME} — ${SITE_CONFIG.FOUNDER_ROLE}`}
+              alt={`${SITE_CONFIG.FOUNDER_NAME}, ${SITE_CONFIG.FOUNDER_ROLE}`}
               fill
               priority={priority}
               sizes="(max-width: 768px) 100vw, 420px"
@@ -47,7 +47,7 @@ export function FounderAvatar({
               </span>
             </div>
             <p className="relative z-10 mt-5 text-sm font-semibold text-[#141416]">
-              {SITE_CONFIG.FOUNDER_NAME} — {SITE_CONFIG.STUDIO_NAME}
+              {SITE_CONFIG.FOUNDER_NAME} · {SITE_CONFIG.STUDIO_NAME}
             </p>
             <p className="relative z-10 mt-1 max-w-[220px] font-mono text-[11px] text-[#64646E]">
               Taruh foto editorial di public/images/founder.jpg untuk tampil otomatis
@@ -59,7 +59,7 @@ export function FounderAvatar({
           <div className="flex items-center justify-between gap-2">
             <div>
               <p className="text-sm font-semibold tracking-[-0.01em] text-[#141416]">
-                {SITE_CONFIG.FOUNDER_NAME} — {SITE_CONFIG.FOUNDER_ROLE}
+                {SITE_CONFIG.FOUNDER_NAME} · {SITE_CONFIG.FOUNDER_ROLE}
               </p>
               <p className="mt-0.5 font-mono text-[11px] text-[#64646E]">
                 {SITE_CONFIG.LOCATION} · 4 Live Systems

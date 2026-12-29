@@ -50,7 +50,7 @@ export function MenuDigitalPreview({
             <div className="text-xs leading-relaxed text-[#141416]">
               <span className="font-semibold">Asisten Menu AI: </span>
               <span className="text-[#64646E]">
-                Rekomendasi best seller —{" "}
+                Rekomendasi terlaris:{" "}
                 <strong className="font-medium text-[#141416]">
                   Ayam Geprek Sambal Matah
                 </strong>{" "}

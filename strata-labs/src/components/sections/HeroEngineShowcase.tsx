@@ -194,7 +194,7 @@ export function HeroEngineShowcase() {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="grid items-center gap-6 lg:grid-cols-12"
           >
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-600">
                   {activeProject.number} · {activeProject.category}
@@ -264,7 +264,7 @@ export function HeroEngineShowcase() {
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <ProjectPreview slug={activeProject.slug} expanded />
             </div>
           </motion.div>

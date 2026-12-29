@@ -19,7 +19,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.title} — Studi Kasus`,
+    title: `${project.title} | Studi Kasus`,
     description: `${project.tagline} (${project.highlightMetric}). Dibangun oleh Strata Labs dengan skema beli putus tanpa biaya langganan.`,
   };
 }

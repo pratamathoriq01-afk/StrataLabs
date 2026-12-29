@@ -293,7 +293,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
     ],
     brief: {
       riskBadgeStrong: "免费 15 分钟流程诊断与演示",
-      riskBadgeRest: "无需提前付定金 — 方案完全契合后再决定合作。",
+      riskBadgeRest: "无需提前付定金，方案完全契合后再决定合作。",
       checkmarks: [
         "创始人 24 小时内亲自回复沟通",
         "免费 15 分钟流程与利润诊断会议",
@@ -689,7 +689,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
     brief: {
       riskBadgeStrong: "15分間の業務診断・デモ体験が無料",
       riskBadgeRest:
-        "着手金不要 — 提案内容にご納得いただいた場合のみ進行します。",
+        "着手金不要です。提案内容にご納得いただいた場合のみ進行します。",
       checkmarks: [
         "代表より24時間以内に直接ご返信",
         "15分間の業務フロー無料診断セッション",
@@ -1085,7 +1085,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
     brief: {
       riskBadgeStrong: "15분 무료 업무 진단 및 시뮬레이션",
       riskBadgeRest:
-        "착수금 부담 없이 — 청사진이 딱 맞을 때만 진행하시면 됩니다.",
+        "착수금 부담 없이, 청사진이 딱 맞을 때만 진행하시면 됩니다.",
       checkmarks: [
         "파운더가 24시간 이내 직접 회신",
         "15분 무료 업무 흐름 및 마진 진단",
@@ -1460,7 +1460,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       {
         question: "هل النظام فعلاً بدفعة واحدة دون أي اشتراك شهري؟",
         answer:
-          "نعم — 0% رسوم ترخيص شهرية لـ Strata Labs. تدفع مرة واحدة للتطوير وتمتلك الكود وقاعدة البيانات بالكامل.",
+          "نعم، 0% رسوم ترخيص شهرية لـ Strata Labs. تدفع مرة واحدة للتطوير وتمتلك الكود وقاعدة البيانات بالكامل.",
       },
       {
         question: "ما الفرق بينكم وبين تطبيقات الكاشير بالاشتراك مثل Majoo و Moka؟",
@@ -1486,7 +1486,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
     brief: {
       riskBadgeStrong: "15 دقيقة مجانية لتشخيص العمل والمحاكاة",
       riskBadgeRest:
-        "قبل أي دفعة — لا تستمر إلا إذا كان المخطط مناسباً تماماً لعملك.",
+        "قبل أي دفعة، ولا تستمر إلا إذا كان المخطط مناسباً تماماً لعملك.",
       checkmarks: [
         "رد مباشر من المؤسس خلال 24 ساعة",
         "جلسة تشخيص مجانية لمدة 15 دقيقة",

@@ -45,7 +45,7 @@ function generateGroundedReply(
       q.includes("مطعم")
     ) {
       return {
-        text: "For cafes, restaurants, and F&B outlets, our top recommendation is **Custom POS Cashier & AI Digital Menu (ServeCore)**. You get a dynamic QRIS ordering catalog, AI Menu Assistant, 58mm thermal printing, and automated PSAK 118 profit reports — paid **once** with zero per-outlet monthly software fees.",
+        text: "For cafes, restaurants, and F&B outlets, our top recommendation is **Custom POS Cashier & AI Digital Menu (ServeCore)**. You get a dynamic QRIS ordering catalog, AI Menu Assistant, 58mm thermal printing, and automated PSAK 118 profit reports, paid **once** with zero per-outlet monthly software fees.",
         recommendedFormat: "Sistem Kasir POS & Menu Digital Custom",
         demoLink: {
           label: "View ServeCore POS Case Study",
@@ -98,7 +98,7 @@ function generateGroundedReply(
       q.includes("الخادم")
     ) {
       return {
-        text: "Strata Labs charges **0% monthly software license fees** forever. Standard SME operations can run on free or low-cost cloud tiers under your own private account — you only cover third-party costs if using a custom domain (~Rp 200k/year) or high-volume AI API quota.",
+        text: "Strata Labs charges **0% monthly software license fees** forever. Standard SME operations can run on free or low-cost cloud tiers under your own private account. You only cover third-party costs if using a custom domain (~Rp 200k/year) or high-volume AI API quota.",
         recommendedFormat: "Belum Yakin / Konsultasi Dulu",
       };
     }
@@ -120,7 +120,7 @@ function generateGroundedReply(
     q.includes("menu")
   ) {
     return {
-      text: "Untuk kafe, resto, atau bisnis F&B, format paling cocok adalah **Sistem Kasir POS & Menu Digital Custom (ServeCore)**. Anda langsung mendapat katalog pemesanan QRIS + Asisten Menu AI, layar kasir thermal 58mm, hingga laporan laba rugi PSAK 118 & pajak PB1 otomatis—cukup bayar sekali tanpa biaya sewa bulanan per outlet.",
+      text: "Untuk kafe, resto, atau bisnis F&B, format paling cocok adalah **Sistem Kasir POS & Menu Digital Custom (ServeCore)**. Anda langsung mendapat katalog pemesanan QRIS, Asisten Menu AI, layar kasir thermal 58mm, hingga laporan laba rugi PSAK 118 dan pajak PB1 otomatis. Cukup bayar sekali tanpa biaya sewa bulanan per outlet.",
       recommendedFormat: "Sistem Kasir POS & Menu Digital Custom",
       demoLink: {
         label: "Lihat Studi Kasus ServeCore POS",
@@ -220,7 +220,7 @@ function generateGroundedReply(
     q.includes("stok")
   ) {
     return {
-      text: "Untuk kebutuhan pengolahan data skala besar, pencatatan order B2B, stok gudang, atau CRM ringan, kami membangun **Web App Operasional Bisnis** yang mengikuti SOP unik perusahaan Anda—seperti arsitektur analitik yang sudah kami terapkan di **EquiLens (841+ Emiten BEI)**.",
+      text: "Untuk kebutuhan pengolahan data skala besar, pencatatan order B2B, stok gudang, atau CRM ringan, kami membangun **Web App Operasional Bisnis** yang mengikuti SOP unik perusahaan Anda, seperti arsitektur analitik yang sudah kami terapkan di **EquiLens (841+ Emiten BEI)**.",
       recommendedFormat: "Web App Operasional Bisnis",
       demoLink: {
         label: "Lihat Studi Kasus EquiLens",
@@ -238,7 +238,7 @@ function generateGroundedReply(
 const INITIAL_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
-  text: `Halo! Saya **Strata AI Consultant**. Sebelum lanjut chat langsung ke Mas ${SITE_CONFIG.FOUNDER_NAME}, silakan tanya apa saja di sini—mulai dari rekomendasi sistem sesuai jenis usahamu, perbandingan vs Majoo/Moka, estimasi budget, hingga skema beli putus.`,
+  text: `Halo! Saya **Strata AI Consultant**. Sebelum lanjut chat langsung ke Mas ${SITE_CONFIG.FOUNDER_NAME}, silakan tanya apa saja di sini, mulai dari rekomendasi sistem sesuai jenis usaha, perbandingan dengan Majoo/Moka, estimasi budget, hingga skema beli putus.`,
 };
 
 function renderSimpleBold(text: string) {
@@ -392,14 +392,15 @@ export function StrataAiAgentWidget() {
 
   return (
     <>
-      {/* Floating AI Consultant Launcher Pill */}
+      {/* Floating AI Consultant Launcher: Compact 48x48 circle on Mobile (zero content overlap!), clean pill on Desktop */}
       <div className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          aria-label="Buka Strata AI Consultant"
+          aria-label={open ? c.ai.closeBtn : t.sections.aiLauncher}
+          title={open ? c.ai.closeBtn : t.sections.aiLauncher}
           className={cn(
-            "group inline-flex items-center gap-2.5 rounded-full border px-4 py-3 text-xs font-semibold shadow-[0_14px_34px_rgba(20,20,22,0.18)] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer",
+            "group relative inline-flex h-12 w-12 items-center justify-center rounded-full border text-xs font-semibold shadow-[0_12px_30px_rgba(20,20,22,0.2)] transition-all hover:scale-[1.03] active:scale-[0.97] cursor-pointer sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-3",
             open
               ? "border-[#E5E6EC] bg-white text-[#141416]"
               : "border-[#2A2A32] bg-[#141416] text-white"
@@ -408,16 +409,16 @@ export function StrataAiAgentWidget() {
           {open ? (
             <>
               <X className="h-4 w-4" />
-              <span>{c.ai.closeBtn}</span>
+              <span className="hidden sm:inline">{c.ai.closeBtn}</span>
             </>
           ) : (
             <>
-              <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3 sm:static sm:h-2.5 sm:w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-white bg-emerald-400 sm:h-2.5 sm:w-2.5 sm:border-0" />
               </span>
-              <Sparkles className="h-3.5 w-3.5 text-indigo-300" />
-              <span>{t.sections.aiLauncher}</span>
+              <Sparkles className="h-5 w-5 text-indigo-300 sm:h-3.5 sm:w-3.5" />
+              <span className="hidden sm:inline">{t.sections.aiLauncher}</span>
             </>
           )}
         </button>

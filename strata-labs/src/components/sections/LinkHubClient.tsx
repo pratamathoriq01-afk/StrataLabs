@@ -114,14 +114,14 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
         {/* MAIN EDITORIAL BENTO GRID */}
         <div className="mt-6 grid gap-5 lg:grid-cols-12 lg:items-stretch">
           {/* LEFT COLUMN — FOUNDER IDENTITY EDITORIAL CARD */}
-          <BlurFade delay={0.06} className="lg:col-span-5">
+          <BlurFade delay={0.06} className="min-w-0 lg:col-span-5">
             <section className="flex h-full flex-col justify-between rounded-[28px] border border-[#E8E8EC] bg-white p-5 shadow-[0_14px_40px_rgba(20,20,22,0.04)] sm:p-6">
               <div>
                 {/* Framed Editorial Studio Portrait */}
                 <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[20px] border border-[#ECECF2] bg-[#F3F4F8] lg:aspect-[4/4.3]">
                   <Image
                     src={SITE_CONFIG.FOUNDER_IMAGE}
-                    alt={`${SITE_CONFIG.FOUNDER_NAME} — ${SITE_CONFIG.STUDIO_NAME}`}
+                    alt={`${SITE_CONFIG.FOUNDER_NAME}, ${SITE_CONFIG.STUDIO_NAME}`}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 420px"
@@ -144,7 +144,7 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
                 {/* Pitch Copy (Zero Double-Name Duplication) */}
                 <div className="mt-5">
                   <h1 className="text-balance text-xl font-extrabold tracking-[-0.03em] text-[#141416] sm:text-2xl">
-                    {SITE_CONFIG.FOUNDER_NAME} — {SITE_CONFIG.STUDIO_NAME}
+                    {SITE_CONFIG.FOUNDER_NAME} · {SITE_CONFIG.STUDIO_NAME}
                   </h1>
                   <p className="mt-2 text-pretty text-sm leading-[1.6] text-[#52525C]">
                     {t.bio.tagline}
@@ -189,7 +189,7 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
           </BlurFade>
 
           {/* RIGHT COLUMN — STUDIO PORTAL + 2×2 RICH DEMO BENTO + AI STRIP */}
-          <div className="flex flex-col justify-between gap-5 lg:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between gap-5 lg:col-span-7">
             {/* 1. Featured Studio Portal Card (Fixed BorderBeam) */}
             <BlurFade delay={0.1}>
               <Link

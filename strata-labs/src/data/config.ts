@@ -32,7 +32,8 @@ export const SITE_CONFIG = {
   FOUNDER_ROLE: "Financial & AI Systems Builder",
   LOCATION: "Malang & Jawa Timur",
   HANDLE: "@stratalabs.id",
-  TAGLINE: "Sistem Bisnis, Dashboard Profit & AI Custom — Tanpa Langganan.",
+  TAGLINE:
+    "Sistem bisnis, dashboard profit, dan AI custom dengan kepemilikan penuh tanpa biaya langganan.",
   AVAILABILITY_TEXT: "Slot Proyek Q1 2027 Tersedia",
   /**
    * Ganti dengan nomor WhatsApp bisnis Anda dalam format internasional tanpa '+' atau spasi.
@@ -142,7 +143,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: "02",
     title: "Rancangan & Estimasi Transparan",
     description:
-      "Anda menerima blueprint fitur, tampilan awal, jadwal pengerjaan, dan rincian biaya beli putus yang jelas di awal—tanpa biaya tersembunyi.",
+      "Anda menerima blueprint fitur, tampilan awal, jadwal pengerjaan, dan rincian biaya beli putus yang jelas sejak awal tanpa biaya tersembunyi.",
   },
   {
     number: "03",
@@ -162,7 +163,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Apakah benar skema beli putus tanpa biaya langganan bulanan?",
     answer:
-      "Benar — ada 0% biaya lisensi atau sewa software ke Strata Labs. Anda cukup membayar satu kali untuk pengembangan sistem, dan seluruh kode serta database menjadi aset bisnis Anda. Untuk operasional UMKM standar (ribuan transaksi/bulan), sistem dapat berjalan di tier cloud gratis/hemat atas akun privat Anda sendiri; Anda hanya menanggung biaya domain custom tahunan (~Rp 200rb/tahun) atau kuota API AI langsung ke penyedia jika pemakaian skala besar.",
+      "Benar, ada 0% biaya lisensi atau sewa software ke Strata Labs. Anda cukup membayar satu kali untuk pengembangan sistem, lalu seluruh kode serta database menjadi aset bisnis Anda. Untuk operasional UMKM standar (ribuan transaksi/bulan), sistem dapat berjalan di tier cloud gratis atau hemat atas akun privat Anda sendiri. Anda hanya menanggung biaya domain custom tahunan (~Rp 200rb/tahun) atau kuota API AI langsung ke penyedia jika pemakaian skala besar.",
   },
   {
     question: "Apa bedanya sistem Strata Labs dengan aplikasi kasir langganan seperti Majoo atau Moka?",

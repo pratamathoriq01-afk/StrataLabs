@@ -64,7 +64,7 @@ export const PROJECTS: ProjectItem[] = [
     productionSpecs: [
       "Hak akses login terpisah (Owner, Finance, & Head Kitchen / Produksi).",
       "Database resep & riwayat perubahan harga bahan baku privat 100% milik klien.",
-      "Model beli putus — bayar sekali tanpa biaya langganan software bulanan.",
+      "Model beli putus, bayar sekali tanpa biaya langganan software bulanan.",
       "Custom branding, penyesuaian struktur komisi kanal penjualan, & panduan tim.",
     ],
     demoNote:
@@ -105,7 +105,7 @@ export const PROJECTS: ProjectItem[] = [
     productionSpecs: [
       "Hak akses peran terpisah untuk analis, manajemen, atau member internal.",
       "Database privat 100% milik klien dengan arsitektur pipeline data yang terisolasi.",
-      "Model beli putus — tanpa biaya lisensi per-seat bulanan ke Strata Labs.",
+      "Model beli putus tanpa biaya lisensi per-seat bulanan ke Strata Labs.",
       "Custom indikator KPI, integrasi API sumber data internal perusahaan, & panduan penggunaan.",
     ],
   },
@@ -144,7 +144,7 @@ export const PROJECTS: ProjectItem[] = [
     productionSpecs: [
       "Hak akses manajemen katalog, promo, & jam buka langsung dari panel Owner/Admin.",
       "Database pesanan & data pelanggan privat 100% milik bisnis Anda (bukan milik agregator).",
-      "Model beli putus — bebas potongan komisi per transaksi seperti aplikasi pihak ketiga.",
+      "Model beli putus dan bebas potongan komisi per transaksi seperti aplikasi pihak ketiga.",
       "Custom domain, logo & warna brand restoran/kafe Anda, serta panduan onboarding staf.",
     ],
     demoNote:
@@ -185,7 +185,7 @@ export const PROJECTS: ProjectItem[] = [
     productionSpecs: [
       "Hak akses login terpisah (Owner, Admin/Manajer, & Kasir/Staf Dapur).",
       "Database transaksi & keuangan privat 100% milik dan dikendalikan klien.",
-      "Model beli putus — bayar sekali, tanpa biaya langganan per outlet/perangkat.",
+      "Model beli putus, bayar sekali tanpa biaya langganan per outlet atau perangkat.",
       "Custom branding, penyesuaian struk thermal & SOP kasir, serta pendampingan tim.",
     ],
     demoNote:

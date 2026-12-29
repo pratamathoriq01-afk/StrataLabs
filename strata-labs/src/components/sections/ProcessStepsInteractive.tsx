@@ -131,14 +131,14 @@ export function ProcessStepsInteractive() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">
+          <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
             {proc.eyebrow}
           </p>
-          <h2 className="mt-2 text-balance text-[clamp(1.5rem,2.8vw,2.35rem)] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#141416]">
+          <h2 className="mt-2 text-balance text-[clamp(1.5rem,2.8vw,2.35rem)] font-extrabold leading-[1.14] tracking-[-0.035em] text-[#141416]">
             {proc.title}
           </h2>
         </div>
-        <span className="hidden font-mono text-[11px] text-[#64646E] lg:inline">
+        <span className="hidden text-xs text-[#64646E] lg:inline">
           {proc.hint}
         </span>
       </div>

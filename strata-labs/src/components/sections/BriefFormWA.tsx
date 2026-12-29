@@ -51,14 +51,14 @@ export function BriefFormWA() {
       <div className="dot-grid-subtle pointer-events-none absolute inset-0 opacity-40" />
 
       <div className="relative z-10 grid items-start gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/85 px-3 py-1 font-mono text-[11px] font-semibold text-indigo-700 backdrop-blur-sm">
+        <div className="min-w-0 lg:col-span-5">
+          <p className="text-xs font-semibold text-indigo-700 sm:text-sm">
             {t.sections.briefBadge}
-          </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.04em] text-[#141416] sm:text-4xl">
+          </p>
+          <h2 className="mt-3 text-balance text-[clamp(1.5rem,2.8vw,2.35rem)] font-extrabold leading-[1.14] tracking-[-0.035em] text-[#141416]">
             {t.sections.briefTitle}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#64646E] sm:text-[15px]">
+          <p className="mt-3 text-pretty text-sm leading-[1.65] text-[#52525C] sm:text-[15px]">
             {t.sections.briefSub}
           </p>
 
@@ -89,7 +89,7 @@ export function BriefFormWA() {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <form
             onSubmit={handleSubmit}
             className="rounded-[24px] border border-white/90 bg-white/95 p-5 shadow-[0_14px_40px_rgba(20,20,22,0.06)] backdrop-blur-md sm:p-7"

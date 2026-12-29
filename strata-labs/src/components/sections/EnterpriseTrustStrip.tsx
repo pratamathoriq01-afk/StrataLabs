@@ -25,7 +25,6 @@ export function EnterpriseTrustStrip() {
         itemCount={trust.items.length}
         gridFrom="sm"
         desktopGridClassName="sm:grid-cols-2 lg:grid-cols-4 sm:gap-4"
-        slideClassName="w-[84%] max-w-[290px]"
         className="mt-6"
         ariaLabel={trust.eyebrow}
       >

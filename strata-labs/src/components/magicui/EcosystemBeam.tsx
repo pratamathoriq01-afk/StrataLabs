@@ -20,15 +20,15 @@ export function EcosystemBeam() {
   const { t, c } = useLanguage();
 
   return (
-    <div className="rounded-[28px] border border-[#E8E8EC] bg-white p-6 shadow-[0_12px_36px_rgba(20,20,22,0.03)] sm:p-8 lg:p-10">
+    <div className="rounded-[28px] border border-[#E8E8EC] bg-white p-5 shadow-[0_12px_36px_rgba(20,20,22,0.03)] sm:p-8 lg:p-10">
       <div className="max-w-2xl">
-        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">
+        <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
           {t.sections.beamEyebrow}
         </p>
-        <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.04em] text-[#141416] sm:text-3xl">
+        <h2 className="mt-2 text-balance text-[clamp(1.35rem,2.4vw,2rem)] font-extrabold leading-[1.15] tracking-[-0.035em] text-[#141416]">
           {t.sections.beamTitle}
         </h2>
-        <p className="mt-2.5 text-sm leading-relaxed text-[#64646E]">
+        <p className="mt-2.5 text-pretty text-sm leading-[1.65] text-[#52525C]">
           {t.sections.beamSub}
         </p>
       </div>

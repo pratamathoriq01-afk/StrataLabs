@@ -9,11 +9,11 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Strata Labs — Sistem Bisnis, Dashboard Profit & AI Custom",
+    default: "Strata Labs | Sistem Bisnis, Dashboard Profit & AI Custom",
     template: "%s | Strata Labs",
   },
   description:
-    "Founder-led studio oleh Thoriq (Financial & AI Systems Builder). Membangun Dashboard Profit SAK EMKM, Kasir POS Realtime, Web App Operasional, & AI Custom dengan skema beli putus tanpa biaya langganan bulanan.",
+    "Studio pengembangan sistem bisnis oleh Thoriq (Financial & AI Systems Builder). Membangun Dashboard Profit SAK EMKM, Kasir POS Realtime, Web App Operasional, dan AI Custom dengan skema beli putus tanpa biaya langganan bulanan.",
   keywords: [
     "Strata Labs",
     "Kasir POS Beli Putus",
@@ -22,18 +22,18 @@ export const metadata: Metadata = {
     "Jasa Web App Malang Surabaya",
     "AI Business Systems Indonesia",
   ],
-  authors: [{ name: "Thoriq — Strata Labs" }],
+  authors: [{ name: "Thoriq, Strata Labs" }],
   openGraph: {
     type: "website",
     locale: "id_ID",
     siteName: "Strata Labs",
-    title: "Strata Labs — Sistem Bisnis, Dashboard Profit & AI Custom",
+    title: "Strata Labs | Sistem Bisnis, Dashboard Profit & AI Custom",
     description:
-      "Bangun sistem kasir POS realtime, dashboard profit SAK EMKM, dan automasi AI custom dengan skema beli putus — 100% jadi aset bisnis Anda.",
+      "Bangun sistem kasir POS realtime, dashboard profit SAK EMKM, dan automasi AI custom dengan skema beli putus. 100% jadi aset bisnis Anda.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Strata Labs — Sistem Bisnis, Dashboard Profit & AI Custom",
+    title: "Strata Labs | Sistem Bisnis, Dashboard Profit & AI Custom",
     description:
       "4 sistem produksi live + jasa pembangunan sistem bisnis & AI custom tanpa biaya langganan bulanan.",
   },

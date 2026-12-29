@@ -7,27 +7,23 @@ import { cn } from "@/lib/utils";
 interface MobileSnapCarouselProps {
   children: React.ReactNode;
   itemCount: number;
-  /** Tailwind breakpoint class where the carousel switches to a static grid, e.g. "md" or "sm" */
+  /** Tailwind breakpoint where carousel switches to a static grid */
   gridFrom?: "sm" | "md";
   /** Desktop grid classes applied at/above gridFrom */
   desktopGridClassName: string;
-  /** Width class for each slide on mobile so the next card peeks clearly */
-  slideClassName?: string;
   className?: string;
   ariaLabel?: string;
 }
 
 /**
- * Reusable mobile-native horizontal snap carousel with card peek,
- * real-time pagination dots, and prev/next buttons — zero negative margins,
- * zero horizontal page wobble, seamless switch to desktop grid.
+ * Full-width mobile snap carousel (100% card width per slide on mobile so no neighboring
+ * card looks awkwardly cut off) with real-time pagination dots and prev/next buttons.
  */
 export function MobileSnapCarousel({
   children,
   itemCount,
   gridFrom = "md",
   desktopGridClassName,
-  slideClassName = "w-[85%] max-w-[360px]",
   className,
   ariaLabel = "Carousel",
 }: MobileSnapCarouselProps) {
@@ -91,17 +87,17 @@ export function MobileSnapCarousel({
       : "md:grid md:overflow-visible md:pb-0";
   const resetDesktopSlideClass =
     gridFrom === "sm"
-      ? "sm:w-auto sm:max-w-none sm:shrink"
-      : "md:w-auto md:max-w-none md:shrink";
+      ? "sm:w-auto sm:min-w-0 sm:shrink"
+      : "md:w-auto md:min-w-0 md:shrink";
 
   return (
-    <div className={cn("w-full", className)}>
+    <div className={cn("w-full min-w-0", className)}>
       <div
         ref={scrollerRef}
         role="region"
         aria-label={ariaLabel}
         className={cn(
-          "flex w-full snap-x snap-mandatory gap-3.5 overflow-x-auto pb-1 no-scrollbar",
+          "flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-1 no-scrollbar",
           resetDesktopTrackClass,
           desktopGridClassName
         )}
@@ -110,8 +106,7 @@ export function MobileSnapCarousel({
           <div
             key={idx}
             className={cn(
-              "shrink-0 snap-start",
-              slideClassName,
+              "w-full min-w-full shrink-0 snap-center",
               resetDesktopSlideClass
             )}
           >

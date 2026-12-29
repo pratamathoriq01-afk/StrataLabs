@@ -3,7 +3,7 @@ import path from "path";
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Strata Labs — Sistem Bisnis, Dashboard Profit SAK EMKM & AI Custom";
+  "Strata Labs | Sistem Bisnis, Dashboard Profit SAK EMKM & AI Custom";
 export const size = {
   width: 1200,
   height: 630,
@@ -95,7 +95,7 @@ export default function OpenGraphImage() {
               maxWidth: 960,
             }}
           >
-            Sistem Bisnis, Dashboard Profit & AI Custom — 100% Milik Anda.
+            Sistem bisnis, dashboard profit, dan AI custom milik penuh perusahaan Anda.
           </div>
           <div style={{ fontSize: 24, color: "#64646E", maxWidth: 880 }}>
             MarginLab SAK EMKM · EquiLens 841+ IDX · Menu Digital AI · ServeCore

@@ -94,7 +94,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       items: [
         {
           summary:
-            "Sistem dirancang dengan pemahaman manajemen keuangan, HPP 3 pilar SAK EMKM, pajak PB1, dan arus kas — bukan sekadar tampilan menarik.",
+            "Sistem dirancang dengan pemahaman manajemen keuangan, HPP 3 pilar SAK EMKM, pajak PB1, dan arus kas yang rapi.",
           businessProblem:
             "Banyak aplikasi hanya mencatat omzet kotor, sehingga owner kaget di akhir bulan saat kas menipis akibat komisi ojol 20%, diskon promo tanpa batas, dan biaya gas/kemasan yang tidak masuk HPP.",
           deliverables: [
@@ -164,8 +164,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       ],
     },
     calculator: {
-      eyebrow: "Kalkulator Penghematan · Beli Putus vs SaaS",
-      title: "Hitung Berapa Biaya Sewa Software yang Bisa Anda Hemat.",
+      eyebrow: "Kalkulator penghematan",
+      title: "Hitung berapa biaya sewa software yang bisa Anda hemat",
       sub: "Geser jumlah outlet dan durasi operasional untuk membandingkan akumulasi sewa POS langganan dengan skema beli putus Strata Labs.",
       tierPro: "Paket Pro",
       tierPrime: "Paket Prime / Enterprise",
@@ -210,8 +210,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       },
     ],
     process: {
-      eyebrow: "Alur Kerja",
-      title: "Terstruktur dari Brief hingga Serah Terima Aset.",
+      eyebrow: "Alur kerja",
+      title: "Alur kerja terstruktur dari brief hingga serah terima aset",
       hint: "Klik tiap tahap untuk lihat detail & output",
       stepBadge: "TAHAP",
       prepHeading: "Yang Perlu Anda Siapkan",
@@ -238,7 +238,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         {
           title: "Rancangan & Estimasi Transparan",
           summary:
-            "Anda menerima blueprint fitur, tampilan awal, jadwal pengerjaan, dan rincian biaya beli putus yang jelas di awal—tanpa biaya tersembunyi.",
+            "Anda menerima blueprint fitur, tampilan awal, jadwal pengerjaan, dan rincian biaya beli putus yang jelas sejak awal tanpa biaya tersembunyi.",
           duration: "1–2 Hari Kerja",
           clientPrep:
             "Review dokumen scope singkat, konfirmasi daftar fitur inti, dan pembayaran DP 50% untuk memulai pembangunan.",
@@ -280,7 +280,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       {
         question: "Apakah benar skema beli putus tanpa biaya langganan bulanan?",
         answer:
-          "Benar — ada 0% biaya lisensi atau sewa software ke Strata Labs. Anda cukup membayar satu kali untuk pengembangan sistem, dan seluruh kode serta database menjadi aset bisnis Anda. Untuk operasional UMKM standar (ribuan transaksi/bulan), sistem dapat berjalan di tier cloud gratis/hemat atas akun privat Anda sendiri; Anda hanya menanggung biaya domain custom tahunan (~Rp 200rb/tahun) atau kuota API AI langsung ke penyedia jika pemakaian skala besar.",
+          "Benar, ada 0% biaya lisensi atau sewa software ke Strata Labs. Anda cukup membayar satu kali untuk pengembangan sistem, lalu seluruh kode serta database menjadi aset bisnis Anda. Untuk operasional UMKM standar (ribuan transaksi/bulan), sistem dapat berjalan di tier cloud gratis atau hemat atas akun privat Anda sendiri. Anda hanya menanggung biaya domain custom tahunan (~Rp 200rb/tahun) atau kuota API AI langsung ke penyedia jika pemakaian skala besar.",
       },
       {
         question:
@@ -307,7 +307,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
     brief: {
       riskBadgeStrong: "Gratis 15 menit bedah alur & simulasi",
       riskBadgeRest:
-        "sebelum komitmen DP — Anda hanya lanjut jika blueprint benar-benar cocok.",
+        "sebelum komitmen DP. Anda hanya lanjut jika blueprint benar-benar cocok.",
       checkmarks: [
         "Respon langsung Founder maksimal 1×24 jam",
         "Sesi bedah alur kerja gratis 15 menit (online / tatap muka Malang)",
@@ -338,7 +338,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         "Tanya-tanya dulu ke Strata AI Consultant (24/7) untuk cek estimasi & kecocokan sistem sebelum chat langsung ke Thoriq.",
       bannerCta: "Tanya AI Consultant Sekarang",
       welcome:
-        "Halo! Saya **Strata AI Consultant**. Sebelum lanjut chat langsung ke Mas Thoriq, silakan tanya apa saja di sini—mulai dari rekomendasi sistem sesuai jenis usahamu, perbandingan vs Majoo/Moka, estimasi budget, hingga skema beli putus.",
+        "Halo! Saya **Strata AI Consultant**. Sebelum lanjut chat langsung ke Mas Thoriq, silakan tanya apa saja di sini, mulai dari rekomendasi sistem sesuai jenis usaha, perbandingan dengan Majoo/Moka, estimasi budget, hingga skema beli putus.",
       quickHeading: "Pertanyaan Cepat:",
       quickQuestions: [
         "Saya punya kafe/resto, cocoknya sistem apa?",
@@ -356,7 +356,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       items: [
         {
           title: "Enkripsi TLS & Database Privat",
-          desc: "Seluruh transaksi dan laporan berjalan di atas HTTPS/TLS menuju database privat akun Anda — tidak pernah dicampur dengan data bisnis lain.",
+          desc: "Seluruh transaksi dan laporan berjalan di atas HTTPS/TLS menuju database privat akun Anda dan tidak pernah dicampur dengan data bisnis lain.",
         },
         {
           title: "100% Kepemilikan Source Code",
@@ -496,7 +496,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       items: [
         {
           summary:
-            "Engineered with real accounting logic—3-pillar SAK EMKM COGS, PB1 tax allocation, and cash-flow clarity, not merely pretty screens.",
+            "Engineered with real accounting logic, including 3-pillar SAK EMKM COGS, PB1 tax allocation, and cash-flow clarity.",
           businessProblem:
             "Most apps only log gross sales, leaving owners shocked at month-end when cash shrinks from 20% delivery commissions, unsimulated promo subsidies, and untracked utilities/packaging.",
           deliverables: [
@@ -641,7 +641,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         {
           title: "Blueprint & Transparent Quote",
           summary:
-            "Receive a feature blueprint, UI preview, milestone schedule, and fixed one-time pricing upfront—zero hidden fees.",
+            "Receive a feature blueprint, UI preview, milestone schedule, and fixed one-time pricing upfront with zero hidden fees.",
           duration: "1–2 Business Days",
           clientPrep:
             "Review the concise scope document, confirm core features, and settle the 50% upfront deposit to kick off.",
@@ -683,7 +683,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       {
         question: "Is it truly a one-time payment with zero monthly software fees?",
         answer:
-          "Yes — there is 0% recurring software license fee to Strata Labs. You pay once for development, and 100% of the code and database belong to your business. Standard SME traffic runs on free or low-cost cloud tiers under your own account; you only pay third parties if you want a custom domain (~Rp 200k/yr) or high-volume AI API usage.",
+          "Yes, there is 0% recurring software license fee to Strata Labs. You pay once for development, and 100% of the code and database belong to your business. Standard SME traffic runs on free or low-cost cloud tiers under your own account. You only pay third parties if you want a custom domain (~Rp 200k/yr) or high-volume AI API usage.",
       },
       {
         question: "How is Strata Labs different from subscription POS apps like Majoo or Moka?",
@@ -709,7 +709,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
     brief: {
       riskBadgeStrong: "Free 15-min workflow audit & simulation",
       riskBadgeRest:
-        "before any deposit — you only proceed if the blueprint fits your business.",
+        "before any deposit. You only proceed if the blueprint fits your business.",
       checkmarks: [
         "Direct founder reply within 24 hours",
         "Free 15-min workflow audit (online or in-person East Java)",
@@ -740,7 +740,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         "Chat with Strata AI Consultant (24/7) to check scope, savings, and system fit before messaging Thoriq directly.",
       bannerCta: "Ask AI Consultant Now",
       welcome:
-        "Hi! I'm **Strata AI Consultant**. Before chatting directly with Thoriq, feel free to ask anything here—system recommendations for your industry, one-time vs Majoo/Moka comparison, budget ranges, or timelines.",
+        "Hi! I'm **Strata AI Consultant**. Before chatting directly with Thoriq, feel free to ask anything here: system recommendations for your industry, one-time vs Majoo/Moka comparison, budget ranges, or timelines.",
       quickHeading: "Quick Questions:",
       quickQuestions: [
         "I run a cafe/restaurant, which system fits best?",
@@ -758,11 +758,11 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       items: [
         {
           title: "TLS Encryption & Private DB",
-          desc: "Every transaction and report runs over HTTPS/TLS into your own private cloud database—never pooled with other businesses.",
+          desc: "Every transaction and report runs over HTTPS/TLS into your own private cloud database and is never pooled with other businesses.",
         },
         {
           title: "100% Source Code Ownership",
-          desc: "Full Git repository and clean architecture are transferred upon completion—permanent intellectual property for your company.",
+          desc: "Full Git repository and clean architecture are transferred upon completion as permanent intellectual property for your company.",
         },
         {
           title: "Zero Vendor Lock-In",
@@ -898,7 +898,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       items: [
         {
           summary:
-            "Direka dengan logik kewangan sebenar — pengiraan kos 3 teras, cukai restoran, dan aliran tunai, bukan sekadar paparan cantik.",
+            "Direka dengan logik kewangan sebenar termasuk pengiraan kos 3 teras, cukai restoran, dan aliran tunai yang jelas.",
           businessProblem:
             "Kebanyakan aplikasi hanya merekod jualan kasar sehingga pemilik terkejut apabila tunai susut akibat komisen aplikasi 20% dan subsidi diskaun.",
           deliverables: [
@@ -1085,7 +1085,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       {
         question: "Adakah benar skim beli putus tanpa yuran langganan bulanan?",
         answer:
-          "Benar — 0% yuran lesen perisian kepada Strata Labs. Anda hanya bayar sekali dan semua kod serta pangkalan data menjadi milik penuh perniagaan anda.",
+          "Benar, 0% yuran lesen perisian kepada Strata Labs. Anda hanya bayar sekali dan semua kod serta pangkalan data menjadi milik penuh perniagaan anda.",
       },
       {
         question: "Apakah bezanya dengan aplikasi POS langganan seperti Majoo atau Moka?",
@@ -1111,7 +1111,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
     brief: {
       riskBadgeStrong: "Audit aliran & simulasi 15 minit percuma",
       riskBadgeRest:
-        "sebelum sebarang deposit — anda hanya teruskan jika pelannya benar-benar sesuai.",
+        "sebelum sebarang deposit. Anda hanya teruskan jika pelannya benar-benar sesuai.",
       checkmarks: [
         "Maklum balas terus Pengasas dalam 24 jam",
         "Sesi audit aliran kerja percuma 15 minit",
@@ -1142,7 +1142,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         "Tanya Strata AI Consultant (24/7) untuk menyemak anggaran & kesesuaian sistem sebelum berhubung terus dengan Thoriq.",
       bannerCta: "Tanya AI Consultant Sekarang",
       welcome:
-        "Hai! Saya **Strata AI Consultant**. Sebelum berbual terus dengan Thoriq, tanya apa sahaja di sini — cadangan sistem, perbandingan beli putus vs SaaS, anggaran bajet atau tempoh siap.",
+        "Hai! Saya **Strata AI Consultant**. Sebelum berbual terus dengan Thoriq, tanya apa sahaja di sini tentang cadangan sistem, perbandingan beli putus vs SaaS, anggaran bajet, atau tempoh siap.",
       quickHeading: "Soalan Pantas:",
       quickQuestions: [
         "Saya ada kafe/restoran, sistem apa paling sesuai?",
@@ -1487,7 +1487,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       {
         question: "¿Realmente es pago único sin cuotas mensuales de software?",
         answer:
-          "Sí — 0% renta o licencia mensual para Strata Labs. Pagas una sola vez por el desarrollo y el código y base de datos son 100% tuyos.",
+          "Sí, 0% renta o licencia mensual para Strata Labs. Pagas una sola vez por el desarrollo y el código y base de datos son 100% tuyos.",
       },
       {
         question: "¿En qué se diferencia de apps POS por suscripción como Majoo o Moka?",
@@ -1513,7 +1513,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
     brief: {
       riskBadgeStrong: "15 min gratis de auditoría y simulación",
       riskBadgeRest:
-        "antes de cualquier anticipo — solo avanzas si el plan encaja con tu negocio.",
+        "antes de cualquier anticipo. Solo avanzas si el plan encaja con tu negocio.",
       checkmarks: [
         "Respuesta directa del fundador en menos de 24 h",
         "Auditoría gratuita de flujos de 15 minutos",
