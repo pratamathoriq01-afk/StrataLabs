@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ArrowRight, Play, Pause } from "lucide-react";
@@ -60,9 +60,23 @@ const TAB_STATS: Record<
 
 export function HeroEngineShowcase() {
   const { c } = useLanguage();
+  const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+
+  const selectSlideFromBottom = (idx: number) => {
+    setActiveIndex(idx);
+    if (containerRef.current) {
+      const top = containerRef.current.getBoundingClientRect().top;
+      if (top < 72) {
+        containerRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    }
+  };
 
   const activeProject = PROJECTS[activeIndex] ?? PROJECTS[0];
   const stat = TAB_STATS[activeProject.slug];
@@ -80,9 +94,10 @@ export function HeroEngineShowcase() {
 
   return (
     <div
+      ref={containerRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="mist-hero relative overflow-hidden rounded-[28px] border border-[#E8E8EC] p-4 shadow-[0_20px_60px_rgba(20,20,22,0.04)] sm:p-6 lg:p-8"
+      className="mist-hero relative scroll-mt-20 overflow-hidden rounded-[28px] border border-[#E8E8EC] p-4 shadow-[0_20px_60px_rgba(20,20,22,0.04)] sm:p-6 lg:p-8"
     >
       <div className="dot-grid-subtle pointer-events-none absolute inset-0 opacity-50" />
 
@@ -249,7 +264,7 @@ export function HeroEngineShowcase() {
                 key={p.slug}
                 type="button"
                 aria-label={`Tampilkan ${p.title}`}
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => selectSlideFromBottom(idx)}
                 className={cn(
                   "h-1.5 rounded-full transition-all cursor-pointer",
                   idx === activeIndex
