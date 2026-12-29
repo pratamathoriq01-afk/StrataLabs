@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export function MarginLabPreview({ expanded = false }: { expanded?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: false, margin: "-20px" });
+  const inView = useInView(ref, { once: true, margin: "-20px" });
 
   const pillars = [
     { label: "Bahan Utama", value: "Rp 7.850", pct: 75.1, bar: "bg-emerald-500" },

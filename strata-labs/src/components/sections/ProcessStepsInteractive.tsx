@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CheckCircle2,
   Clock,
   ArrowRight,
+  ArrowLeft,
   ChevronDown,
   FileCheck2,
 } from "lucide-react";
@@ -17,20 +18,9 @@ const STEP_NUMBERS = ["01", "02", "03", "04"] as const;
 export function ProcessStepsInteractive() {
   const { c } = useLanguage();
   const proc = c.process;
-  const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const [activeIdx, setActiveIdx] = useState<number | null>(0);
-  const current = activeIdx !== null ? proc.steps[activeIdx] : null;
-  const currentNumber = activeIdx !== null ? STEP_NUMBERS[activeIdx] : null;
-
-  const goToNextStep = (nextIdx: number) => {
-    setActiveIdx(nextIdx);
-    requestAnimationFrame(() => {
-      const el = stepRefs.current[nextIdx];
-      if (el && window.innerWidth < 1024) {
-        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-    });
-  };
+  const [activeIdx, setActiveIdx] = useState<number>(0);
+  const current = proc.steps[activeIdx] ?? proc.steps[0];
+  const currentNumber = STEP_NUMBERS[activeIdx] ?? "01";
 
   const renderStepDetail = (
     idx: number,
@@ -51,8 +41,11 @@ export function ProcessStepsInteractive() {
         <h4 className="mt-3 text-lg font-bold tracking-[-0.02em] text-[#141416] sm:text-xl">
           {step.title}
         </h4>
+        <p className="mt-1.5 text-xs leading-relaxed text-[#64646E] lg:hidden">
+          {step.summary}
+        </p>
 
-        <div className="mt-4 rounded-2xl border border-[#EFEFF4] bg-[#FAFAFC] p-4">
+        <div className="mt-4 rounded-2xl border border-[#EFEFF4] bg-[#FAFAFC] p-3.5 sm:p-4">
           <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#64646E]">
             <FileCheck2 className="h-3.5 w-3.5 text-indigo-600" />
             {proc.prepHeading}
@@ -82,20 +75,32 @@ export function ProcessStepsInteractive() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#F1F1F5] pt-4">
-          {idx < proc.steps.length - 1 ? (
-            <button
-              type="button"
-              onClick={() => goToNextStep(idx + 1)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline cursor-pointer"
-            >
-              {proc.nextStepLabel} ({STEP_NUMBERS[idx + 1]})
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          ) : (
-            <span className="font-mono text-[11px] text-emerald-700">
-              {proc.doneNote}
-            </span>
-          )}
+          <div className="flex items-center gap-3">
+            {idx > 0 && (
+              <button
+                type="button"
+                onClick={() => setActiveIdx(idx - 1)}
+                aria-label="Tahap sebelumnya"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E6EC] bg-white text-[#141416] transition-colors hover:border-[#141416] cursor-pointer lg:hidden"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+              </button>
+            )}
+            {idx < proc.steps.length - 1 ? (
+              <button
+                type="button"
+                onClick={() => setActiveIdx(idx + 1)}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline cursor-pointer"
+              >
+                {proc.nextStepLabel} ({STEP_NUMBERS[idx + 1]})
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            ) : (
+              <span className="font-mono text-[11px] text-emerald-700">
+                {proc.doneNote}
+              </span>
+            )}
+          </div>
 
           <a
             href="#brief"
@@ -116,35 +121,78 @@ export function ProcessStepsInteractive() {
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">
             {proc.eyebrow}
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-[-0.04em] text-[#141416] sm:text-4xl">
+          <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.04em] text-[#141416] sm:text-4xl">
             {proc.title}
           </h2>
         </div>
-        <span className="font-mono text-[11px] text-[#64646E]">
+        <span className="hidden font-mono text-[11px] text-[#64646E] lg:inline">
           {proc.hint}
         </span>
       </div>
 
-      <div className="mt-8 grid gap-4 lg:grid-cols-4">
-        {proc.steps.map((step, idx) => {
-          const isActive = idx === activeIdx;
-          const num = STEP_NUMBERS[idx];
-          return (
-            <div
-              key={num}
-              ref={(el) => {
-                stepRefs.current[idx] = el;
-              }}
-              className="flex flex-col scroll-mt-20"
-            >
+      {/* MOBILE & TABLET IN-PLACE 4-STEP STEPPER (< lg) — Zero scrolling, zero elongation! */}
+      <div className="mt-5 lg:hidden">
+        <div
+          role="tablist"
+          aria-label={proc.eyebrow}
+          className="grid grid-cols-4 gap-1.5 rounded-2xl border border-[#E5E6EC] bg-white p-1.5 shadow-2xs"
+        >
+          {STEP_NUMBERS.map((num, idx) => {
+            const isActive = idx === activeIdx;
+            const isDone = idx < activeIdx;
+            return (
               <button
+                key={num}
+                role="tab"
                 type="button"
-                onClick={() =>
-                  setActiveIdx((curr) => (curr === idx ? null : idx))
-                }
+                aria-selected={isActive}
+                onClick={() => setActiveIdx(idx)}
+                className={cn(
+                  "flex flex-col items-center justify-center rounded-xl py-2 transition-all cursor-pointer",
+                  isActive
+                    ? "bg-[#141416] text-white shadow-xs"
+                    : isDone
+                      ? "bg-emerald-50/80 text-emerald-800"
+                      : "text-[#64646E] hover:bg-[#F5F6FA]"
+                )}
+              >
+                <span className="font-mono text-xs font-bold">{num}</span>
+                <span className="mt-0.5 text-[9px] font-medium opacity-80">
+                  {proc.stepBadge}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentNumber}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-3 rounded-[22px] border border-[#E2E4F0] bg-white p-5 shadow-[0_10px_28px_rgba(20,20,22,0.04)]"
+          >
+            {renderStepDetail(activeIdx, current, currentNumber)}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* DESKTOP 4-COLUMN STEP CARDS + FULL-WIDTH DRAWER (lg+) */}
+      <div className="hidden lg:block">
+        <div className="mt-8 grid gap-4 lg:grid-cols-4">
+          {proc.steps.map((step, idx) => {
+            const isActive = idx === activeIdx;
+            const num = STEP_NUMBERS[idx];
+            return (
+              <button
+                key={num}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
                 aria-expanded={isActive}
                 className={cn(
-                  "flex h-full w-full flex-col justify-between rounded-[22px] border bg-white p-5 text-left transition-all cursor-pointer",
+                  "flex h-full flex-col justify-between rounded-[22px] border bg-white p-5 text-left transition-all cursor-pointer",
                   isActive
                     ? "border-[#141416] shadow-[0_14px_34px_rgba(20,20,22,0.08)] ring-1 ring-[#141416]"
                     : "border-[#E8E8EC] hover:border-[#C5C5D0]"
@@ -184,43 +232,23 @@ export function ProcessStepsInteractive() {
                   />
                 </div>
               </button>
+            );
+          })}
+        </div>
 
-              {/* MOBILE & TABLET INLINE ACCORDION — Opens directly below tapped step (zero scrolling needed!) */}
-              <AnimatePresence initial={false}>
-                {isActive && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden lg:hidden"
-                  >
-                    <div className="mt-3 rounded-[22px] border border-[#E2E4F0] bg-white p-5 shadow-[0_10px_28px_rgba(20,20,22,0.05)]">
-                      {renderStepDetail(idx, step, num)}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* DESKTOP FULL-WIDTH STEP DETAIL DRAWER (lg+) */}
-      <AnimatePresence mode="wait">
-        {activeIdx !== null && current && currentNumber && (
+        <AnimatePresence mode="wait">
           <motion.div
             key={currentNumber}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 hidden rounded-[24px] border border-[#E8E8EC] bg-white p-6 shadow-[0_10px_30px_rgba(20,20,22,0.04)] lg:block sm:p-7"
+            className="mt-5 rounded-[24px] border border-[#E8E8EC] bg-white p-6 shadow-[0_10px_30px_rgba(20,20,22,0.04)] sm:p-7"
           >
             {renderStepDetail(activeIdx, current, currentNumber)}
           </motion.div>
-        )}
-      </AnimatePresence>
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

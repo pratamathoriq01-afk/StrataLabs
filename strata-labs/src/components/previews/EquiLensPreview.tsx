@@ -5,14 +5,14 @@ import { motion, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const TICKERS = [
-  { code: "BBCA", metric: "Big 4 Bank", val: "Rp 6.000", delta: "+0,8%", up: true },
-  { code: "ADRO", metric: "Energi", val: "Rp 2.380", delta: "+0,4%", up: true },
-  { code: "ICBP", metric: "Consumer", val: "Rp 6.875", delta: "-0,7%", up: false },
+  { code: "BBCA", metric: "Big 4 Bank", val: "ROE 21,4%", delta: "MoS +12%", up: true },
+  { code: "ADRO", metric: "Energi", val: "Div 11,8%", delta: "DER 0,18x", up: true },
+  { code: "ICBP", metric: "Consumer", val: "NPM 14,2%", delta: "FCF +", up: true },
 ];
 
 export function EquiLensPreview({ expanded = false }: { expanded?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: false, margin: "-20px" });
+  const inView = useInView(ref, { once: true, margin: "-20px" });
 
   return (
     <div

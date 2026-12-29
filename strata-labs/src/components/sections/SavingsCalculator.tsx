@@ -8,22 +8,27 @@ import { cn } from "@/lib/utils";
 
 type SaasTier = "pro" | "prime";
 
-const SAAS_RATES: Record<SaasTier, { monthlyPerOutlet: number; note: string }> =
-  {
-    pro: {
-      monthlyPerOutlet: 499_000,
-      note: "Rp 499k / outlet / mo",
-    },
-    prime: {
-      monthlyPerOutlet: 999_000,
-      note: "Rp 999k / outlet / mo",
-    },
-  };
+const SAAS_RATES: Record<
+  SaasTier,
+  { monthlyPerOutlet: number; noteId: string; noteEn: string }
+> = {
+  pro: {
+    monthlyPerOutlet: 499_000,
+    noteId: "Rp 499rb / outlet / bln",
+    noteEn: "Rp 499k / outlet / mo",
+  },
+  prime: {
+    monthlyPerOutlet: 999_000,
+    noteId: "Rp 999rb / outlet / bln",
+    noteEn: "Rp 999k / outlet / mo",
+  },
+};
 
 const ILLUSTRATIVE_ONETIME_BUILD = 5_500_000;
 
 export function SavingsCalculator() {
-  const { c } = useLanguage();
+  const { locale, c } = useLanguage();
+  const isIdOrMs = locale === "id" || locale === "ms";
   const calc = c.calculator;
   const [outlets, setOutlets] = useState<number>(2);
   const [years, setYears] = useState<number>(2);
@@ -146,7 +151,7 @@ export function SavingsCalculator() {
             <div className="flex items-center justify-between gap-2">
               <span>{calc.refSaasLabel}</span>
               <span className="font-mono font-semibold text-[#141416]">
-                {SAAS_RATES[tier].note}
+                {isIdOrMs ? SAAS_RATES[tier].noteId : SAAS_RATES[tier].noteEn}
               </span>
             </div>
             <div className="mt-1.5 flex items-center justify-between gap-2">
