@@ -1,0 +1,12 @@
+# Local raw assets, reference videos, and separate project clones (kept locally only)
+Founder.jpg/
+Logo StrataLab/
+Referensi/
+repos/
+
+# Dependencies, build artifacts & secrets
+**/node_modules/
+**/.next/
+**/.vercel/
+**/.env*
+.DS_Store
