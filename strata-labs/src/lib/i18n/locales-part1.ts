@@ -351,24 +351,24 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       inputPlaceholder: "Tanya soal kasir POS, HPP, budget, atau SOP...",
     },
     enterpriseTrust: {
-      eyebrow: "Standar Keamanan & Kepemilikan Enterprise",
-      title: "Dibangun Layaknya Aset Korporat, Bebas Ketergantungan Vendor.",
+      eyebrow: "Keamanan data & tata kelola",
+      title: "Enkripsi terverifikasi dan hak milik penuh tanpa ketergantungan vendor",
       items: [
         {
-          title: "Enkripsi TLS & Database Privat",
-          desc: "Seluruh transaksi dan laporan berjalan di atas HTTPS/TLS menuju database privat akun Anda dan tidak pernah dicampur dengan data bisnis lain.",
+          title: "Enkripsi HTTPS/TLS 1.3 & Header A+",
+          desc: "Seluruh lalu lintas transaksi, formulir, dan API terenkripsi saat transit dengan perlindungan header keamanan ketat (CSP, HSTS, anti-clickjacking).",
         },
         {
-          title: "100% Kepemilikan Source Code",
-          desc: "Repository Git & arsitektur kode penuh diserahkan setelah pelunasan; aset digital sepenuhnya milik perusahaan Anda.",
+          title: "Isolasi Database Privat 100%",
+          desc: "Database bisnis berjalan di akun cloud privat milik perusahaan Anda sendiri dan tidak pernah dicampur dengan data bisnis lain.",
         },
         {
-          title: "Zero Vendor Lock-In",
-          desc: "Tidak terikat sewa bulanan per-outlet dan dapat dikembangkan lanjutan oleh tim internal maupun partner Anda kapan saja.",
+          title: "Kepemilikan Penuh Source Code",
+          desc: "Repositori Git dan arsitektur kode diserahkan penuh pasca serah terima; aset digital bebas dikembangkan oleh tim internal kapan saja.",
         },
         {
-          title: "Garansi Bug & Panduan Staf",
-          desc: "Termasuk garansi perbaikan bug teknis pasca-rilis serta sesi onboarding 30 menit agar kasir dan admin langsung siap operasional.",
+          title: "Kontrol Akses Peran & Proteksi Sandbox",
+          desc: "Pemisahan hak akses Owner, Admin, dan Kasir dengan proteksi autentikasi staf, serta mode demo publik yang terisolasi dari data nyata.",
         },
       ],
     },
@@ -753,24 +753,24 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       inputPlaceholder: "Ask about POS, COGS, budget, or custom SOP...",
     },
     enterpriseTrust: {
-      eyebrow: "Enterprise Security & Ownership Guarantee",
-      title: "Engineered as a Corporate Asset, With Zero Vendor Lock-In.",
+      eyebrow: "Data security & governance",
+      title: "Verified encryption and full ownership with zero vendor lock-in",
       items: [
         {
-          title: "TLS Encryption & Private DB",
-          desc: "Every transaction and report runs over HTTPS/TLS into your own private cloud database and is never pooled with other businesses.",
+          title: "HTTPS/TLS 1.3 & Hardened Headers",
+          desc: "Every transaction, form, and API request runs encrypted in transit with strict security headers (CSP, HSTS preload, anti-clickjacking).",
         },
         {
-          title: "100% Source Code Ownership",
-          desc: "Full Git repository and clean architecture are transferred upon completion as permanent intellectual property for your company.",
+          title: "100% Private Database Isolation",
+          desc: "Your operational database runs inside your own private cloud account and is never pooled with other businesses.",
         },
         {
-          title: "Zero Vendor Lock-In",
-          desc: "No per-outlet monthly license tax; your internal developers or future partners can extend the codebase anytime.",
+          title: "Full Source Code Ownership",
+          desc: "The complete Git repository and clean architecture are transferred upon handover as permanent intellectual property for your company.",
         },
         {
-          title: "Bug Warranty & Staff Onboarding",
-          desc: "Includes post-launch bug-fix warranty plus hands-on onboarding so cashiers and admins operate smoothly from day one.",
+          title: "Role-Based Access & Sandbox Isolation",
+          desc: "Separate Owner, Admin, and Cashier permissions with staff authentication, plus public demos strictly isolated from production data.",
         },
       ],
     },

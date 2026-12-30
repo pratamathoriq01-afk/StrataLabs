@@ -68,7 +68,7 @@ STRICT GROUNDED FACTS:
   4) ServeCore POS: Realtime POS cashier, 58mm thermal receipt, PSAK 118 profit/loss, PB1 tax & AI Copilot.
 - 4 Custom Formats built for clients:
   1) Dashboard Profit & Laporan Otomatis (est. 1-2 weeks, indicative starting ~Rp 3-5 Juta)
-  2) Sistem Kasir POS & Menu Digital Custom (est. 2-3 weeks, indicative starting ~Rp 5-10 Juta)
+  2) Sistem Kasir POS & Menu Digital Custom (est. 2-3 weeks, indicative starting ~Rp 5-15 Juta)
   3) Web App Operasional Bisnis (est. 2-4 weeks, scope-based)
   4) Automasi & AI Agent Custom (est. 1-3 weeks, scope-based)
 - Payment terms: 50% DP upfront, 50% upon UAT/go-live handover. Free 15-minute workflow audit via WhatsApp or offline meeting in Malang/Batu.
@@ -141,10 +141,13 @@ export async function POST(request: Request) {
     const timeout = setTimeout(() => controller.abort(), 9000);
 
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
         signal: controller.signal,
         body: JSON.stringify({
           systemInstruction: {

@@ -7,6 +7,7 @@ import { SERVICE_FORMATS, SITE_CONFIG } from "@/data/config";
 import { Navbar } from "@/components/sections/Navbar";
 import { HeroEngineShowcase } from "@/components/sections/HeroEngineShowcase";
 import { ProcessStepsInteractive } from "@/components/sections/ProcessStepsInteractive";
+import { EnterpriseTrustStrip } from "@/components/sections/EnterpriseTrustStrip";
 import { SavingsCalculator } from "@/components/sections/SavingsCalculator";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { BriefFormWA } from "@/components/sections/BriefFormWA";
@@ -402,7 +403,7 @@ export function StudioSiteClient() {
           </div>
         </section>
 
-        {/* BAB 5: ALUR KERJA 4 TAHAP (SWIPEABLE + STEPPER) */}
+        {/* BAB 5: ALUR KERJA 4 TAHAP (SWIPEABLE + COLLAPSIBLE) */}
         <section
           id="alur"
           className="scroll-mt-24 border-y border-[#EAEBF0] bg-white"
@@ -414,35 +415,47 @@ export function StudioSiteClient() {
           </div>
         </section>
 
-        {/* BAB 6: FAQ RINGKAS + INLINE PROMPT AI */}
+        {/* BAB 6: KEAMANAN DATA & ENKRIPSI (MEKARI-STYLE OPEN GOVERNANCE BAND) */}
+        <section
+          id="keamanan"
+          className="scroll-mt-24 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
+        >
+          <BlurFade className="min-w-0">
+            <EnterpriseTrustStrip />
+          </BlurFade>
+        </section>
+
+        {/* BAB 7: FAQ RINGKAS + INLINE PROMPT AI */}
         <section
           id="faq"
-          className="scroll-mt-24 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
+          className="scroll-mt-24 border-y border-[#EAEBF0] bg-white"
         >
-          <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-            <BlurFade className="min-w-0 lg:col-span-4">
-              <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
-                {t.sections.faqEyebrow}
-              </p>
-              <h2 className="mt-2 text-balance text-[clamp(1.5rem,2.8vw,2.25rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B]">
-                {t.sections.faqTitle}
-              </h2>
-              <p className="mt-3 text-pretty text-sm leading-[1.68] text-[#52525C]">
-                {t.sections.faqSub}
-              </p>
-              <StrataAiFaqBanner />
-            </BlurFade>
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+            <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+              <BlurFade className="min-w-0 lg:col-span-4">
+                <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
+                  {t.sections.faqEyebrow}
+                </p>
+                <h2 className="mt-2 text-balance text-[clamp(1.5rem,2.8vw,2.25rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B]">
+                  {t.sections.faqTitle}
+                </h2>
+                <p className="mt-3 text-pretty text-sm leading-[1.68] text-[#52525C]">
+                  {t.sections.faqSub}
+                </p>
+                <StrataAiFaqBanner />
+              </BlurFade>
 
-            <BlurFade delay={0.08} className="min-w-0 lg:col-span-8">
-              <FaqAccordion />
-            </BlurFade>
+              <BlurFade delay={0.08} className="min-w-0 lg:col-span-8">
+                <FaqAccordion />
+              </BlurFade>
+            </div>
           </div>
         </section>
 
-        {/* BAB 7: PROJECT BRIEF FORM KE WHATSAPP */}
+        {/* BAB 8: PROJECT BRIEF FORM KE WHATSAPP */}
         <section
           id="brief"
-          className="scroll-mt-24 mx-auto max-w-6xl px-4 pt-2 pb-16 sm:px-6 sm:pt-4 sm:pb-20 lg:px-8 lg:pb-24"
+          className="scroll-mt-24 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
         >
           <BlurFade className="min-w-0">
             <Suspense

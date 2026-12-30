@@ -45,6 +45,21 @@ export const viewport: Viewport = {
   themeColor: "#F9F9FB",
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Strata Labs",
+  url: siteUrl,
+  description:
+    "Studio pengembangan sistem bisnis, dashboard profit SAK EMKM, kasir POS realtime, dan AI custom dengan kepemilikan penuh tanpa biaya langganan bulanan.",
+  founder: {
+    "@type": "Person",
+    name: "Thoriq",
+    jobTitle: "Financial & AI Systems Builder",
+  },
+  areaServed: ["Malang", "Surabaya", "Jawa Timur", "Indonesia"],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -64,8 +79,14 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
       </head>
-      <body className="font-sans antialiased bg-[#F9F9FB] text-[#141416] selection:bg-[#141416] selection:text-white">
+      <body className="font-sans antialiased bg-[#F9F9FB] text-[#18181B] selection:bg-indigo-600 selection:text-white">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
