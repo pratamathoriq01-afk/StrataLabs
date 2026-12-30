@@ -9,7 +9,7 @@ import { SocialLinksRow } from "@/components/ui/SocialIcons";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function Footer() {
-  const { t, c } = useLanguage();
+  const { t, c, localeMeta } = useLanguage();
   const f = c.footer;
 
   const openAi = () => {
@@ -35,7 +35,7 @@ export function Footer() {
               {f.studioTagline}
             </p>
             <p className="mt-3 text-xs font-medium text-[#64646E]">
-              {SITE_CONFIG.LOCATION} · {SITE_CONFIG.HANDLE}
+              {localeMeta.location} · {SITE_CONFIG.HANDLE}
             </p>
           </div>
 
@@ -53,7 +53,7 @@ export function Footer() {
                   >
                     <span>{proj.title}</span>
                     <span className="text-[11px] font-medium text-[#8E8E98]">
-                      {proj.shortTag}
+                      {localeMeta.shortTags[proj.slug]}
                     </span>
                   </Link>
                 </li>

@@ -11,7 +11,11 @@ import {
   CONTENT_DICTIONARY,
   type FullContentCopy,
 } from "@/lib/i18n/content";
-import { V8_LOCALES } from "@/lib/i18n/v8-locales";
+import {
+  V8_LOCALES,
+  LOCALE_META,
+  type LocaleMeta,
+} from "@/lib/i18n/v8-locales";
 import type { V8LocalePack } from "@/lib/i18n/v8-types";
 import { CASE_STUDY_LOCALES } from "@/lib/i18n/case-studies";
 import type { LocalizedCaseStudyBody } from "@/lib/i18n/case-studies-types";
@@ -26,6 +30,7 @@ interface LanguageContextValue {
   c: FullContentCopy;
   v8: V8LocalePack;
   csBody: Record<ProjectSlug, LocalizedCaseStudyBody>;
+  localeMeta: LocaleMeta;
   dir: "ltr" | "rtl";
 }
 
@@ -36,6 +41,7 @@ const LanguageContext = createContext<LanguageContextValue>({
   c: CONTENT_DICTIONARY.id,
   v8: V8_LOCALES.id,
   csBody: CASE_STUDY_LOCALES.id,
+  localeMeta: LOCALE_META.id,
   dir: "ltr",
 });
 
@@ -79,6 +85,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         c: CONTENT_DICTIONARY[locale],
         v8: V8_LOCALES[locale],
         csBody: CASE_STUDY_LOCALES[locale],
+        localeMeta: LOCALE_META[locale],
         dir: meta.dir,
       }}
     >

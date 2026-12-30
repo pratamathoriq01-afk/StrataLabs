@@ -44,7 +44,7 @@ const TAB_STATS: Record<
 };
 
 export function HeroEngineShowcase() {
-  const { c, v8 } = useLanguage();
+  const { c, v8, localeMeta } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -198,7 +198,7 @@ export function HeroEngineShowcase() {
             <div className="min-w-0 lg:col-span-5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-semibold text-indigo-600">
-                  {activeProject.number} · {activeProject.category}
+                  {activeProject.number} · {localeMeta.categories[activeProject.slug]}
                 </span>
                 <span className="rounded-lg bg-[#F4F5FA] px-2.5 py-0.5 text-[11px] font-semibold text-[#52525C]">
                   {stat.badge}

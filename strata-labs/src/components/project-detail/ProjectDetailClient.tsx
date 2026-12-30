@@ -18,7 +18,7 @@ import { BlurFade } from "@/components/magicui/BlurFade";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function ProjectDetailClient({ project }: { project: ProjectItem }) {
-  const { c, csBody } = useLanguage();
+  const { c, csBody, localeMeta } = useLanguage();
   const cs = c.caseStudy;
   const locProj = c.projects[project.slug];
   const body = csBody[project.slug];
@@ -44,7 +44,7 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
         <BlurFade delay={0.05} className="mt-7">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="text-xs font-semibold text-indigo-600">
-              {project.number} · {project.category}
+              {project.number} · {localeMeta.categories[project.slug]}
             </span>
             <span className="rounded-lg bg-emerald-50 px-3 py-0.5 text-[11px] font-semibold text-emerald-700">
               {locProj.highlightMetric}
@@ -256,7 +256,7 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
               >
                 <div className="flex items-center justify-between font-mono text-[10px] text-[#64646E]">
                   <span>
-                    {other.number} · {other.shortTag}
+                    {other.number} · {localeMeta.shortTags[other.slug]}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:text-[#141416]" />
                 </div>

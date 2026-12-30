@@ -17,7 +17,7 @@ export function FounderAvatar({
   className,
   priority = false,
 }: FounderAvatarProps) {
-  const { v8 } = useLanguage();
+  const { v8, localeMeta } = useLanguage();
   const [imgError, setImgError] = useState(false);
 
   if (variant === "portrait") {
@@ -64,7 +64,7 @@ export function FounderAvatar({
                 {SITE_CONFIG.FOUNDER_NAME} · {SITE_CONFIG.FOUNDER_ROLE}
               </p>
               <p className="mt-0.5 text-[11px] font-medium text-[#64646E]">
-                {SITE_CONFIG.LOCATION} · {v8.heroProofs[0]?.value ?? "4 Sistem"}
+                {localeMeta.location} · {v8.heroProofs[0]?.value ?? "4 Sistem"}
               </p>
             </div>
             <span className="flex h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15" />

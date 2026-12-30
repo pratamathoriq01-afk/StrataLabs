@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export interface PlatformLayerLabel {
   tag: string;
@@ -21,6 +22,8 @@ export function IsometricPlatformStack({
   onSelectLayer: (idx: number) => void;
   labels: PlatformLayerLabel[];
 }) {
+  const { dir } = useLanguage();
+  const isRtl = dir === "rtl";
   const cx = 178;
   const rx = 122; // half-width of isometric diamond
   const ry = 50; // half-height of isometric diamond
@@ -105,11 +108,24 @@ export function IsometricPlatformStack({
   return (
     <svg
       viewBox="0 0 536 358"
+      direction="ltr"
+      style={{ direction: "ltr" }}
       className="h-auto w-full select-none"
       role="img"
-      aria-label="Arsitektur Platform 3D Isometrik Strata Labs"
+      aria-label="Strata Labs 3D Isometric Platform Architecture"
     >
       <defs>
+        {slabs.map((slab) => (
+          <clipPath key={`clip-${slab.idx}`} id={`pillClip-${slab.idx}`}>
+            <rect
+              x="348"
+              y={slab.baseY - 20}
+              width="172"
+              height="40"
+              rx="10"
+            />
+          </clipPath>
+        ))}
         <radialGradient id="isoFloorShadow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#4F46E5" stopOpacity="0.2" />
           <stop offset="65%" stopColor="#6366F1" stopOpacity="0.06" />
@@ -268,7 +284,7 @@ export function IsometricPlatformStack({
               fill={isActive ? "#4F46E5" : "#CBD0E6"}
             />
 
-            {/* Right-Side Interactive Callout Card (Zero Confusion!) */}
+            {/* Right-Side Interactive Callout Card (LTR & RTL Safe via ClipPath) */}
             <rect
               x="342"
               y={slab.baseY - 22}
@@ -279,28 +295,36 @@ export function IsometricPlatformStack({
               stroke={isActive ? "#4F46E5" : "#E4E6F0"}
               strokeWidth={isActive ? 1.6 : 1.1}
             />
-            <text
-              x="354"
-              y={slab.baseY - 5}
-              fontSize="9.5"
-              fontWeight="700"
-              fill={isActive ? "#4F46E5" : "#71717A"}
-              fontFamily="Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
-            >
-              {meta.tag}
-            </text>
-            <text
-              x="354"
-              y={slab.baseY + 11}
-              fontSize="11.5"
-              fontWeight="700"
-              fill={isActive ? "#18181B" : "#3F3F46"}
-              fontFamily="Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
-            >
-              {meta.title}
-            </text>
+            <g clipPath={`url(#pillClip-${slab.idx})`}>
+              <text
+                x={isRtl ? 514 : 354}
+                y={slab.baseY - 5}
+                fontSize={isRtl ? "9" : "9.5"}
+                fontWeight="700"
+                textAnchor="start"
+                direction={isRtl ? "rtl" : "ltr"}
+                style={{ direction: isRtl ? "rtl" : "ltr" }}
+                fill={isActive ? "#4F46E5" : "#71717A"}
+                fontFamily="Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+              >
+                {meta.tag}
+              </text>
+              <text
+                x={isRtl ? 514 : 354}
+                y={slab.baseY + 11}
+                fontSize={isRtl ? "10.5" : "11.5"}
+                fontWeight="700"
+                textAnchor="start"
+                direction={isRtl ? "rtl" : "ltr"}
+                style={{ direction: isRtl ? "rtl" : "ltr" }}
+                fill={isActive ? "#18181B" : "#3F3F46"}
+                fontFamily="Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+              >
+                {meta.title}
+              </text>
+            </g>
             <circle
-              cx="512"
+              cx={isRtl ? 356 : 512}
               cy={slab.baseY}
               r="3.5"
               fill={isActive ? "#10B981" : "#D4D8EC"}
@@ -338,9 +362,11 @@ export function IsometricSecurityVault() {
   return (
     <svg
       viewBox="0 0 320 230"
+      direction="ltr"
+      style={{ direction: "ltr" }}
       className="h-auto w-full select-none"
       role="img"
-      aria-label="Ilustrasi 3D Enkripsi TLS dan Database Privat"
+      aria-label="TLS 1.3 Encryption and Private Cloud Database"
     >
       <defs>
         <radialGradient id="secShadow" cx="50%" cy="50%" r="50%">
@@ -478,9 +504,11 @@ export function IsometricAnalyticsDashboard() {
   return (
     <svg
       viewBox="0 0 280 185"
+      direction="ltr"
+      style={{ direction: "ltr" }}
       className="h-auto w-full select-none"
       role="img"
-      aria-label="Ilustrasi 3D Analitik Profit dan Arus Kas"
+      aria-label="Realtime Profit and Cashflow Analytics"
     >
       <defs>
         <linearGradient id="dashBg" x1="0%" y1="0%" x2="100%" y2="100%">

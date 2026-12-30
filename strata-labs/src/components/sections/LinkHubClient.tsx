@@ -66,7 +66,7 @@ function projectSurfaceStyle(slug: ProjectSlug) {
 }
 
 export function LinkHubClient({ waUrl }: { waUrl: string }) {
-  const { t, c, v8 } = useLanguage();
+  const { t, c, v8, localeMeta } = useLanguage();
   const hub = c.hub;
 
   const openAiAssistant = () => {
@@ -133,7 +133,7 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
                         {SITE_CONFIG.FOUNDER_ROLE}
                       </p>
                       <p className="truncate text-[11px] font-medium text-[#64646E]">
-                        {SITE_CONFIG.LOCATION}
+                        {localeMeta.location}
                       </p>
                     </div>
                     <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" />
@@ -271,7 +271,7 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
                           <span
                             className={`rounded-lg px-2.5 py-0.5 text-[10px] font-bold ${style.tag}`}
                           >
-                            {project.shortTag}
+                            {localeMeta.shortTags[project.slug]}
                           </span>
                         </div>
 
@@ -366,7 +366,7 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
         >
           <p className="text-xs text-[#64646E]">{t.bio.footer}</p>
           <p className="text-xs font-medium text-[#8E8E98]">
-            {SITE_CONFIG.LOCATION} · {SITE_CONFIG.HANDLE}
+            {localeMeta.location} · {SITE_CONFIG.HANDLE}
           </p>
         </BlurFade>
       </div>
