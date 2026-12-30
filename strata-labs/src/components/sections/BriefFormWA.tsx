@@ -141,37 +141,37 @@ export function BriefFormWA() {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-[#232534] bg-[#14151C] p-6 shadow-[0_24px_64px_rgba(20,21,28,0.18)] sm:p-10 lg:p-12">
-      {/* Subtle Single-Tone Ambient Aura (Zero Clashing Blue-Purple Wall) */}
-      <div className="pointer-events-none absolute -top-28 -left-24 h-72 w-72 rounded-full bg-indigo-500/14 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
+    <div className="relative overflow-hidden rounded-3xl border border-[#DCE0F4] bg-gradient-to-br from-[#F4F5FF] via-[#F9FAFE] to-[#F4FBF8] p-6 shadow-[0_18px_48px_rgba(79,70,229,0.05)] sm:p-10 lg:p-12">
+      {/* Soft Light-Enterprise Mist Glow (Zero Dark Pothole) */}
+      <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-indigo-200/35 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-emerald-200/25 blur-3xl" />
 
       <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="min-w-0 text-white lg:col-span-5">
-          <p className="text-xs font-semibold text-indigo-300 sm:text-sm">
+        <div className="min-w-0 lg:col-span-5">
+          <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
             {t.sections.briefBadge}
           </p>
-          <h2 className="mt-2.5 text-balance text-[clamp(1.55rem,2.8vw,2.35rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-white">
+          <h2 className="mt-2.5 text-balance text-[clamp(1.55rem,2.8vw,2.35rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B]">
             {t.sections.briefTitle}
           </h2>
-          <p className="mt-3 text-pretty text-sm leading-[1.68] text-zinc-300 sm:text-[15px]">
+          <p className="mt-3 text-pretty text-sm leading-[1.68] text-[#52525C] sm:text-[15px]">
             {t.sections.briefSub}
           </p>
 
-          <div className="mt-5 inline-flex items-start gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 text-xs text-zinc-200 backdrop-blur-sm">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+          <div className="mt-5 inline-flex items-start gap-2 rounded-xl border border-emerald-200/80 bg-white/85 px-3.5 py-2.5 text-xs text-[#3F3F46] shadow-2xs backdrop-blur-sm">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
             <span>
-              <strong className="font-semibold text-emerald-300">
+              <strong className="font-semibold text-emerald-800">
                 {b.riskBadgeStrong}
               </strong>{" "}
               {b.riskBadgeRest}
             </span>
           </div>
 
-          <ul className="mt-5 space-y-3 text-sm text-zinc-200">
+          <ul className="mt-5 space-y-3 text-sm text-[#3F3F46]">
             {b.checkmarks.map((point) => (
               <li key={point} className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                 <span className="font-medium">{point}</span>
               </li>
             ))}
@@ -181,7 +181,7 @@ export function BriefFormWA() {
         <div className="min-w-0 lg:col-span-7">
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-white/15 bg-white p-5 shadow-[0_20px_50px_rgba(15,12,41,0.28)] sm:p-7"
+            className="rounded-2xl border border-[#E2E5F2] bg-white p-5 shadow-[0_14px_38px_rgba(24,24,27,0.05)] sm:p-7"
           >
             {attachedSim && (
               <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
@@ -332,7 +332,7 @@ export function BriefFormWA() {
       {/* Clean Single-Accent Subtle Bottom Hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-indigo-500/60 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-indigo-400/45 to-transparent"
       />
     </div>
   );

@@ -220,44 +220,44 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
 
             {/* RIGHT COLUMN — DEEP-INDIGO SIGNATURE BANNER + 2×2 ENTERPRISE PRODUCT CATALOG + AI CONCIERGE */}
             <div className="flex min-w-0 flex-col gap-6 lg:col-span-8">
-              {/* 1. Signature Obsidian Charcoal Enterprise Studio Banner (Unified Palette with Logo & /site) */}
+              {/* 1. Light-First Soft-Indigo Enterprise Studio Portal Card (100% Cohesive with /site) */}
               <BlurFade delay={0.08}>
                 <Link
                   href="/site"
-                  className="group relative block overflow-hidden rounded-[24px] border border-[#252736] bg-[#14151C] p-6 text-white shadow-[0_20px_50px_rgba(20,21,28,0.18)] transition-all hover:-translate-y-0.5 hover:border-[#34374D] hover:shadow-[0_24px_56px_rgba(20,21,28,0.24)] sm:p-7"
+                  className="group relative block overflow-hidden rounded-[24px] border border-[#D4D9F8] bg-gradient-to-br from-[#F4F5FF] via-white to-[#F4FBF8] p-6 text-[#18181B] shadow-[0_14px_38px_rgba(79,70,229,0.06)] transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-[0_18px_46px_rgba(79,70,229,0.1)] sm:p-7"
                 >
-                  {/* Subtle Architectural Radial Glow */}
+                  {/* Subtle Light Mist Glow */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-indigo-500/16 blur-3xl"
+                    className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-indigo-200/30 blur-3xl"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-emerald-500/10 blur-3xl"
+                    className="pointer-events-none absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-emerald-200/20 blur-3xl"
                   />
 
                   <div className="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
                     <div className="min-w-0 max-w-xl">
-                      <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[11px] font-semibold text-zinc-200 backdrop-blur-sm">
-                        <Layers className="h-3 w-3 text-emerald-400" />
+                      <div className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200/70 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 shadow-2xs">
+                        <Layers className="h-3 w-3 text-indigo-600" />
                         {t.bio.studioLabel}
                       </div>
-                      <h2 className="mt-3 text-xl font-extrabold tracking-[-0.025em] text-white sm:text-2xl">
+                      <h2 className="mt-3 text-xl font-extrabold tracking-[-0.025em] text-[#18181B] sm:text-2xl">
                         {SITE_CONFIG.STUDIO_NAME} Studio
                       </h2>
-                      <p className="mt-1.5 text-pretty text-xs leading-[1.68] text-zinc-300 sm:text-sm">
+                      <p className="mt-1.5 text-pretty text-xs leading-[1.68] text-[#52525C] sm:text-sm">
                         {t.bio.studioDesc}
                       </p>
                     </div>
 
-                    <span className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#14151C] shadow-sm transition-all group-hover:bg-zinc-100">
+                    <span className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(79,70,229,0.2)] transition-all group-hover:bg-indigo-700">
                       {hub.enterStudioBtn}
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </div>
 
-                  {/* Clean 3-Column Glass KPI Hairline Bar (Zero Cluttered Chips) */}
-                  <div className="relative z-10 mt-6 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/10">
+                  {/* Clean 3-Column Hairline KPI Bar */}
+                  <div className="relative z-10 mt-6 grid grid-cols-1 gap-2.5 border-t border-[#E4E7F5] pt-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#E4E7F5]">
                     {[hub.kpiSystems, hub.kpiZeroRent, hub.kpiStandard].map(
                       (kpi, i) => (
                         <div
@@ -268,8 +268,8 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
                               : "flex items-center gap-2 sm:px-4"
                           }
                         >
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                          <span className="text-xs font-semibold text-zinc-100">
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                          <span className="text-xs font-semibold text-[#18181B]">
                             {kpi}
                           </span>
                         </div>

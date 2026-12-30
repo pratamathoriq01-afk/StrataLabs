@@ -158,7 +158,7 @@ export function SavingsCalculator() {
         <div className="lg:col-span-6">
           <div className="rounded-2xl bg-[#F7F8FC] p-4 sm:border sm:border-[#E4E7F5] sm:p-5">
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-[#EAECF4] bg-white p-3.5">
+              <div className="rounded-xl border border-[#E4E6F0] bg-white p-3.5">
                 <p className="text-[11px] font-medium text-[#64646E]">
                   {calc.totalSaasLabel} ({years} {calc.yearUnit})
                 </p>
@@ -171,39 +171,35 @@ export function SavingsCalculator() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/60 p-3.5">
-                <p className="text-[11px] font-medium text-emerald-800">
+              <div className="rounded-xl border border-[#E4E6F0] bg-white p-3.5">
+                <p className="text-[11px] font-medium text-[#64646E]">
                   {calc.breakEvenLabel}
                 </p>
-                <p className="mt-1 font-sans text-sm font-extrabold tabular-nums text-emerald-800 sm:text-base">
+                <p className="mt-1 font-sans text-sm font-extrabold tabular-nums text-emerald-700 sm:text-base">
                   ~{breakEvenMonths} {calc.monthUnit}
                 </p>
               </div>
             </div>
 
-            {/* Unified Obsidian Charcoal Savings Card (Zero Blue-on-Blue Clash) */}
-            <div className="relative mt-3.5 overflow-hidden rounded-2xl border border-[#242634] bg-[#14151C] p-4 text-white shadow-[0_14px_34px_rgba(20,21,28,0.16)] sm:p-5">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-indigo-500/15 blur-2xl"
-              />
+            {/* Luminous Soft-Indigo Light Savings Card (100% Light-First Enterprise Harmony) */}
+            <div className="relative mt-3.5 overflow-hidden rounded-2xl border border-[#D4D9FA] bg-gradient-to-br from-[#F4F5FF] via-[#EEF0FF] to-[#F8F9FF] p-4 shadow-[0_8px_24px_rgba(79,70,229,0.06)] sm:p-5">
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
-                  <TrendingDown className="h-3.5 w-3.5 shrink-0" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-700">
+                  <TrendingDown className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
                   {calc.netSavingsLabel}
                 </span>
-                <span className="shrink-0 whitespace-nowrap rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 font-sans text-[11px] font-medium tabular-nums text-zinc-300">
+                <span className="shrink-0 whitespace-nowrap rounded-md border border-[#D8DCF7] bg-white/90 px-2 py-0.5 font-sans text-[11px] font-semibold tabular-nums text-indigo-700">
                   {outlets} {calc.outletUnit} · {years} {calc.yearUnit}
                 </span>
               </div>
-              <p className="relative z-10 mt-2 font-sans text-2xl font-extrabold tracking-tight tabular-nums text-white sm:text-3xl">
+              <p className="relative z-10 mt-2 font-sans text-2xl font-extrabold tracking-tight tabular-nums text-[#18181B] sm:text-3xl">
                 <NumberTicker
                   value={netSavings}
                   prefix="Rp "
                   durationMs={380}
                 />
               </p>
-              <p className="relative z-10 mt-1 text-xs text-zinc-400">
+              <p className="relative z-10 mt-1 text-xs text-[#52525C]">
                 {calc.netSavingsSub}
               </p>
             </div>
