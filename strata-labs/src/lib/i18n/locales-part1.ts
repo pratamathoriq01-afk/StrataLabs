@@ -4,11 +4,12 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
   id: {
     hub: {
       enterStudioBtn: "Buka Website Utama",
+      sendBriefBtn: "Kirim Brief Proyek",
       openDemoShort: "Buka Demo",
       caseStudyShort: "Studi Kasus",
       kpiSystems: "4 Sistem Live",
       kpiZeroRent: "0% Sewa Bulanan",
-      kpiStandard: "Standar SAK EMKM",
+      kpiStandard: "100% Milik Klien",
       aiStripTitle: "Masih ragu pilih sistem yang cocok?",
       aiStripSub: "Tanya estimasi, fitur, & perbandingan SaaS instan 24/7.",
       aiStripBtn: "Tanya Strata AI",
@@ -35,8 +36,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       stats: {
         marginlab: {
           stat1Label: "Contoh HPP / Porsi",
-          stat2Label: "Simulasi Promo App",
-          stat2Text: "+Rp 24.450 Aman",
+          stat2Label: "Profit Bersih Online",
+          stat2Text: "+Rp 15.470 Aman",
         },
         equilens: {
           stat1Label: "Cakupan Emiten BEI",
@@ -149,7 +150,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       tabStrata: "Strata Labs (1×)",
       tabSaas: "SaaS Langganan",
       saasPrice: "Rp 249rb–999rb / outlet / bulan selamanya",
-      saasSubnote: "(Bisa mencapai Rp 12–24 Jt dalam 2 tahun tanpa hak milik)",
+      saasSubnote: "(Bisa mencapai Rp 6–24 Jt / outlet dalam 2 tahun tanpa hak milik)",
       saasBullets: [
         "Biaya sewa terus berjalan per outlet & perangkat",
         "Fitur kaku mengikuti template standar vendor",
@@ -159,7 +160,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       strataBullets: [
         "100% source code & database privat milik bisnis Anda",
         "Alur kerja & laporan laba rugi otomatis sesuai SOP usaha",
-        "Terintegrasi HPP SAK EMKM & AI Copilot siap pakai",
+        "Terintegrasi kalkulasi HPP, laporan laba rugi & AI Copilot",
         "Bebas biaya per-outlet saat bisnis Anda berkembang",
       ],
     },
@@ -188,13 +189,13 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         title: "Dashboard Profit & Laporan Otomatis",
         duration: "Est. 1–2 minggu",
         description:
-          "Pantau HPP 3 pilar SAK EMKM, simulasi promo ojol, margin bersih, & rekap penjualan otomatis tanpa hitung manual di banyak file spreadsheet.",
+          "Pantau HPP 3 pilar SAK EMKM, simulasi promo aplikasi delivery, margin bersih, & rekap penjualan otomatis tanpa hitung manual di banyak file spreadsheet.",
       },
       {
         title: "Sistem Kasir POS & Menu Digital Custom",
         duration: "Est. 2–3 minggu",
         description:
-          "Khusus kafe, restoran, & retail yang ingin transaksi realtime, QRIS dinamis, dan laporan laba rugi otomatis tanpa biaya langganan per outlet.",
+          "Untuk kafe, restoran, & retail yang ingin transaksi realtime, QRIS dinamis, dan laporan laba rugi otomatis tanpa biaya langganan per outlet.",
       },
       {
         title: "Web App Operasional Bisnis",
@@ -286,7 +287,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         question:
           "Apa bedanya sistem Strata Labs dengan aplikasi kasir langganan seperti Majoo atau Moka?",
         answer:
-          "Aplikasi kasir SaaS umumnya menagih Rp 249rb–Rp 999rb per outlet setiap bulan selamanya (bisa mencapai Rp 12–24 juta dalam 2 tahun tanpa hak milik) dan fiturnya kaku mengikuti template vendor. Di Strata Labs, sistem mengikuti SOP usaha Anda, sudah terintegrasi logika HPP 3 pilar SAK EMKM, pajak PB1, dan AI Copilot, serta cukup dibayar sekali.",
+          "Aplikasi kasir SaaS umumnya menagih Rp 249rb–Rp 999rb per outlet setiap bulan selamanya (bisa mencapai Rp 6–24 juta / outlet dalam 2 tahun tanpa hak milik) dan fiturnya kaku mengikuti template vendor. Di Strata Labs, sistem mengikuti SOP usaha Anda, sudah terintegrasi logika HPP 3 pilar SAK EMKM, pajak PB1, dan AI Copilot, serta cukup dibayar sekali.",
       },
       {
         question: "Berapa lama waktu pengerjaan hingga sistem siap dipakai?",
@@ -374,7 +375,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
     },
     footer: {
       studioTagline:
-        "Studio pengembangan sistem bisnis, dashboard profit SAK EMKM, & AI custom berbasis kepemilikan penuh.",
+        "Studio pengembangan sistem bisnis, dashboard profit otomatis, & AI custom berbasis kepemilikan penuh.",
       colSystems: "Sistem Live",
       colStudio: "Studio & Skema",
       colConnect: "Konsultasi",
@@ -406,11 +407,12 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
   en: {
     hub: {
       enterStudioBtn: "Explore Main Studio",
+      sendBriefBtn: "Send Project Brief",
       openDemoShort: "Open Demo",
       caseStudyShort: "Case Study",
       kpiSystems: "4 Live Systems",
       kpiZeroRent: "0% Monthly Rent",
-      kpiStandard: "Standar SAK EMKM",
+      kpiStandard: "100% Client-Owned",
       aiStripTitle: "Not sure which system fits your workflow?",
       aiStripSub: "Ask about scope, pricing, & SaaS savings instantly 24/7.",
       aiStripBtn: "Ask Strata AI",
@@ -437,8 +439,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       stats: {
         marginlab: {
           stat1Label: "Sample COGS / Serving",
-          stat2Label: "Delivery Promo Sim",
-          stat2Text: "+Rp 24,450 Safe",
+          stat2Label: "Online Net Profit",
+          stat2Text: "+Rp 15,470 Safe",
         },
         equilens: {
           stat1Label: "IDX Stock Coverage",
@@ -480,7 +482,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         tagline:
           "Realtime Cashier POS, PSAK 118 Profit & Loss Reports & AI Executive Summary",
         shortBenefit: "POS, PSAK 118 & AI Copilot Sim",
-        highlightMetric: "ServeCore Suite v4.2 • PSAK 118 Demo Mode",
+        highlightMetric: "ServeCore Suite v4.2 • Safe Sandbox Mode",
       },
     },
     pillars: {
@@ -551,7 +553,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       tabStrata: "Strata Labs (1×)",
       tabSaas: "SaaS Rental",
       saasPrice: "Rp 249k–999k / outlet / month forever",
-      saasSubnote: "(Compounds to Rp 12–24M in 2 years with zero equity)",
+      saasSubnote: "(Compounds to Rp 6–24M / outlet in 2 years with zero equity)",
       saasBullets: [
         "Recurring monthly rent per outlet and extra device",
         "Rigid features locked to generic vendor templates",
@@ -688,7 +690,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       {
         question: "How is Strata Labs different from subscription POS apps like Majoo or Moka?",
         answer:
-          "Subscription POS vendors charge Rp 249k–999k per outlet every month indefinitely (Rp 12–24M over 2 years with zero ownership) while locking you into fixed templates. Strata Labs builds around your exact SOPs with built-in 3-pillar SAK EMKM COGS, PB1 tax, and AI Copilot for a single one-time investment.",
+          "Subscription POS vendors charge Rp 249k–999k per outlet every month indefinitely (Rp 6–24M per outlet over 2 years with zero ownership) while locking you into fixed templates. Strata Labs builds around your exact SOPs with built-in 3-pillar SAK EMKM COGS, PB1 tax, and AI Copilot for a single one-time investment.",
       },
       {
         question: "How long does it take until the system is ready to go live?",
@@ -808,11 +810,12 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
   ms: {
     hub: {
       enterStudioBtn: "Buka Laman Utama",
+      sendBriefBtn: "Hantar Brief Projek",
       openDemoShort: "Buka Demo",
       caseStudyShort: "Kajian Kes",
       kpiSystems: "4 Sistem Live",
       kpiZeroRent: "0% Sewa Bulanan",
-      kpiStandard: "Standar SAK EMKM",
+      kpiStandard: "100% Milik Klien",
       aiStripTitle: "Masih ragu memilih sistem yang sesuai?",
       aiStripSub: "Tanya bajet, ciri & perbandingan SaaS secara pantas 24/7.",
       aiStripBtn: "Tanya Strata AI",
@@ -839,8 +842,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       stats: {
         marginlab: {
           stat1Label: "Contoh Kos / Hidangan",
-          stat2Label: "Simulasi Promo Aplikasi",
-          stat2Text: "+Rp 24.450 Selamat",
+          stat2Label: "Untung Bersih Online",
+          stat2Text: "+Rp 15.470 Selamat",
         },
         equilens: {
           stat1Label: "Liputan Saham BEI",
@@ -882,7 +885,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         tagline:
           "Sistem POS Masa Nyata, Laporan Untung Rugi PSAK 118 & Ringkasan AI",
         shortBenefit: "Simulasi POS, PSAK 118 & AI Copilot",
-        highlightMetric: "ServeCore Suite v4.2 • Mod Simulasi PSAK 118",
+        highlightMetric: "ServeCore Suite v4.2 • Mod Simulasi Selamat",
       },
     },
     pillars: {
@@ -953,7 +956,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       tabStrata: "Strata Labs (1×)",
       tabSaas: "SaaS Langganan",
       saasPrice: "Rp 249rb–999rb / cawangan / bulan selamanya",
-      saasSubnote: "(Mencecah Rp 12–24 Jt dalam 2 tahun tanpa hak milik)",
+      saasSubnote: "(Mencecah Rp 6–24 Jt / cawangan dalam 2 tahun tanpa hak milik)",
       saasBullets: [
         "Yuran sewa berterusan bagi setiap cawangan & peranti",
         "Ciri kaku mengikut templat tetap pembekal",
@@ -1210,11 +1213,12 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
   es: {
     hub: {
       enterStudioBtn: "Ir al Estudio Principal",
+      sendBriefBtn: "Enviar Brief del Proyecto",
       openDemoShort: "Abrir Demo",
       caseStudyShort: "Ver Caso",
       kpiSystems: "4 Sistemas Live",
       kpiZeroRent: "0% Renta Mensual",
-      kpiStandard: "SAK EMKM y PSAK 118",
+      kpiStandard: "100% Propiedad Total",
       aiStripTitle: "¿Dudas sobre qué sistema encaja mejor?",
       aiStripSub: "Consulta alcance, precios y ahorro vs SaaS al instante 24/7.",
       aiStripBtn: "Preguntar a IA",
@@ -1241,8 +1245,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       stats: {
         marginlab: {
           stat1Label: "Costo Ejemplo / Porción",
-          stat2Label: "Simulación Promo App",
-          stat2Text: "+Rp 24.450 Seguro",
+          stat2Label: "Utilidad Neta Online",
+          stat2Text: "+Rp 15.470 Seguro",
         },
         equilens: {
           stat1Label: "Cobertura IDX",
@@ -1284,7 +1288,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         tagline:
           "POS en Tiempo Real, Reportes PSAK 118 y Resumen Ejecutivo con IA",
         shortBenefit: "Simulador POS, PSAK 118 e IA",
-        highlightMetric: "ServeCore Suite v4.2 • Modo Demo PSAK 118",
+        highlightMetric: "ServeCore Suite v4.2 • Sandbox Seguro",
       },
     },
     pillars: {
@@ -1355,7 +1359,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       tabStrata: "Strata Labs (1×)",
       tabSaas: "SaaS Mensual",
       saasPrice: "Rp 249k–999k / sucursal / mes para siempre",
-      saasSubnote: "(Suma Rp 12–24M en 2 años sin ser dueño de nada)",
+      saasSubnote: "(Suma Rp 6–24M / sucursal en 2 años sin ser dueño de nada)",
       saasBullets: [
         "Renta mensual recurrente por cada sucursal y equipo",
         "Funciones rígidas atadas a plantillas del proveedor",

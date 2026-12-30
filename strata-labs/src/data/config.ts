@@ -82,7 +82,7 @@ export const SERVICE_FORMATS: ServiceFormat[] = [
     shortTitle: "Dashboard Profit",
     duration: "Est. 1–2 minggu",
     description:
-      "Pantau HPP 3 pilar SAK EMKM, simulasi promo ojol, margin bersih, & rekap penjualan otomatis tanpa hitung manual di banyak file spreadsheet.",
+      "Pantau HPP 3 pilar SAK EMKM, simulasi promo aplikasi delivery, margin bersih, & rekap penjualan otomatis tanpa hitung manual di banyak file spreadsheet.",
     bestFor: "UMKM F&B, retail, & bisnis yang ingin menutup kebocoran margin.",
   },
   {
@@ -92,7 +92,7 @@ export const SERVICE_FORMATS: ServiceFormat[] = [
     shortTitle: "Kasir POS & Menu AI",
     duration: "Est. 2–3 minggu",
     description:
-      "Khusus kafe, restoran, & retail yang ingin transaksi realtime, QRIS dinamis, dan laporan laba rugi otomatis tanpa biaya langganan per outlet.",
+      "Untuk kafe, restoran, & retail yang ingin transaksi realtime, QRIS dinamis, dan laporan laba rugi otomatis tanpa biaya langganan per outlet.",
     bestFor: "Kafe, resto, cloud kitchen, & bisnis F&B 1–5 cabang.",
   },
   {
@@ -168,7 +168,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Apa bedanya sistem Strata Labs dengan aplikasi kasir langganan seperti Majoo atau Moka?",
     answer:
-      "Aplikasi kasir SaaS umumnya menagih Rp 249rb–Rp 999rb per outlet setiap bulan selamanya (bisa mencapai Rp 12–24 juta dalam 2 tahun tanpa hak milik) dan fiturnya kaku mengikuti template vendor. Di Strata Labs, sistem mengikuti SOP usaha Anda, sudah terintegrasi logika HPP 3 pilar SAK EMKM, pajak PB1, dan AI Copilot, serta cukup dibayar sekali.",
+      "Aplikasi kasir SaaS umumnya menagih Rp 249rb–Rp 999rb per outlet setiap bulan selamanya (bisa mencapai Rp 6–24 juta / outlet dalam 2 tahun tanpa hak milik) dan fiturnya kaku mengikuti template vendor. Di Strata Labs, sistem mengikuti SOP usaha Anda, sudah terintegrasi logika HPP 3 pilar SAK EMKM, pajak PB1, dan AI Copilot, serta cukup dibayar sekali.",
   },
   {
     question: "Berapa lama waktu pengerjaan hingga sistem siap dipakai?",

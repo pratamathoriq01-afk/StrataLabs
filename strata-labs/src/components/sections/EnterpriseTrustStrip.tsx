@@ -11,17 +11,17 @@ import {
   CheckCircle2,
   ArrowRight,
   X,
-  Layers,
-  LineChart,
-  Wallet,
+  Clock,
+  SlidersHorizontal,
+  MessageSquare,
 } from "lucide-react";
 import {
   IsometricSecurityVault,
-  IsometricAnalyticsDashboard,
+  IsometricCodeVault,
 } from "@/components/visuals/IsometricArtwork";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
-const IMPACT_ICONS = [Layers, LineChart, Wallet] as const;
+const IMPACT_ICONS = [Clock, SlidersHorizontal, MessageSquare] as const;
 
 export function EnterpriseTrustStrip() {
   const { c, v8 } = useLanguage();
@@ -113,8 +113,8 @@ export function EnterpriseTrustStrip() {
           </div>
 
           <div className="mx-auto w-full max-w-[250px] sm:col-span-5">
-            <IsometricAnalyticsDashboard />
-            <p className="mt-1 text-center text-[11px] font-semibold text-emerald-700">
+            <IsometricCodeVault />
+            <p className="mt-1 text-center text-[11px] font-semibold text-indigo-700/90">
               {sec.analyticsCaption}
             </p>
           </div>
@@ -154,7 +154,7 @@ export function EnterpriseTrustStrip() {
         <div className="rounded-3xl border border-[#E2E4F2] bg-white p-6 shadow-[0_10px_30px_rgba(24,24,27,0.03)] sm:p-7 lg:col-span-3">
           <div className="grid gap-6 divide-y divide-[#F0F1F6] sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-y-0">
             {sec.impactMetrics.map((m, idx) => {
-              const Icon = IMPACT_ICONS[idx] ?? Layers;
+              const Icon = IMPACT_ICONS[idx] ?? Clock;
               return (
                 <div
                   key={m.value}

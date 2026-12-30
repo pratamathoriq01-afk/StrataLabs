@@ -607,3 +607,193 @@ export function IsometricAnalyticsDashboard() {
     </svg>
   );
 }
+
+/**
+ * Minimalist 3D Git Repository & Source Code Ownership Card (For Source Code Bento Card).
+ */
+export function IsometricCodeVault() {
+  return (
+    <svg
+      viewBox="0 0 280 185"
+      direction="ltr"
+      style={{ direction: "ltr" }}
+      className="h-auto w-full select-none"
+      role="img"
+      aria-label="Private Git Repository and Full Source Code Ownership"
+    >
+      <defs>
+        <linearGradient id="codeCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#F4F5FF" />
+          <stop offset="100%" stopColor="#F2FBF7" />
+        </linearGradient>
+        <linearGradient id="gitSpine" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#4F46E5" />
+          <stop offset="100%" stopColor="#10B981" />
+        </linearGradient>
+      </defs>
+
+      {/* Outer Soft Architectural Frame */}
+      <rect
+        x="20"
+        y="18"
+        width="236"
+        height="148"
+        rx="20"
+        fill="url(#codeCardBg)"
+        stroke="#DCE0F5"
+        strokeWidth="1.4"
+      />
+
+      {/* Elevated Crisp White Git Repository Window */}
+      <rect
+        x="32"
+        y="30"
+        width="212"
+        height="124"
+        rx="14"
+        fill="#FFFFFF"
+        stroke="#E4E7F4"
+        strokeWidth="1.1"
+      />
+
+      {/* Window Top Bar */}
+      <line x1="32" y1="56" x2="244" y2="56" stroke="#F0F1F7" strokeWidth="1" />
+      <circle cx="46" cy="43" r="3" fill="#E2E5F2" />
+      <circle cx="56" cy="43" r="3" fill="#E2E5F2" />
+      <circle cx="66" cy="43" r="3" fill="#E2E5F2" />
+
+      {/* Branch Badge: main */}
+      <rect x="82" y="36" width="52" height="14" rx="5" fill="#EEF2FF" />
+      <circle cx="91" cy="43" r="2.5" fill="#4F46E5" />
+      <text
+        x="98"
+        y="46.2"
+        fontSize="8.5"
+        fontWeight="700"
+        fill="#4338CA"
+        fontFamily="JetBrains Mono, ui-monospace, monospace"
+      >
+        main
+      </text>
+
+      {/* Ownership Pill: PRIVATE */}
+      <rect x="176" y="36" width="56" height="14" rx="5" fill="#ECFDF5" />
+      <text
+        x="184"
+        y="46.2"
+        fontSize="8"
+        fontWeight="700"
+        fill="#047857"
+        fontFamily="Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+      >
+        PRIVATE
+      </text>
+
+      {/* Git Commit Spine + Abstract Clean Source Code Rows */}
+      <line
+        x1="54"
+        y1="72"
+        x2="54"
+        y2="136"
+        stroke="url(#gitSpine)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 54 90 Q 68 92 68 104 Q 68 116 54 118"
+        fill="none"
+        stroke="#818CF8"
+        strokeWidth="1.8"
+        strokeDasharray="3 2"
+      />
+
+      {[
+        { y: 74, w1: 68, w2: 46, node: "#4F46E5" },
+        { y: 94, w1: 88, w2: 34, node: "#6366F1" },
+        { y: 114, w1: 60, w2: 58, node: "#10B981" },
+        { y: 134, w1: 96, w2: 28, node: "#10B981" },
+      ].map((row, i) => (
+        <g key={row.y}>
+          <circle
+            cx="54"
+            cy={row.y}
+            r="4.2"
+            fill="#FFFFFF"
+            stroke={row.node}
+            strokeWidth="2.2"
+          />
+          <motion.rect
+            x="78"
+            y={row.y - 3.5}
+            width={row.w1}
+            height="7"
+            rx="3.5"
+            fill={i === 0 ? "#4F46E5" : i === 2 ? "#10B981" : "#CBD5E1"}
+            opacity={i === 0 || i === 2 ? 0.85 : 0.7}
+            initial={{ scaleX: 0.4, opacity: 0.4 }}
+            whileInView={{ scaleX: 1, opacity: i === 0 || i === 2 ? 0.85 : 0.7 }}
+            viewport={{ once: true }}
+            style={{ transformOrigin: "78px center" }}
+            transition={{ duration: 0.45, delay: i * 0.08 }}
+          />
+          <rect
+            x={78 + row.w1 + 8}
+            y={row.y - 3.5}
+            width={row.w2}
+            height="7"
+            rx="3.5"
+            fill="#E2E8F0"
+          />
+        </g>
+      ))}
+
+      {/* Floating Indigo Code Emblem (Top-Left) */}
+      <motion.g
+        animate={{ y: [-2, 2, -2] }}
+        transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <rect
+          x="8"
+          y="8"
+          width="34"
+          height="34"
+          rx="11"
+          fill="#4F46E5"
+          stroke="#FFFFFF"
+          strokeWidth="2"
+        />
+        <path
+          d="M 21 21 L 16.5 25 L 21 29 M 29 21 L 33.5 25 L 29 29 M 26.5 19.5 L 23.5 30.5"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </motion.g>
+
+      {/* Floating Emerald Verified Ownership Emblem (Bottom-Right) */}
+      <motion.g
+        animate={{ y: [2, -2.5, 2] }}
+        transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <circle
+          cx="248"
+          cy="150"
+          r="15"
+          fill="#ECFDF5"
+          stroke="#A7F3D0"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M 242 150.5 L 246 154.5 L 254.5 146"
+          fill="none"
+          stroke="#059669"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </motion.g>
+    </svg>
+  );
+}

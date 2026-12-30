@@ -14,6 +14,7 @@ import {
   Sparkles,
   ShieldCheck,
   CheckCircle2,
+  FileText,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/config";
 import { PROJECTS, type ProjectSlug } from "@/data/projects";
@@ -197,11 +198,11 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
                     </a>
 
                     <Link
-                      href="/site"
+                      href="/site#brief"
                       className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-[#DCE0EC] bg-white px-4 py-2.5 text-xs font-semibold text-[#3F3F46] transition-all hover:border-indigo-300 hover:bg-[#F6F7FF] hover:text-indigo-700"
                     >
-                      <Layers className="h-3.5 w-3.5 text-indigo-600" />
-                      {hub.enterStudioBtn}
+                      <FileText className="h-3.5 w-3.5 text-indigo-600" />
+                      {hub.sendBriefBtn}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>

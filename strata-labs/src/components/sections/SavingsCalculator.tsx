@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Calculator, TrendingDown } from "lucide-react";
+import { ArrowRight, Calculator, Wallet } from "lucide-react";
 import { NumberTicker } from "@/components/magicui/NumberTicker";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
@@ -185,7 +185,7 @@ export function SavingsCalculator() {
             <div className="relative mt-3.5 overflow-hidden rounded-2xl border border-[#D4D9FA] bg-gradient-to-br from-[#F4F5FF] via-[#EEF0FF] to-[#F8F9FF] p-4 shadow-[0_8px_24px_rgba(79,70,229,0.06)] sm:p-5">
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-700">
-                  <TrendingDown className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
+                  <Wallet className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
                   {calc.netSavingsLabel}
                 </span>
                 <span className="shrink-0 whitespace-nowrap rounded-md border border-[#D8DCF7] bg-white/90 px-2 py-0.5 font-sans text-[11px] font-semibold tabular-nums text-indigo-700">

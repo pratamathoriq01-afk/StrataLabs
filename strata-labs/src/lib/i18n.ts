@@ -106,11 +106,12 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
     },
     hero: {
       badge: "Ekosistem sistem bisnis & AI",
-      headline: "Sistem bisnis, dashboard profit, dan AI custom milik perusahaan Anda",
+      headline: "Sistem bisnis, dashboard profit, dan AI custom milik bisnis Anda",
       subBeforeName: "Bersama",
       subMiddle:
-        "di Strata Labs, kelola HPP SAK EMKM, kasir POS realtime, menu digital QRIS, hingga laporan laba rugi otomatis dalam satu sistem terpadu.",
-      subBold: "Bayar sekali di awal tanpa biaya langganan bulanan.",
+        "di Strata Labs, bangun kalkulasi HPP akurat, kasir POS realtime, menu digital QRIS, hingga laporan laba rugi dan automasi AI dalam satu ekosistem terpadu.",
+      subBold:
+        "Investasi sekali sebagai aset bisnis, tanpa biaya langganan bulanan.",
       ctaDemos: "Lihat 4 sistem live",
       ctaDiscuss: "Diskusi proyek",
       trust1: "0% Biaya Sewa Bulanan",

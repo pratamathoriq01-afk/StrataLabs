@@ -9,8 +9,8 @@ export const CASE_STUDIES_PART_1: Record<
     marginlab: {
       metrics: [
         { label: "Contoh HPP Murni / Porsi", value: "Rp 10.450" },
-        { label: "Laba Bersih Simulasi Promo", value: "+Rp 24.450" },
-        { label: "Pilar Biaya Produksi", value: "3 Pilar SAK EMKM" },
+        { label: "Net Payout Online (Komisi 20%)", value: "Rp 25.920" },
+        { label: "Profit Bersih Online / Porsi", value: "+Rp 15.470" },
       ],
       demoNote:
         "Mode Simulasi Aman: seluruh resep & angka HPP di sandbox menggunakan data contoh fiktif (Ayam Geprek Matah, Kopi Susu Aren, Rice Bowl) agar bebas Anda ubah dan uji coba sepuasnya.",
@@ -110,8 +110,8 @@ export const CASE_STUDIES_PART_1: Record<
     marginlab: {
       metrics: [
         { label: "Sample Pure COGS / Serving", value: "Rp 10,450" },
-        { label: "Simulated Promo Net Profit", value: "+Rp 24,450" },
-        { label: "Costing Structure", value: "3-Pillar SAK EMKM" },
+        { label: "Online Net Payout (20% Fee)", value: "Rp 25,920" },
+        { label: "Online Net Profit / Serving", value: "+Rp 15,470" },
       ],
       demoNote:
         "Safe Sandbox Mode: all recipes and COGS values in the sandbox use fictional sample data (Ayam Geprek Matah, Palm Sugar Latte, Rice Bowl) so you can freely modify and test every scenario.",
@@ -211,8 +211,8 @@ export const CASE_STUDIES_PART_1: Record<
     marginlab: {
       metrics: [
         { label: "Contoh Kos Murni / Hidangan", value: "Rp 10.450" },
-        { label: "Untung Bersih Simulasi Promo", value: "+Rp 24.450" },
-        { label: "Struktur Kos Pengeluaran", value: "3 Teras SAK EMKM" },
+        { label: "Net Payout Online (Komisen 20%)", value: "Rp 25.920" },
+        { label: "Untung Bersih Online / Hidangan", value: "+Rp 15.470" },
       ],
       demoNote:
         "Mod Simulasi Selamat: semua resipi dan angka kos di sandbox menggunakan data contoh rekaan supaya anda bebas mengubah dan menguji setiap senario.",
@@ -312,8 +312,8 @@ export const CASE_STUDIES_PART_1: Record<
     marginlab: {
       metrics: [
         { label: "Costo Neto Ejemplo / Porción", value: "Rp 10.450" },
-        { label: "Utilidad Neta Promo Simulada", value: "+Rp 24.450" },
-        { label: "Estructura de Costos", value: "3 Pilares SAK EMKM" },
+        { label: "Pago Neto Online (Comisión 20%)", value: "Rp 25.920" },
+        { label: "Utilidad Neta Online / Porción", value: "+Rp 15.470" },
       ],
       demoNote:
         "Modo Sandbox Seguro: todas las recetas y cifras de costos usan datos ficticios de ejemplo para que puedas modificar y probar cada escenario libremente.",

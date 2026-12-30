@@ -4,11 +4,12 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
   zh: {
     hub: {
       enterStudioBtn: "进入主站与作品集",
+      sendBriefBtn: "提交项目需求",
       openDemoShort: "打开演示",
       caseStudyShort: "查看案例",
       kpiSystems: "4 套在线系统",
       kpiZeroRent: "0% 软件月租",
-      kpiStandard: "SAK EMKM & PSAK 118",
+      kpiStandard: "100% 客户所有",
       aiStripTitle: "不确定哪套系统最适合您的业务？",
       aiStripSub: "24/7 实时咨询报价区间、功能与买断省钱对比。",
       aiStripBtn: "咨询 Strata AI",
@@ -35,8 +36,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       stats: {
         marginlab: {
           stat1Label: "示例单份成本",
-          stat2Label: "外卖促销模拟",
-          stat2Text: "+Rp 24,450 安全",
+          stat2Label: "外卖单份净利",
+          stat2Text: "+Rp 15,470 安全",
         },
         equilens: {
           stat1Label: "覆盖印尼上市股",
@@ -74,7 +75,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       "kasir-pos": {
         tagline: "实时收银 POS、PSAK 118 利润报表与 AI 经营决策摘要",
         shortBenefit: "POS、PSAK 118 与 AI 副驾驶",
-        highlightMetric: "ServeCore v4.2 • PSAK 118 演示模式",
+        highlightMetric: "ServeCore v4.2 • 安全沙盒演示",
       },
     },
     pillars: {
@@ -145,7 +146,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       tabStrata: "Strata Labs (买断)",
       tabSaas: "SaaS 月租",
       saasPrice: "每店每月 Rp 249k–999k 永久续费",
-      saasSubnote: "（两年累计 Rp 12–24M 且无任何所有权）",
+      saasSubnote: "（单店两年累计 Rp 6–24M 且无任何所有权）",
       saasBullets: [
         "按门店和设备持续收取月度软件租金",
         "功能僵化，只能迁就软件商固定模板",
@@ -391,11 +392,12 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
   ja: {
     hub: {
       enterStudioBtn: "メインスタジオを見る",
+      sendBriefBtn: "相談フォームを送る",
       openDemoShort: "デモを開く",
       caseStudyShort: "事例詳細",
       kpiSystems: "4つの稼働実績",
       kpiZeroRent: "月額ソフト費 0%",
-      kpiStandard: "SAK EMKM & PSAK 118",
+      kpiStandard: "100% 顧客所有",
       aiStripTitle: "どのシステムが最適か迷っていますか？",
       aiStripSub: "24時間いつでも予算感や月額POSとの比較をAIに相談。",
       aiStripBtn: "Strata AIに質問",
@@ -422,8 +424,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       stats: {
         marginlab: {
           stat1Label: "原価例 / 1食",
-          stat2Label: "販促シミュレーション",
-          stat2Text: "+Rp 24,450 黒字",
+          stat2Label: "オンライン純利益",
+          stat2Text: "+Rp 15,470 黒字",
         },
         equilens: {
           stat1Label: "対象IDX銘柄数",
@@ -461,7 +463,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       "kasir-pos": {
         tagline: "リアルタイムレジPOS・PSAK 118損益レポート・AI経営サマリー",
         shortBenefit: "POS・損益レポート・AI体験",
-        highlightMetric: "ServeCore v4.2 • PSAK 118 デモ対応",
+        highlightMetric: "ServeCore v4.2 • 安全なデモ環境",
       },
     },
     pillars: {
@@ -532,7 +534,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       tabStrata: "Strata Labs (買切)",
       tabSaas: "月額SaaS",
       saasPrice: "1店舗あたり月額 Rp 249k–999k を永続支払い",
-      saasSubnote: "（2年で Rp 12–24M 消費しても資産は残らない）",
+      saasSubnote: "（1店舗2年で Rp 6–24M 消費しても資産は残らない）",
       saasBullets: [
         "店舗・端末を増やすたびに月額課金が増加",
         "ベンダー固定のテンプレートに業務を合わせる必要",
@@ -787,11 +789,12 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
   ko: {
     hub: {
       enterStudioBtn: "메인 스튜디오 열기",
+      sendBriefBtn: "프로젝트 문의 작성",
       openDemoShort: "데모 열기",
       caseStudyShort: "상세 사례",
       kpiSystems: "4개 라이브 시스템",
       kpiZeroRent: "월 구독료 0%",
-      kpiStandard: "SAK EMKM & PSAK 118",
+      kpiStandard: "100% 고객 소유",
       aiStripTitle: "어떤 시스템이 맞을지 고민되시나요?",
       aiStripSub: "24/7 예산·기능·SaaS 절감 비교를 AI에게 바로 물어보세요.",
       aiStripBtn: "Strata AI 질문",
@@ -818,8 +821,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       stats: {
         marginlab: {
           stat1Label: "샘플 1인분 원가",
-          stat2Label: "배달 프로모션 시뮬",
-          stat2Text: "+Rp 24,450 안전",
+          stat2Label: "배달 순이익",
+          stat2Text: "+Rp 15,470 안전",
         },
         equilens: {
           stat1Label: "IDX 상장사 커버리지",
@@ -857,7 +860,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       "kasir-pos": {
         tagline: "실시간 카운터 POS, PSAK 118 손익계산서 & AI 경영 요약",
         shortBenefit: "POS, PSAK 118 & AI 코파일럿 체험",
-        highlightMetric: "ServeCore v4.2 • PSAK 118 데모 모드",
+        highlightMetric: "ServeCore v4.2 • 안전 샌드박스 모드",
       },
     },
     pillars: {
@@ -928,7 +931,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       tabStrata: "Strata Labs (1회)",
       tabSaas: "월 구독 SaaS",
       saasPrice: "매장당 매월 Rp 249k–999k 영구 과금",
-      saasSubnote: "(2년이면 Rp 12–24M 지출, 소유권은 0%)",
+      saasSubnote: "(매장당 2년이면 Rp 6–24M 지출, 소유권은 0%)",
       saasBullets: [
         "매장 및 단말기 추가마다 월 구독료 계속 증가",
         "공급사 고정 템플릿에 맞춘 경직된 기능",
@@ -1183,11 +1186,12 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
   ar: {
     hub: {
       enterStudioBtn: "افتح الموقع الرئيسي",
+      sendBriefBtn: "أرسل ملخص المشروع",
       openDemoShort: "افتح العرض",
       caseStudyShort: "دراسة الحالة",
       kpiSystems: "4 أنظمة حية",
       kpiZeroRent: "0% إيجار شهري",
-      kpiStandard: "SAK EMKM و PSAK 118",
+      kpiStandard: "ملكية كاملة 100%",
       aiStripTitle: "متردد في اختيار النظام الأنسب لعملك؟",
       aiStripSub: "اسأل عن الميزانية والميزات والتوفير فوراً على مدار الساعة.",
       aiStripBtn: "اسأل Strata AI",
@@ -1214,8 +1218,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       stats: {
         marginlab: {
           stat1Label: "مثال التكلفة / وجبة",
-          stat2Label: "محاكاة خصم التطبيق",
-          stat2Text: "+Rp 24,450 آمن",
+          stat2Label: "صافي الربح أونلاين",
+          stat2Text: "+Rp 15,470 آمن",
         },
         equilens: {
           stat1Label: "تغطية أسهم IDX",
@@ -1257,7 +1261,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         tagline:
           "نظام كاشير فوري، تقارير أرباح PSAK 118 وملخص تنفيذي بالذكاء الاصطناعي",
         shortBenefit: "محاكاة POS وتقارير الأرباح و AI",
-        highlightMetric: "ServeCore v4.2 • وضع محاكاة PSAK 118",
+        highlightMetric: "ServeCore v4.2 • وضع محاكاة آمن",
       },
     },
     pillars: {
@@ -1328,7 +1332,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       tabStrata: "Strata Labs (1×)",
       tabSaas: "اشتراك SaaS",
       saasPrice: "Rp 249k–999k / فرع / شهرياً إلى الأبد",
-      saasSubnote: "(يصل إلى Rp 12–24M خلال سنتين دون أي ملكية)",
+      saasSubnote: "(يصل إلى Rp 6–24M للفرع خلال سنتين دون أي ملكية)",
       saasBullets: [
         "إيجار شهري مستمر لكل فرع وكل جهاز إضافي",
         "ميزات مقيدة بقوالب ثابتة من المزود",

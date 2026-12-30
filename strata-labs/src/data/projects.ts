@@ -44,8 +44,8 @@ export const PROJECTS: ProjectItem[] = [
     highlightMetric: "Standar SAK EMKM • Mode Simulasi Aman",
     metrics: [
       { label: "Contoh HPP Murni / Porsi", value: "Rp 10.450" },
-      { label: "Laba Bersih Simulasi Promo", value: "+Rp 24.450" },
-      { label: "Pilar Biaya Produksi", value: "3 Pilar SAK EMKM" },
+      { label: "Net Payout Online (Komisi 20%)", value: "Rp 25.920" },
+      { label: "Profit Bersih Online / Porsi", value: "+Rp 15.470" },
     ],
     roleInFunnel:
       "Lead magnet utama untuk membantu pebisnis F&B mengecek kebocoran margin sebelum memasang diskon di aplikasi pesan-antar.",
@@ -73,7 +73,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "equilens",
     number: "02",
-    category: "Data Engineering",
+    category: "Analitik & Data",
     shortTag: "841+ BEI",
     title: "EquiLens",
     shortTitle: "EquiLens",
@@ -113,7 +113,7 @@ export const PROJECTS: ProjectItem[] = [
     slug: "menu-digital",
     number: "03",
     category: "Operational Systems",
-    shortTag: "AI MENU",
+    shortTag: "QRIS + AI",
     title: "Menu Digital AI",
     shortTitle: "Menu Digital AI",
     tagline:
@@ -162,7 +162,7 @@ export const PROJECTS: ProjectItem[] = [
     shortBenefit: "Simulasi POS, Laporan Laba Rugi & AI Copilot",
     liveUrl: "https://servecore-id.vercel.app/kasir?demo=true",
     isInternalDemo: false,
-    highlightMetric: "ServeCore Suite v4.2 • Mode Simulasi PSAK 118",
+    highlightMetric: "ServeCore Suite v4.2 • Mode Simulasi Aman",
     metrics: [
       { label: "Omzet Simulasi", value: "Rp 735.000" },
       { label: "Laba Bersih Estimasi", value: "+Rp 428.800" },

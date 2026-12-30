@@ -96,7 +96,7 @@ export function MarginLabPreview({ expanded = false }: { expanded?: boolean }) {
                 {p.netPayout}
               </p>
               <p className="font-sans text-xs font-bold tabular-nums text-emerald-700">
-                Rp 61.760
+                Rp 25.920
               </p>
             </div>
           </div>

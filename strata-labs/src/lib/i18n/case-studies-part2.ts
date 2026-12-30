@@ -9,8 +9,8 @@ export const CASE_STUDIES_PART_2: Record<
     marginlab: {
       metrics: [
         { label: "示例单份纯成本", value: "Rp 10,450" },
-        { label: "促销模拟净利润", value: "+Rp 24,450" },
-        { label: "成本核算标准", value: "三支柱 SAK EMKM" },
+        { label: "外卖到手净额（20% 佣金）", value: "Rp 25,920" },
+        { label: "单份外卖净利润", value: "+Rp 15,470" },
       ],
       demoNote:
         "安全沙盒模式：所有配方与成本数值均为虚拟示例数据，您可以自由修改各项参数并实时测试。",
@@ -110,8 +110,8 @@ export const CASE_STUDIES_PART_2: Record<
     marginlab: {
       metrics: [
         { label: "1食あたり純原価（例）", value: "Rp 10,450" },
-        { label: "販促後シミュレーション純利益", value: "+Rp 24,450" },
-        { label: "原価計算基準", value: "3本柱 SAK EMKM" },
+        { label: "オンライン手残り（手数料20%）", value: "Rp 25,920" },
+        { label: "オンライン純利益 / 食", value: "+Rp 15,470" },
       ],
       demoNote:
         "安全なデモ環境：サンドボックス内のレシピや原価数値は架空のサンプルデータのため、自由に数値を変えてお試しいただけます。",
@@ -211,8 +211,8 @@ export const CASE_STUDIES_PART_2: Record<
     marginlab: {
       metrics: [
         { label: "샘플 1인분 순원가", value: "Rp 10,450" },
-        { label: "프로모션 예상 순이익", value: "+Rp 24,450" },
-        { label: "원가 계산 기준", value: "3대 원가 SAK EMKM" },
+        { label: "배달 실수령액 (수수료 20%)", value: "Rp 25,920" },
+        { label: "배달 순이익 / 인분", value: "+Rp 15,470" },
       ],
       demoNote:
         "안전 샌드박스 모드: 모든 레시피와 원가 수치는 가상의 예시 데이터이므로 자유롭게 값을 수정해 테스트할 수 있습니다.",
@@ -312,8 +312,8 @@ export const CASE_STUDIES_PART_2: Record<
     marginlab: {
       metrics: [
         { label: "مثال التكلفة الصافية / وجبة", value: "Rp 10,450" },
-        { label: "صافي ربح العرض المحاكى", value: "+Rp 24,450" },
-        { label: "هيكل التكلفة", value: "3 ركائز SAK EMKM" },
+        { label: "صافي العائد (عمولة 20%)", value: "Rp 25,920" },
+        { label: "صافي الربح الصافي / وجبة", value: "+Rp 15,470" },
       ],
       demoNote:
         "وضع المحاكاة الآمن: جميع الوصفات وأرقام التكاليف في بيئة التجربة هي بيانات افتراضية يمكنك تعديلها واختبارها بحرية تامة.",

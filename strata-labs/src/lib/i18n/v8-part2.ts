@@ -22,7 +22,7 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
     previews: {
       marginlab: {
         header: "三支柱成本核算 · SAK EMKM",
-        safePromo: "促销安全 +Rp 24,450",
+        safePromo: "外卖净利 +Rp 15,470",
         p1: "主要原料",
         p2: "变动能耗",
         p3: "包装耗材",
@@ -62,9 +62,9 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       },
     },
     architecture: {
-      autoCycling: "自动轮播中",
-      paused: "自动轮播已暂停",
-      pausedHover: "悬停时已暂停",
+      autoCycling: "暂停动画",
+      paused: "播放动画",
+      pausedHover: "暂停动画",
       layers: [
         {
           eyebrow: "输入 01 · 顾客端",
@@ -130,12 +130,12 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       modalSub: "Strata Labs 所有交付系统中实际运行的底层安全防护",
       closeBtn: "已了解并关闭",
       vaultCaption: "TLS 1.3 全程加密 · 独立私有云数据库",
-      analyticsCaption: "实时净利润与 AI 经营副驾驶",
+      analyticsCaption: "Git 代码仓库 · 100% 客户资产",
       ownershipTags: ["100% 源码所有权", "零供应商锁定"],
       impactMetrics: [
-        { value: "4 套系统", label: "真实上线可交互演示的生产级应用" },
-        { value: "841+ 股票", label: "EquiLens IDX 实时处理的市场数据规模" },
-        { value: "Rp 0 / 月", label: "向 Strata Labs 支付的月度软件租金永久为零" },
+        { value: "1–4 周", label: "从蓝图到正式上线的模块化开发周期" },
+        { value: "100% 定制", label: "完全贴合贵司 SOP、角色权限与真实业务流" },
+        { value: "15 分钟", label: "支付定金前免费流程诊断与在线模拟评估" },
       ],
       specs: [
         {
@@ -213,7 +213,7 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
     previews: {
       marginlab: {
         header: "3本柱原価計算 · SAK EMKM",
-        safePromo: "黒字販促 +Rp 24,450",
+        safePromo: "純利益 +Rp 15,470",
         p1: "主食材",
         p2: "変動光熱費",
         p3: "包材",
@@ -253,9 +253,9 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       },
     },
     architecture: {
-      autoCycling: "自動切替中",
-      paused: "自動切替を一時停止中",
-      pausedHover: "ホバー中は一時停止",
+      autoCycling: "アニメ一時停止",
+      paused: "アニメ再生",
+      pausedHover: "アニメ一時停止",
       layers: [
         {
           eyebrow: "入力 01 · 来店客",
@@ -321,12 +321,12 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       modalSub: "Strata Labsの全システムで実装されている実稼働の保護設計",
       closeBtn: "閉じる",
       vaultCaption: "TLS 1.3 暗号化 · 専有クラウドDB",
-      analyticsCaption: "リアルタイム純利益 & AIコパイロット",
+      analyticsCaption: "Git リポジトリ · 100% 顧客資産",
       ownershipTags: ["100%ソースコード所有", "ゼロ・ベンダーロックイン"],
       impactMetrics: [
-        { value: "4システム", label: "今すぐ操作検証できる稼働中の業務アプリ" },
-        { value: "841+ 銘柄", label: "EquiLens IDXがリアルタイム処理する市場規模" },
-        { value: "Rp 0 / 月", label: "Strata Labsへの月額ソフトライセンス料は永続ゼロ" },
+        { value: "1〜4 週間", label: "設計図から本番稼働までのモジュラー開発目安" },
+        { value: "100% 独自対応", label: "御社SOP・権限設計・現場フローに完全適合" },
+        { value: "15 分無料", label: "着手金前の無料業務診断＆ライブ試算セッション" },
       ],
       specs: [
         {
@@ -404,7 +404,7 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
     previews: {
       marginlab: {
         header: "3대 원가 계산기 · SAK EMKM",
-        safePromo: "안전 프로모션 +Rp 24,450",
+        safePromo: "순이익 +Rp 15,470",
         p1: "주원재료",
         p2: "변동 경비",
         p3: "포장재",
@@ -444,9 +444,9 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       },
     },
     architecture: {
-      autoCycling: "자동 전환 중",
-      paused: "자동 전환 일시정지",
-      pausedHover: "마우스 오버 일시정지",
+      autoCycling: "애니메이션 일시정지",
+      paused: "애니메이션 재생",
+      pausedHover: "애니메이션 일시정지",
       layers: [
         {
           eyebrow: "입력 01 · 고객",
@@ -512,12 +512,12 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       modalSub: "Strata Labs 모든 시스템에 실제 적용된 보안 아키텍처",
       closeBtn: "확인 및 닫기",
       vaultCaption: "TLS 1.3 암호화 · 전용 클라우드 DB",
-      analyticsCaption: "실시간 순이익 & AI 코파일럿",
+      analyticsCaption: "Git 리포지토리 · 100% 고객 자산",
       ownershipTags: ["100% 소스코드 소유", "제로 벤더 락인"],
       impactMetrics: [
-        { value: "4개 시스템", label: "지금 바로 테스트할 수 있는 실전 운영 앱" },
-        { value: "841+ 종목", label: "EquiLens IDX가 실시간 처리하는 시장 데이터" },
-        { value: "Rp 0 / 월", label: "Strata Labs 월 소프트웨어 구독료 영구 0원" },
+        { value: "1–4주", label: "설계도부터 실전 배포까지의 모듈형 구축 기간" },
+        { value: "100% 맞춤", label: "귀사 SOP, 직원 권한, 현장 워크플로우에 완벽 맞춤" },
+        { value: "15분 무료", label: "착수금 전 무료 워크플로우 진단 및 시뮬레이션" },
       ],
       specs: [
         {
@@ -595,7 +595,7 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
     previews: {
       marginlab: {
         header: "حاسبة التكلفة ثلاثية الركائز · SAK EMKM",
-        safePromo: "عرض آمن +Rp 24,450",
+        safePromo: "صافي ربح +Rp 15,470",
         p1: "المواد الأساسية",
         p2: "المصاريف المتغيرة",
         p3: "التغليف",
@@ -635,9 +635,9 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       },
     },
     architecture: {
-      autoCycling: "تبديل تلقائي",
-      paused: "التبديل متوقف",
-      pausedHover: "متوقف عند مرور المؤشر",
+      autoCycling: "إيقاف الحركة",
+      paused: "تشغيل الحركة",
+      pausedHover: "إيقاف الحركة",
       layers: [
         {
           eyebrow: "مدخل 01 · العميل",
@@ -703,12 +703,12 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       modalSub: "حماية حقيقية مفعلة عبر جميع أنظمة Strata Labs",
       closeBtn: "إغلاق",
       vaultCaption: "تشفير TLS 1.3 · قاعدة بيانات سحابية خاصة",
-      analyticsCaption: "صافي الهامش و AI Copilot لحظياً",
+      analyticsCaption: "مستودع Git · أصل ملك للعميل 100%",
       ownershipTags: ["ملكية 100% للكود", "بدون تقييد مزودين"],
       impactMetrics: [
-        { value: "4 أنظمة", label: "تطبيقات إنتاجية حية جاهزة للتجربة اليوم" },
-        { value: "+841 سهماً", label: "تغطية السوق المباشرة عبر EquiLens IDX" },
-        { value: "Rp 0 / شهر", label: "رسوم ترخيص شهرية لـ Strata Labs للأبد" },
+        { value: "1–4 أسابيع", label: "مدة البناء المعياري من المخطط حتى التشغيل الفعلي" },
+        { value: "تخصيص 100%", label: "مصمم وفق إجراءاتك وصلاحيات فريقك وسير عملك" },
+        { value: "15 دقيقة", label: "جلسة مراجعة ومحاكاة مجانية قبل أي دفعة مقدمة" },
       ],
       specs: [
         {

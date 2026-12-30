@@ -3,6 +3,7 @@ import type { ProjectSlug } from "@/data/projects";
 export interface FullContentCopy {
   hub: {
     enterStudioBtn: string;
+    sendBriefBtn: string;
     openDemoShort: string;
     caseStudyShort: string;
     kpiSystems: string;

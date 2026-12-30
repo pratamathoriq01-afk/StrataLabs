@@ -5,7 +5,7 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
     heroProofs: [
       { value: "4 Sistem", label: "Live & siap diuji" },
       { value: "0%", label: "Biaya sewa bulanan" },
-      { value: "841+ IDX", label: "Skala data analitik" },
+      { value: "841+ Emiten BEI", label: "Skala data analitik" },
       { value: "100%", label: "Kode & DB milik klien" },
     ],
     industry: {
@@ -22,7 +22,7 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
     previews: {
       marginlab: {
         header: "Kalkulator HPP 3 Pilar · SAK EMKM",
-        safePromo: "Promo Aman +Rp 24.450",
+        safePromo: "Profit Bersih +Rp 15.470",
         p1: "Bahan Utama",
         p2: "BOP Variabel",
         p3: "Kemasan",
@@ -62,9 +62,9 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
       },
     },
     architecture: {
-      autoCycling: "Bergerak otomatis",
-      paused: "Auto-cycle dijeda",
-      pausedHover: "Dijeda saat diarahkan",
+      autoCycling: "Jeda animasi",
+      paused: "Putar animasi",
+      pausedHover: "Jeda animasi",
       layers: [
         {
           eyebrow: "Input 01 · Pelanggan",
@@ -130,20 +130,20 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
       modalSub: "Arsitektur proteksi nyata yang aktif di seluruh sistem Strata Labs",
       closeBtn: "Mengerti & Tutup",
       vaultCaption: "TLS 1.3 Terenkripsi · Database Cloud Privat",
-      analyticsCaption: "Laba Bersih & AI Copilot Realtime",
+      analyticsCaption: "Git Repository · 100% Aset Klien",
       ownershipTags: ["100% Hak Milik Kode", "Zero Vendor Lock-In"],
       impactMetrics: [
         {
-          value: "4 Sistem",
-          label: "Aplikasi produksi aktif siap Anda uji langsung hari ini",
+          value: "1–4 Minggu",
+          label: "Estimasi pengerjaan modular dari blueprint hingga siap pakai",
         },
         {
-          value: "841+ Emiten",
-          label: "Skala data pasar live yang diproses oleh EquiLens IDX",
+          value: "100% Custom",
+          label: "Menyesuaikan SOP, peran staf, & alur kerja nyata tim Anda",
         },
         {
-          value: "Rp 0 / bln",
-          label: "Biaya lisensi atau sewa software ke Strata Labs selamanya",
+          value: "15 Menit",
+          label: "Sesi bedah alur & simulasi gratis sebelum komitmen DP",
         },
       ],
       specs: [
@@ -222,7 +222,7 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
     previews: {
       marginlab: {
         header: "3-Pillar COGS Calculator · SAK EMKM",
-        safePromo: "Safe Promo +Rp 24,450",
+        safePromo: "Net Profit +Rp 15,470",
         p1: "Main Ingredients",
         p2: "Variable Overhead",
         p3: "Packaging",
@@ -262,9 +262,9 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
       },
     },
     architecture: {
-      autoCycling: "Auto-cycling",
-      paused: "Auto-cycle paused",
-      pausedHover: "Paused on hover",
+      autoCycling: "Pause animation",
+      paused: "Play animation",
+      pausedHover: "Pause animation",
       layers: [
         {
           eyebrow: "Input 01 · Customer",
@@ -330,20 +330,20 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
       modalSub: "Real technical protections active across Strata Labs deployments",
       closeBtn: "Got it",
       vaultCaption: "TLS 1.3 Encrypted · Private Cloud Database",
-      analyticsCaption: "Realtime Net Margin & AI Copilot",
+      analyticsCaption: "Git Repository · 100% Client Asset",
       ownershipTags: ["100% Source Code IP", "Zero Vendor Lock-In"],
       impactMetrics: [
         {
-          value: "4 Systems",
-          label: "Live production systems ready to test interactively today",
+          value: "1–4 Weeks",
+          label: "Modular build timeline from blueprint to production launch",
         },
         {
-          value: "841+ Stocks",
-          label: "Live stock market coverage processed by EquiLens IDX",
+          value: "100% Custom",
+          label: "Engineered around your exact SOP, staff roles, & workflows",
         },
         {
-          value: "Rp 0 / mo",
-          label: "Recurring monthly software license fee to Strata Labs forever",
+          value: "15 Mins",
+          label: "Free workflow audit & live simulation before any upfront DP",
         },
       ],
       specs: [
@@ -405,7 +405,7 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
     heroProofs: [
       { value: "4 Sistem", label: "Demo langsung sedia diuji" },
       { value: "0%", label: "Yuran sewa bulanan" },
-      { value: "841+ IDX", label: "Skala data analitik" },
+      { value: "841+ Emiten BEI", label: "Skala data analitik" },
       { value: "100%", label: "Kod & DB milik klien" },
     ],
     industry: {
@@ -422,7 +422,7 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
     previews: {
       marginlab: {
         header: "Kalkulator Kos 3 Teras · SAK EMKM",
-        safePromo: "Promo Selamat +Rp 24.450",
+        safePromo: "Untung Bersih +Rp 15.470",
         p1: "Bahan Utama",
         p2: "Overhed Berubah",
         p3: "Pembungkusan",
@@ -462,9 +462,9 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
       },
     },
     architecture: {
-      autoCycling: "Bergerak automatik",
-      paused: "Slaid automatik dijeda",
-      pausedHover: "Dijeda apabila diarahkan",
+      autoCycling: "Jeda animasi",
+      paused: "Main animasi",
+      pausedHover: "Jeda animasi",
       layers: [
         {
           eyebrow: "Input 01 · Pelanggan",
@@ -530,20 +530,20 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
       modalSub: "Seni bina perlindungan sebenar yang aktif pada semua sistem Strata Labs",
       closeBtn: "Faham & Tutup",
       vaultCaption: "Penyulitan TLS 1.3 · Pangkalan Data Peribadi",
-      analyticsCaption: "Untung Bersih & AI Copilot Masa Nyata",
+      analyticsCaption: "Repositori Git · 100% Aset Klien",
       ownershipTags: ["100% Hak Milik Kod", "Tiada Ikatan Pembekal"],
       impactMetrics: [
         {
-          value: "4 Sistem",
-          label: "Aplikasi produksi aktif yang boleh anda uji terus hari ini",
+          value: "1–4 Minggu",
+          label: "Anggaran tempoh binaan modular dari pelan hingga sedia guna",
         },
         {
-          value: "841+ Saham",
-          label: "Skala data pasaran langsung yang diproses EquiLens IDX",
+          value: "100% Custom",
+          label: "Direka mengikut SOP, peranan staf, & aliran kerja pasukan anda",
         },
         {
-          value: "Rp 0 / bln",
-          label: "Yuran lesen atau sewa perisian kepada Strata Labs selamanya",
+          value: "15 Minit",
+          label: "Sesi semakan aliran & simulasi percuma sebelum sebarang deposit",
         },
       ],
       specs: [
@@ -622,7 +622,7 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
     previews: {
       marginlab: {
         header: "Costeo en 3 Pilares · SAK EMKM",
-        safePromo: "Promo Segura +Rp 24.450",
+        safePromo: "Utilidad Neta +Rp 15.470",
         p1: "Insumos Principales",
         p2: "Gastos Variables",
         p3: "Empaque",
@@ -662,9 +662,9 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
       },
     },
     architecture: {
-      autoCycling: "Cambio automático",
-      paused: "En pausa",
-      pausedHover: "Pausado al pasar el cursor",
+      autoCycling: "Pausar animación",
+      paused: "Reproducir animación",
+      pausedHover: "Pausar animación",
       layers: [
         {
           eyebrow: "Entrada 01 · Cliente",
@@ -730,20 +730,20 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
       modalSub: "Protecciones técnicas reales activas en todos los despliegues de Strata Labs",
       closeBtn: "Entendido",
       vaultCaption: "Cifrado TLS 1.3 · Base de Datos Privada",
-      analyticsCaption: "Margen Neto e IA en Tiempo Real",
+      analyticsCaption: "Repositorio Git · 100% Activo del Cliente",
       ownershipTags: ["100% Código Propio", "Cero Vendor Lock-In"],
       impactMetrics: [
         {
-          value: "4 Sistemas",
-          label: "Aplicaciones reales listas para probar en vivo hoy",
+          value: "1–4 Semanas",
+          label: "Tiempo de desarrollo modular desde el plano hasta producción",
         },
         {
-          value: "841+ Emisoras",
-          label: "Cobertura de mercado en vivo procesada por EquiLens IDX",
+          value: "100% a Medida",
+          label: "Adaptado exactamente a tu SOP, roles y flujo operativo real",
         },
         {
-          value: "Rp 0 / mes",
-          label: "Cuota mensual de licencia para Strata Labs para siempre",
+          value: "15 Min",
+          label: "Sesión gratuita de auditoría y simulación antes de anticipo",
         },
       ],
       specs: [
