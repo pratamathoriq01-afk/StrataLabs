@@ -2,7 +2,7 @@
 
 import { Suspense, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Check, Minus } from "lucide-react";
+import { ArrowRight, Check, Minus, Sparkles } from "lucide-react";
 import { SERVICE_FORMATS, SITE_CONFIG } from "@/data/config";
 import { Navbar } from "@/components/sections/Navbar";
 import { HeroEngineShowcase } from "@/components/sections/HeroEngineShowcase";
@@ -18,17 +18,29 @@ import {
 import { Footer } from "@/components/sections/Footer";
 import { FounderAvatar } from "@/components/ui/FounderAvatar";
 import { MobileSnapCarousel } from "@/components/ui/MobileSnapCarousel";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { BlurFade } from "@/components/magicui/BlurFade";
 import { BorderBeam } from "@/components/magicui/BorderBeam";
 import { EcosystemBeam } from "@/components/magicui/EcosystemBeam";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
 
+type IndustryFilter = "all" | "fnb" | "retail" | "b2b";
+
+const INDUSTRY_FORMAT_MAP: Record<IndustryFilter, string[]> = {
+  all: [],
+  fnb: ["dashboard-profit", "kasir-pos-menu"],
+  retail: ["kasir-pos-menu", "web-app-operasional"],
+  b2b: ["web-app-operasional", "automasi-ai-agent"],
+};
+
 export function StudioSiteClient() {
-  const { t, c } = useLanguage();
+  const { locale, t, c } = useLanguage();
+  const isIdOrMs = locale === "id" || locale === "ms";
   const [mobileOwnershipTab, setMobileOwnershipTab] = useState<
     "strata" | "saas"
   >("strata");
+  const [industryFilter, setIndustryFilter] = useState<IndustryFilter>("all");
   const ownershipTouchStart = useRef<{ x: number; y: number } | null>(null);
 
   const handleOwnershipTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
@@ -53,6 +65,39 @@ export function StudioSiteClient() {
       }
     }
   };
+
+  const heroProofs = [
+    {
+      value: "4 Sistem",
+      label: isIdOrMs ? "Live & siap diuji" : "Live sandbox demos",
+    },
+    {
+      value: "0%",
+      label: isIdOrMs ? "Biaya sewa bulanan" : "Monthly software rent",
+    },
+    {
+      value: "841+ IDX",
+      label: isIdOrMs ? "Skala data analitik" : "Live analytics scale",
+    },
+    {
+      value: "100%",
+      label: isIdOrMs ? "Kode & DB milik klien" : "Private client IP",
+    },
+  ];
+
+  const industryPills: Array<{ id: IndustryFilter; label: string }> = isIdOrMs
+    ? [
+        { id: "all", label: "Semua Bisnis" },
+        { id: "fnb", label: "Kafe & F&B" },
+        { id: "retail", label: "Retail & Grosir" },
+        { id: "b2b", label: "Analitik & B2B" },
+      ]
+    : [
+        { id: "all", label: "All Industries" },
+        { id: "fnb", label: "Cafe & F&B" },
+        { id: "retail", label: "Retail & Store" },
+        { id: "b2b", label: "Analytics & B2B" },
+      ];
 
   const saasCard = (
     <div className="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[#E6E7EE] bg-white p-5 sm:p-6">
@@ -123,80 +168,97 @@ export function StudioSiteClient() {
       <Navbar />
 
       <main className="w-full min-w-0">
-        {/* BAB 1: CLEAN ENTERPRISE HERO (Full Above-the-Fold Framing, Zero Sliced Showcase) */}
-        <section className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-14 sm:pb-16 lg:px-8 lg:pt-20 lg:pb-24">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <BlurFade className="min-w-0 lg:col-span-7">
-              <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
-                {t.hero.badge}
-              </p>
+        {/* BAB 1: MEKARI-GRADE ATMOSPHERIC HERO + 4-METRIC PROOF BAR */}
+        <section className="mekari-hero-aura relative overflow-hidden">
+          <div className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-14 sm:pb-16 lg:px-8 lg:pt-18 lg:pb-20">
+            <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <BlurFade className="min-w-0 lg:col-span-7">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE0F7] bg-[#F4F3FF] px-3 py-1 text-xs font-semibold text-indigo-700">
+                  <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
+                  {t.hero.badge}
+                </span>
 
-              <h1 className="mt-3 text-balance text-[clamp(1.85rem,4.1vw,3.15rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B] sm:mt-4">
-                {t.hero.headline}
-              </h1>
+                <h1 className="mt-4 text-balance text-[clamp(1.85rem,4.1vw,3.15rem)] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#18181B]">
+                  {t.hero.headline}
+                </h1>
 
-              <p className="mt-4 max-w-xl text-pretty text-sm leading-[1.7] text-[#52525C] sm:mt-5 sm:text-[17px]">
-                {t.hero.subBeforeName}{" "}
-                <strong className="font-semibold text-[#18181B]">
-                  {SITE_CONFIG.FOUNDER_NAME}
-                </strong>{" "}
-                {t.hero.subMiddle}{" "}
-                <strong className="font-semibold text-[#18181B]">
-                  {t.hero.subBold}
-                </strong>
-              </p>
-
-              {/* Compact Founder Strip on Mobile (< lg) */}
-              <div className="mt-5 flex min-w-0 items-center gap-3 rounded-2xl border border-[#E6E7EE] bg-white p-3 shadow-2xs lg:hidden">
-                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#ECECF2] bg-[#F3F4F8]">
-                  <Image
-                    src={SITE_CONFIG.FOUNDER_IMAGE}
-                    alt={`${SITE_CONFIG.FOUNDER_NAME}, ${SITE_CONFIG.FOUNDER_ROLE}`}
-                    fill
-                    priority
-                    sizes="56px"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold tracking-[-0.01em] text-[#18181B]">
+                <p className="mt-4 max-w-xl text-pretty text-sm leading-[1.7] text-[#52525C] sm:mt-5 sm:text-[17px]">
+                  {t.hero.subBeforeName}{" "}
+                  <strong className="font-semibold text-[#18181B]">
                     {SITE_CONFIG.FOUNDER_NAME}
-                  </p>
-                  <p className="truncate text-xs text-[#64646E]">
-                    {SITE_CONFIG.FOUNDER_ROLE}
-                  </p>
+                  </strong>{" "}
+                  {t.hero.subMiddle}{" "}
+                  <strong className="font-semibold text-[#18181B]">
+                    {t.hero.subBold}
+                  </strong>
+                </p>
+
+                {/* Compact Founder Strip on Mobile (< lg) */}
+                <div className="mt-5 flex min-w-0 items-center gap-3 rounded-2xl border border-[#E4E6F2] bg-white/95 p-3 shadow-2xs backdrop-blur-sm lg:hidden">
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#ECECF2] bg-[#F3F4F8]">
+                    <Image
+                      src={SITE_CONFIG.FOUNDER_IMAGE}
+                      alt={`${SITE_CONFIG.FOUNDER_NAME}, ${SITE_CONFIG.FOUNDER_ROLE}`}
+                      fill
+                      priority
+                      sizes="56px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-bold tracking-[-0.01em] text-[#18181B]">
+                      {SITE_CONFIG.FOUNDER_NAME}
+                    </p>
+                    <p className="truncate text-xs text-[#64646E]">
+                      {SITE_CONFIG.FOUNDER_ROLE}
+                    </p>
+                  </div>
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15" />
                 </div>
-                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15" />
-              </div>
 
-              <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-                <a
-                  href="#ekosistem"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-3 text-xs font-semibold text-white shadow-[0_8px_22px_rgba(79,70,229,0.22)] transition-all hover:bg-indigo-700 sm:px-6 sm:text-sm"
-                >
-                  <span className="truncate">{t.hero.ctaDemos}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" />
-                </a>
-                <a
-                  href="#brief"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-[#DCE0EC] bg-white px-4 py-3 text-xs font-semibold text-indigo-700 transition-colors hover:border-indigo-300 hover:bg-[#F5F6FF] sm:px-6 sm:text-sm"
-                >
-                  <span className="truncate">{t.hero.ctaDiscuss}</span>
-                </a>
-              </div>
-            </BlurFade>
+                <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+                  <a
+                    href="#ekosistem"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-3 text-xs font-semibold text-white shadow-[0_10px_24px_rgba(79,70,229,0.24)] transition-all hover:bg-indigo-700 sm:px-6 sm:text-sm"
+                  >
+                    <span className="truncate">{t.hero.ctaDemos}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </a>
+                  <a
+                    href="#brief"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-[#DCE0EC] bg-white/95 px-4 py-3 text-xs font-semibold text-indigo-700 transition-colors hover:border-indigo-300 hover:bg-[#F5F6FF] sm:px-6 sm:text-sm"
+                  >
+                    <span className="truncate">{t.hero.ctaDiscuss}</span>
+                  </a>
+                </div>
 
-            {/* Full Editorial Portrait on Desktop (lg+) */}
-            <BlurFade
-              delay={0.1}
-              className="hidden min-w-0 lg:col-span-5 lg:block"
-            >
-              <FounderAvatar variant="portrait" priority />
-            </BlurFade>
+                {/* Hero 4-Metric Proof Strip (Immediate Visual Authority) */}
+                <div className="mt-7 grid grid-cols-2 gap-3 border-t border-[#E6E7F2] pt-5 sm:grid-cols-4 sm:gap-4">
+                  {heroProofs.map((proof) => (
+                    <div key={proof.value} className="min-w-0">
+                      <p className="font-sans text-base font-extrabold tracking-tight tabular-nums text-[#18181B] sm:text-lg">
+                        {proof.value}
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-medium text-[#64646E]">
+                        {proof.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </BlurFade>
+
+              {/* Full Editorial Portrait on Desktop (lg+) */}
+              <BlurFade
+                delay={0.1}
+                className="hidden min-w-0 lg:col-span-5 lg:block"
+              >
+                <FounderAvatar variant="portrait" priority />
+              </BlurFade>
+            </div>
           </div>
         </section>
 
-        {/* BAB 2: FLAGSHIP INTERACTIVE 4-SYSTEM SHOWCASE (Single Unified Showcase, Zero Duplication!) */}
+        {/* BAB 2: FLAGSHIP INTERACTIVE 4-SYSTEM SHOWCASE */}
         <section
           id="ekosistem"
           className="scroll-mt-24 border-t border-[#EAEBF0] bg-white"
@@ -220,16 +282,16 @@ export function StudioSiteClient() {
           </div>
         </section>
 
-        {/* BAB 2B: FULL-BLEED SOFT LAVENDER ARCHITECTURE BAND (Mekari Surface Alternation, Zero Nested White Card) */}
+        {/* BAB 3: SPLIT INTERACTIVE ARCHITECTURE + 3D ISOMETRIC PLATFORM STACK (MEKARI STYLE) */}
         <section className="border-y border-[#E6E4F8] bg-[#F4F3FF]/75">
-          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
             <BlurFade className="min-w-0">
               <EcosystemBeam />
             </BlurFade>
           </div>
         </section>
 
-        {/* BAB 3: BAYAR SEKALI VS SAAS (SWIPEABLE DI HP) + KALKULATOR HEMAT */}
+        {/* BAB 4: BAYAR SEKALI VS SAAS + KALKULATOR HEMAT + FILTER INDUSTRI */}
         <section
           id="kepemilikan"
           className="scroll-mt-24 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
@@ -289,7 +351,6 @@ export function StudioSiteClient() {
               {mobileOwnershipTab === "strata" ? strataCard : saasCard}
             </div>
 
-            {/* Live Dots for Swipeable Ownership Comparison */}
             <div className="mt-3.5 flex items-center justify-between px-0.5">
               <div className="flex items-center gap-1.5">
                 {(["strata", "saas"] as const).map((tabKey) => (
@@ -317,7 +378,7 @@ export function StudioSiteClient() {
             </div>
           </div>
 
-          {/* Desktop 3-Column Comparison (lg+) — Zero 140px Dead Space */}
+          {/* Desktop 3-Column Comparison (lg+) */}
           <div className="hidden items-start gap-6 lg:grid lg:grid-cols-12">
             <BlurFade className="min-w-0 lg:col-span-4 lg:pr-4 lg:pt-2">
               <Image
@@ -348,18 +409,48 @@ export function StudioSiteClient() {
             </BlurFade>
           </div>
 
-          {/* Interactive Savings Calculator */}
+          {/* Interactive Savings Calculator (Auto-Fills Brief Form!) */}
           <BlurFade delay={0.08} className="min-w-0">
             <SavingsCalculator />
           </BlurFade>
 
-          {/* BAB 4: EMPAT FORMAT LAYANAN (100% FULL-WIDTH PER SLIDE ON MOBILE) */}
+          {/* EMPAT FORMAT LAYANAN + FEATURE F2 (1-KLIK FILTER INDUSTRI) */}
           <div id="layanan" className="scroll-mt-24 mt-14 sm:mt-16">
-            <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
-              <h3 className="text-lg font-extrabold tracking-[-0.02em] text-[#18181B] sm:text-xl">
-                {t.sections.formatsHeading}
-              </h3>
-              <p className="text-xs text-[#64646E]">{t.sections.formatsNote}</p>
+            <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <h3 className="text-lg font-extrabold tracking-[-0.02em] text-[#18181B] sm:text-xl">
+                  {t.sections.formatsHeading}
+                </h3>
+                <p className="mt-0.5 text-xs text-[#64646E]">
+                  {t.sections.formatsNote}
+                </p>
+              </div>
+
+              {/* Feature F2: 1-Click Business Industry Quick-Match Filter */}
+              <div
+                role="group"
+                aria-label="Filter industri bisnis"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                {industryPills.map((pill) => {
+                  const active = industryFilter === pill.id;
+                  return (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      onClick={() => setIndustryFilter(pill.id)}
+                      className={cn(
+                        "rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
+                        active
+                          ? "bg-indigo-600 text-white shadow-xs"
+                          : "border border-[#E4E6F0] bg-white text-[#52525C] hover:border-indigo-300 hover:text-indigo-700"
+                      )}
+                    >
+                      {pill.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <MobileSnapCarousel
@@ -370,20 +461,41 @@ export function StudioSiteClient() {
             >
               {SERVICE_FORMATS.map((fmt, idx) => {
                 const locFmt = c.formats[idx];
+                const isMatched =
+                  industryFilter !== "all" &&
+                  INDUSTRY_FORMAT_MAP[industryFilter].includes(fmt.id);
+                const isDimmed = industryFilter !== "all" && !isMatched;
+
                 return (
                   <a
                     key={fmt.id}
                     href={`?format=${encodeURIComponent(fmt.title)}#brief`}
-                    className="group flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[#E6E7EE] bg-white p-5 transition-all hover:border-indigo-300 hover:shadow-[0_10px_28px_rgba(79,70,229,0.07)]"
+                    className={cn(
+                      "group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border bg-white p-5 transition-all",
+                      isMatched
+                        ? "border-indigo-500/70 bg-gradient-to-b from-[#F5F6FF] via-white to-white shadow-[0_12px_30px_rgba(79,70,229,0.12)]"
+                        : isDimmed
+                          ? "border-[#ECECF2] opacity-60 hover:opacity-100 hover:border-indigo-300"
+                          : "border-[#E6E7EE] hover:border-indigo-300 hover:shadow-[0_10px_28px_rgba(79,70,229,0.07)]"
+                    )}
                   >
+                    {isMatched && (
+                      <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-indigo-600" />
+                    )}
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-sans text-xs font-bold tabular-nums text-indigo-600">
                           {fmt.number}
                         </span>
-                        <span className="rounded-lg bg-[#F4F5FA] px-2.5 py-0.5 text-[11px] font-medium text-[#52525C]">
-                          {locFmt.duration}
-                        </span>
+                        {isMatched ? (
+                          <span className="rounded-lg bg-indigo-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+                            {isIdOrMs ? "Paling Cocok" : "Best Fit"}
+                          </span>
+                        ) : (
+                          <span className="rounded-lg bg-[#F4F5FA] px-2.5 py-0.5 text-[11px] font-medium text-[#52525C]">
+                            {locFmt.duration}
+                          </span>
+                        )}
                       </div>
                       <h4 className="mt-3.5 text-[15px] font-bold tracking-[-0.015em] text-[#18181B]">
                         {locFmt.title}
@@ -403,11 +515,20 @@ export function StudioSiteClient() {
           </div>
         </section>
 
-        {/* BAB 5: ALUR KERJA 4 TAHAP (SWIPEABLE + COLLAPSIBLE) */}
+        {/* BAB 5: ASYMMETRIC ENTERPRISE BENTO GRID (KEAMANAN, ENKRIPSI & DAMPAK NYATA) */}
         <section
-          id="alur"
-          className="scroll-mt-24 border-y border-[#EAEBF0] bg-white"
+          id="keamanan"
+          className="scroll-mt-24 border-y border-[#E6E8F2] bg-[#F7F8FC]"
         >
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+            <BlurFade className="min-w-0">
+              <EnterpriseTrustStrip />
+            </BlurFade>
+          </div>
+        </section>
+
+        {/* BAB 6: ALUR KERJA 4 TAHAP (SWIPEABLE + COLLAPSIBLE) */}
+        <section id="alur" className="scroll-mt-24 bg-white">
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
             <BlurFade className="min-w-0">
               <ProcessStepsInteractive />
@@ -415,20 +536,10 @@ export function StudioSiteClient() {
           </div>
         </section>
 
-        {/* BAB 6: KEAMANAN DATA & ENKRIPSI (MEKARI-STYLE OPEN GOVERNANCE BAND) */}
-        <section
-          id="keamanan"
-          className="scroll-mt-24 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
-        >
-          <BlurFade className="min-w-0">
-            <EnterpriseTrustStrip />
-          </BlurFade>
-        </section>
-
         {/* BAB 7: FAQ RINGKAS + INLINE PROMPT AI */}
         <section
           id="faq"
-          className="scroll-mt-24 border-y border-[#EAEBF0] bg-white"
+          className="scroll-mt-24 border-t border-[#EAEBF0] bg-[#F9F9FB]"
         >
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
             <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
@@ -452,24 +563,27 @@ export function StudioSiteClient() {
           </div>
         </section>
 
-        {/* BAB 8: PROJECT BRIEF FORM KE WHATSAPP */}
+        {/* BAB 8: DEEP-INDIGO ENTERPRISE CLOSING BANNER + PROJECT BRIEF FORM */}
         <section
           id="brief"
-          className="scroll-mt-24 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
+          className="scroll-mt-24 bg-white"
         >
-          <BlurFade className="min-w-0">
-            <Suspense
-              fallback={
-                <div className="h-[420px] rounded-3xl border border-[#E6E7EE] bg-white" />
-              }
-            >
-              <BriefFormWA />
-            </Suspense>
-          </BlurFade>
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+            <BlurFade className="min-w-0">
+              <Suspense
+                fallback={
+                  <div className="h-[460px] rounded-3xl bg-[#1E1B4B]" />
+                }
+              >
+                <BriefFormWA />
+              </Suspense>
+            </BlurFade>
+          </div>
         </section>
       </main>
 
       <Footer />
+      <BackToTopButton />
       <StrataAiAgentWidget />
     </div>
   );

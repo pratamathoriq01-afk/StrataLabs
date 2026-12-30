@@ -38,7 +38,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Soft Airy Atmospheric Mists (Auralis x Horizon Signature) */
+/* Soft Airy Atmospheric Mists (Mekari x Strata Enterprise Signature) */
+.mekari-hero-aura {
+  background:
+    radial-gradient(ellipse 52% 62% at 6% 42%, rgba(129, 140, 248, 0.22), transparent 68%),
+    radial-gradient(ellipse 46% 56% at 94% 38%, rgba(167, 243, 208, 0.22), transparent 66%),
+    radial-gradient(ellipse 55% 42% at 50% 100%, rgba(238, 240, 255, 0.72), transparent 72%),
+    #ffffff;
+}
+
 .mist-hero {
   background:
     radial-gradient(circle at 22% 28%, rgba(165, 180, 252, 0.28), transparent 48%),

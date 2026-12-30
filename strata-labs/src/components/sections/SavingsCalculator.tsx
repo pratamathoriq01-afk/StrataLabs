@@ -216,13 +216,30 @@ export function SavingsCalculator() {
 
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[11px] text-[#64646E]">*{calc.footnote}</p>
-              <a
-                href="#brief"
-                className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.2)] transition-colors hover:bg-indigo-700 sm:w-auto"
+              <button
+                type="button"
+                onClick={() => {
+                  window.dispatchEvent(
+                    new CustomEvent("strata-prefill-calculator", {
+                      detail: {
+                        outlets,
+                        years,
+                        tierLabel:
+                          tier === "pro" ? calc.tierPro : calc.tierPrime,
+                        netSavings,
+                        breakEvenMonths,
+                      },
+                    })
+                  );
+                  document
+                    .getElementById("brief")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.2)] transition-colors hover:bg-indigo-700 sm:w-auto cursor-pointer"
               >
                 {calc.cta}
                 <ArrowRight className="h-3.5 w-3.5" />
-              </a>
+              </button>
             </div>
           </div>
         </div>

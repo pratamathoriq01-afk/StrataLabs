@@ -1,22 +1,118 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   UtensilsCrossed,
   Calculator,
   ReceiptText,
-  BarChart3,
   Sparkles,
-  ArrowDown,
+  CheckCircle2,
+  ArrowRight,
+  ChevronDown,
 } from "lucide-react";
+import { IsometricPlatformStack } from "@/components/visuals/IsometricArtwork";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { cn } from "@/lib/utils";
 
 /**
- * Connected System Architecture Diagram (Unwrapped to breathe directly inside
- * the full-bleed soft lavender band, Mekari enterprise style).
+ * Mekari-Inspired Split Interactive Platform Architecture:
+ * Left: 4-Layer Interactive Accordion (Menu AI -> MarginLab -> ServeCore POS -> Profit & AI Copilot)
+ * Right: Bespoke 3D Isometric Layered Platform Visual with synchronized live telemetry tag.
  */
 export function EcosystemBeam() {
-  const { t, c } = useLanguage();
+  const { locale, t, c } = useLanguage();
+  const isIdOrMs = locale === "id" || locale === "ms";
+  const [activeLayer, setActiveLayer] = useState<number>(0);
+
+  const layers = [
+    {
+      id: "order",
+      icon: UtensilsCrossed,
+      accentBg: "bg-amber-50 text-amber-700",
+      eyebrow: c.beam.input1Eyebrow,
+      title: c.beam.input1Title,
+      desc: isIdOrMs
+        ? "Pelanggan memesan mandiri via QRIS dinamis dengan bantuan Asisten Menu AI, langsung masuk ke antrean kasir tanpa catat manual."
+        : "Customers self-order via dynamic QRIS guided by the AI Menu Assistant, streaming directly into the kitchen & cashier queue.",
+      bullets: isIdOrMs
+        ? [
+            "Mode Dine-In, Takeaway & Delivery dalam satu katalog cepat",
+            "Upselling otomatis oleh Asisten Menu AI 24/7",
+            "Sinkronisasi instan ke layar ServeCore POS",
+          ]
+        : [
+            "Dine-In, Takeaway & Delivery in one responsive catalog",
+            "Automated 24/7 upselling via AI Menu Assistant",
+            "Instant real-time sync into ServeCore POS",
+          ],
+    },
+    {
+      id: "costing",
+      icon: Calculator,
+      accentBg: "bg-emerald-50 text-emerald-700",
+      eyebrow: c.beam.input2Eyebrow,
+      title: c.beam.input2Title,
+      desc: isIdOrMs
+        ? "Setiap porsi yang terjual dihitung berdasarkan HPP 3 pilar SAK EMKM (bahan baku, BOP variabel, & kemasan) agar margin tidak pernah bocor."
+        : "Every dish sold is tracked against 3-pillar SAK EMKM costing (ingredients, variable overhead, & packaging) so margins stay protected.",
+      bullets: isIdOrMs
+        ? [
+            "Pemisahan otomatis bahan utama, gas/listrik, dan kemasan",
+            "Simulasi komisi & promo aplikasi pesan-antar sebelum aktif",
+            "Deteksi instan menu dengan margin tipis atau rugi",
+          ]
+        : [
+            "Automatic breakdown of ingredients, utilities, and packaging",
+            "Delivery promo & commission payout simulator before launch",
+            "Instant alerts for low-margin or loss-making items",
+          ],
+    },
+    {
+      id: "core",
+      icon: ReceiptText,
+      accentBg: "bg-indigo-50 text-indigo-700",
+      eyebrow: c.beam.coreEyebrow,
+      title: "ServeCore POS Hub",
+      desc: isIdOrMs
+        ? "Pusat operasional harian kasir & dapur berbasis database privat milik Anda sendiri dengan 0% biaya sewa per outlet."
+        : "Your daily cashier and kitchen operational hub running on your own private cloud database with 0% monthly software rent.",
+      bullets: isIdOrMs
+        ? [
+            "Cetak struk thermal 58mm & shortcut keyboard cepat",
+            "Pemisahan peran akses Owner, Admin, dan Kasir/Dapur",
+            "100% database privat & kode sumber milik perusahaan Anda",
+          ]
+        : [
+            "58mm thermal receipt support & fast keyboard shortcuts",
+            "Role-based access for Owner, Admin, and Cashier/Kitchen",
+            "100% private database & source code owned by your company",
+          ],
+    },
+    {
+      id: "insights",
+      icon: Sparkles,
+      accentBg: "bg-sky-50 text-sky-700",
+      eyebrow: c.beam.output2Eyebrow,
+      title: `${c.beam.output1Title} & ${c.beam.output2Title}`,
+      desc: isIdOrMs
+        ? "Seluruh transaksi otomatis dirangkum menjadi laporan laba rugi harian, alokasi pajak PB1 10%, serta rekomendasi bisnis dari AI Copilot."
+        : "Every transaction rolls up into automated daily profit & loss reports, 10% PB1 tax splits, and executive AI Copilot insights.",
+      bullets: isIdOrMs
+        ? [
+            "Omzet netto, total HPP, dan laba bersih terhitung otomatis",
+            "Alokasi pajak restoran PB1 (10%) rapi dan siap audit",
+            "AI Executive Summary memberi saran bundling & stok harian",
+          ]
+        : [
+            "Net revenue, total COGS, and net profit calculated automatically",
+            "Clean 10% restaurant PB1 tax tracking ready for reporting",
+            "AI Executive Summary recommends daily bundles & stock actions",
+          ],
+    },
+  ];
+
+  const current = layers[activeLayer] ?? layers[0];
 
   return (
     <div className="w-full min-w-0">
@@ -24,7 +120,7 @@ export function EcosystemBeam() {
         <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
           {t.sections.beamEyebrow}
         </p>
-        <h2 className="mt-2 text-balance text-[clamp(1.45rem,2.6vw,2.15rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B]">
+        <h2 className="mt-2 text-balance text-[clamp(1.5rem,2.8vw,2.25rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#18181B]">
           {t.sections.beamTitle}
         </h2>
         <p className="mt-2.5 text-pretty text-sm leading-[1.68] text-[#52525C]">
@@ -32,187 +128,122 @@ export function EcosystemBeam() {
         </p>
       </div>
 
-      {/* Animated Beam Diagram — Direct inside band, zero double white card! */}
-      <div className="relative mt-8 sm:mt-10">
-        {/* Desktop Animated SVG Beams */}
-        <svg
-          viewBox="0 0 900 220"
-          fill="none"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <linearGradient id="beamGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#4F46E5" stopOpacity="0" />
-              <stop offset="50%" stopColor="#4F46E5" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="beamGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#10B981" stopOpacity="0" />
-              <stop offset="50%" stopColor="#10B981" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#4F46E5" stopOpacity="0" />
-            </linearGradient>
-          </defs>
+      {/* Split 2-Column Layout (Mekari Platform & AI Pattern) */}
+      <div className="mt-8 grid items-center gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-12">
+        {/* Left: Interactive 4-Layer Accordion */}
+        <div className="min-w-0 divide-y divide-[#E2E4F2] border-y border-[#E2E4F2] lg:col-span-6">
+          {layers.map((layer, idx) => {
+            const isOpen = activeLayer === idx;
+            const Icon = layer.icon;
+            return (
+              <div key={layer.id} className="py-4">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setActiveLayer(idx)}
+                  className="flex w-full items-center justify-between gap-3 text-left cursor-pointer group"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className={cn(
+                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors",
+                        isOpen
+                          ? "bg-indigo-600 text-white shadow-xs"
+                          : "bg-white text-[#52525C] border border-[#E4E6F0] group-hover:border-indigo-300 group-hover:text-indigo-700"
+                      )}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold text-indigo-600">
+                        {layer.eyebrow}
+                      </p>
+                      <h3
+                        className={cn(
+                          "truncate text-sm font-bold tracking-[-0.015em] sm:text-base",
+                          isOpen ? "text-[#18181B]" : "text-[#3F3F46]"
+                        )}
+                      >
+                        {layer.title}
+                      </h3>
+                    </div>
+                  </div>
 
-          {/* Higher-contrast static guide paths */}
-          <path d="M 240 60 C 330 60, 350 110, 420 110" stroke="#C7CBEF" strokeWidth="2" />
-          <path d="M 240 160 C 330 160, 350 110, 420 110" stroke="#C7CBEF" strokeWidth="2" />
-          <path d="M 480 110 C 550 110, 570 60, 660 60" stroke="#C7CBEF" strokeWidth="2" />
-          <path d="M 480 110 C 550 110, 570 160, 660 160" stroke="#C7CBEF" strokeWidth="2" />
+                  <ChevronDown
+                    className={cn(
+                      "h-4 w-4 shrink-0 text-[#64646E] transition-transform duration-200",
+                      isOpen && "rotate-180 text-indigo-600"
+                    )}
+                  />
+                </button>
 
-          {/* Glowing animated beams */}
-          <motion.path
-            d="M 240 60 C 330 60, 350 110, 420 110"
-            stroke="url(#beamGrad1)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            initial={{ pathLength: 0.28, pathOffset: 0 }}
-            animate={{ pathOffset: [0, 1] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: "linear" }}
-          />
-          <motion.path
-            d="M 240 160 C 330 160, 350 110, 420 110"
-            stroke="url(#beamGrad2)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            initial={{ pathLength: 0.28, pathOffset: 0 }}
-            animate={{ pathOffset: [0, 1] }}
-            transition={{
-              duration: 2.6,
-              delay: 0.7,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          />
-          <motion.path
-            d="M 480 110 C 550 110, 570 60, 660 60"
-            stroke="url(#beamGrad2)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            initial={{ pathLength: 0.28, pathOffset: 0 }}
-            animate={{ pathOffset: [0, 1] }}
-            transition={{
-              duration: 2.6,
-              delay: 0.35,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          />
-          <motion.path
-            d="M 480 110 C 550 110, 570 160, 660 160"
-            stroke="url(#beamGrad1)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            initial={{ pathLength: 0.28, pathOffset: 0 }}
-            animate={{ pathOffset: [0, 1] }}
-            transition={{
-              duration: 2.6,
-              delay: 1.05,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          />
-        </svg>
-
-        <div className="relative z-10 grid items-center gap-4 md:grid-cols-3 md:gap-6">
-          {/* Left Inputs */}
-          <div className="space-y-3.5">
-            <div className="flex items-center gap-3 rounded-2xl border border-[#E4E6F5] bg-white p-4 shadow-[0_6px_20px_rgba(49,46,129,0.05)]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
-                <UtensilsCrossed className="h-4 w-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-amber-800">
-                  {c.beam.input1Eyebrow}
-                </p>
-                <p className="truncate text-sm font-bold text-[#18181B]">
-                  {c.beam.input1Title}
-                </p>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pt-3 pl-12 pr-2">
+                        <p className="text-pretty text-xs leading-[1.65] text-[#52525C] sm:text-sm">
+                          {layer.desc}
+                        </p>
+                        <ul className="mt-3 space-y-2">
+                          {layer.bullets.map((bullet) => (
+                            <li
+                              key={bullet}
+                              className="flex items-start gap-2 text-xs font-medium text-[#18181B] sm:text-[13px]"
+                            >
+                              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
+            );
+          })}
+        </div>
+
+        {/* Right: Bespoke 3D Isometric Platform Stack Artwork + Dynamic Layer Telemetry */}
+        <div className="min-w-0 lg:col-span-6">
+          <div className="relative overflow-hidden rounded-3xl border border-[#E2E4F5] bg-white p-5 shadow-[0_20px_54px_rgba(49,46,129,0.08)] sm:p-7">
+            <div className="flex items-center justify-between gap-2 border-b border-[#F1F2F7] pb-3.5">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
+                <span className="truncate text-xs font-bold text-[#18181B]">
+                  {current.title}
+                </span>
+              </div>
+              <span className="shrink-0 rounded-lg bg-[#F4F3FF] px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
+                {activeLayer + 1} / {layers.length}
+              </span>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl border border-[#E4E6F5] bg-white p-4 shadow-[0_6px_20px_rgba(49,46,129,0.05)]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                <Calculator className="h-4 w-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-emerald-700">
-                  {c.beam.input2Eyebrow}
-                </p>
-                <p className="truncate text-sm font-bold text-[#18181B]">
-                  {c.beam.input2Title}
-                </p>
-              </div>
+            <div className="mx-auto mt-3 w-full max-w-[440px]">
+              <IsometricPlatformStack
+                activeLayer={activeLayer}
+                onSelectLayer={setActiveLayer}
+              />
             </div>
-          </div>
 
-          {/* Mobile Flow Connector: Inputs -> Core */}
-          <div
-            aria-hidden="true"
-            className="flex items-center justify-center py-0.5 md:hidden"
-          >
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#D4D8FA] bg-white text-indigo-600 shadow-2xs">
-              <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
-            </span>
-          </div>
-
-          {/* Center Core Hub — Deep Indigo Enterprise Gradient (Zero Pitch-Black Box!) */}
-          <div className="flex justify-center">
-            <div className="w-full max-w-[260px] rounded-2xl border border-indigo-400/30 bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#4338CA] p-5 text-center text-white shadow-[0_18px_40px_rgba(49,46,129,0.25)]">
-              <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-emerald-300">
-                <ReceiptText className="h-5 w-5" />
-              </span>
-              <p className="mt-3 text-[11px] font-semibold text-indigo-200">
-                {c.beam.coreEyebrow}
-              </p>
-              <p className="mt-1 text-base font-extrabold tracking-[-0.015em]">
-                ServeCore POS Hub
-              </p>
-              <p className="mt-1 text-xs text-indigo-100/80">
+            {/* Bottom Sync Strip */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#F7F8FC] px-4 py-3">
+              <span className="text-xs font-medium text-[#52525C]">
                 {c.beam.coreSub}
-              </p>
-            </div>
-          </div>
-
-          {/* Mobile Flow Connector: Core -> Outputs */}
-          <div
-            aria-hidden="true"
-            className="flex items-center justify-center py-0.5 md:hidden"
-          >
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-emerald-200 bg-white text-emerald-600 shadow-2xs">
-              <ArrowDown className="h-3.5 w-3.5 animate-bounce [animation-delay:250ms]" />
-            </span>
-          </div>
-
-          {/* Right Outputs */}
-          <div className="space-y-3.5">
-            <div className="flex items-center gap-3 rounded-2xl border border-[#E4E6F5] bg-white p-4 shadow-[0_6px_20px_rgba(49,46,129,0.05)]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
-                <BarChart3 className="h-4 w-4" />
               </span>
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-sky-700">
-                  {c.beam.output1Eyebrow}
-                </p>
-                <p className="truncate text-sm font-bold text-[#18181B]">
-                  {c.beam.output1Title}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 rounded-2xl border border-[#E4E6F5] bg-white p-4 shadow-[0_6px_20px_rgba(49,46,129,0.05)]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
-                <Sparkles className="h-4 w-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-indigo-700">
-                  {c.beam.output2Eyebrow}
-                </p>
-                <p className="truncate text-sm font-bold text-[#18181B]">
-                  {c.beam.output2Title}
-                </p>
-              </div>
+              <a
+                href="#brief"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:underline"
+              >
+                {t.sections.oneTimeCta}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
         </div>
