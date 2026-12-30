@@ -223,7 +223,7 @@ export function BriefFormWA() {
                 id="brief-format"
                 value={format}
                 onChange={(e) => setFormat(e.target.value)}
-                className="w-full rounded-xl border border-[#E2E4EC] bg-[#FAFAFC] px-3 py-2.5 text-[13px] text-[#18181B] outline-none transition-all focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/15 sm:px-3.5 sm:text-sm"
+                className="w-full rounded-xl border border-[#E2E4EC] bg-[#FAFAFC] px-3 py-2.5 text-xs text-[#18181B] outline-none transition-all focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/15 sm:px-3.5 sm:text-sm"
               >
                 {BRIEF_FORMAT_OPTIONS.map((opt, idx) => (
                   <option key={opt} value={opt}>
@@ -244,7 +244,7 @@ export function BriefFormWA() {
                 id="brief-budget"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
-                className="w-full rounded-xl border border-[#E2E4EC] bg-[#FAFAFC] px-3 py-2.5 text-[13px] text-[#18181B] outline-none transition-all focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/15 sm:px-3.5 sm:text-sm"
+                className="w-full rounded-xl border border-[#E2E4EC] bg-[#FAFAFC] px-3 py-2.5 text-xs text-[#18181B] outline-none transition-all focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/15 sm:px-3.5 sm:text-sm"
               >
                 {BUDGET_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>

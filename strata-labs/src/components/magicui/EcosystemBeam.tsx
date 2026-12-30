@@ -93,8 +93,10 @@ export function EcosystemBeam() {
       id: "insights",
       icon: Sparkles,
       accentBg: "bg-sky-50 text-sky-700",
-      eyebrow: c.beam.output2Eyebrow,
-      title: `${c.beam.output1Title} & ${c.beam.output2Title}`,
+      eyebrow: isIdOrMs ? "Output · Keputusan" : "Output · Insights",
+      title: isIdOrMs
+        ? "Laba Rugi, PB1 & AI Copilot"
+        : "Profit Reports, PB1 & AI Copilot",
       desc: isIdOrMs
         ? "Seluruh transaksi otomatis dirangkum menjadi laporan laba rugi harian, alokasi pajak PB1 10%, serta rekomendasi bisnis dari AI Copilot."
         : "Every transaction rolls up into automated daily profit & loss reports, 10% PB1 tax splits, and executive AI Copilot insights.",
