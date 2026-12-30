@@ -25,7 +25,8 @@ export function EquiLensPreview({ expanded = false }: { expanded?: boolean }) {
       <div className="rounded-xl border border-white/90 bg-white/95 p-3.5 shadow-[0_6px_24px_rgba(79,70,229,0.06)] backdrop-blur-sm">
         <div className="flex items-center justify-between gap-2 border-b border-[#F1F1F5] pb-2.5">
           <span className="truncate text-[11px] font-semibold text-[#52525C]">
-            30 Indikator Fundamental · IDX
+            <span className="sm:hidden">30 Indikator · IDX</span>
+            <span className="hidden sm:inline">30 Indikator Fundamental · IDX</span>
           </span>
           <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-indigo-50 px-2.5 py-0.5 font-sans text-[11px] font-semibold tabular-nums text-indigo-700">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
@@ -68,7 +69,8 @@ export function EquiLensPreview({ expanded = false }: { expanded?: boolean }) {
 
         <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg bg-[#F7F8FC] px-3 py-2">
           <span className="truncate text-[10px] font-medium text-[#64646E]">
-            TV · YF · GF · Supabase 4-Tier
+            <span className="sm:hidden">Multi-Source · 4-Tier DB</span>
+            <span className="hidden sm:inline">TV · YF · GF · Supabase 4-Tier</span>
           </span>
           <svg
             viewBox="0 0 88 22"

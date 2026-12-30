@@ -235,11 +235,11 @@ export function HeroEngineShowcase() {
                 </div>
               </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
+              <div className="mt-5 flex flex-col gap-2.5 min-[420px]:flex-row min-[420px]:flex-wrap sm:items-center">
                 {activeProject.isInternalDemo ? (
                   <Link
                     href={activeProject.liveUrl}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.2)] transition-colors hover:bg-indigo-700"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.2)] transition-colors hover:bg-indigo-700"
                   >
                     <Play className="h-3 w-3 fill-current" />
                     {c.showcase.openDemo}
@@ -249,7 +249,7 @@ export function HeroEngineShowcase() {
                     href={activeProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.2)] transition-colors hover:bg-indigo-700"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(79,70,229,0.2)] transition-colors hover:bg-indigo-700"
                   >
                     {c.showcase.openDemo}
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -257,7 +257,7 @@ export function HeroEngineShowcase() {
                 )}
                 <Link
                   href={`/projects/${activeProject.slug}`}
-                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#DCE0EC] bg-white px-4 py-2.5 text-xs font-semibold text-indigo-700 transition-colors hover:border-indigo-300 hover:bg-[#F5F6FF]"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#DCE0EC] bg-white px-4 py-2.5 text-xs font-semibold text-indigo-700 transition-colors hover:border-indigo-300 hover:bg-[#F5F6FF]"
                 >
                   {c.showcase.caseStudy}
                   <ArrowRight className="h-3.5 w-3.5" />
