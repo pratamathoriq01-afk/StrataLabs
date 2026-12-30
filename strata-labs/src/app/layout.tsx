@@ -23,6 +23,9 @@ export const metadata: Metadata = {
     "AI Business Systems Indonesia",
   ],
   authors: [{ name: "Thoriq, Strata Labs" }],
+  verification: {
+    google: "ObAGx3SrdT8ILnRGmivOteZ4_Ia6zFQwJB8iyMMcwJ4",
+  },
   openGraph: {
     type: "website",
     locale: "id_ID",
