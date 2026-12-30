@@ -2,27 +2,33 @@
 
 import { motion } from "framer-motion";
 
+export interface PlatformLayerLabel {
+  tag: string;
+  title: string;
+  metric: string;
+}
+
 /**
- * Interactive 3D Isometric Layered Platform Stack (Mekari Platform & AI inspired).
- * Clicking or syncing `activeLayer` (0..3) physically elevates & illuminates that layer in 3D space!
+ * Interactive 3D Isometric Layered Platform Stack with crisp right-aligned callout cards
+ * and recognizable vector icons inside each slab so every layer is immediately clear.
  */
 export function IsometricPlatformStack({
   activeLayer,
   onSelectLayer,
+  labels,
 }: {
   activeLayer: number;
   onSelectLayer: (idx: number) => void;
+  labels: PlatformLayerLabel[];
 }) {
-  // Visual order from top slab to bottom slab:
-  // Top (layer 3): Profit & AI Copilot
-  // Upper-mid (layer 2): ServeCore POS Hub (Core)
-  // Lower-mid (layer 1): MarginLab 3-Pillar HPP
-  // Bottom (layer 0): Menu Digital AI & QRIS
+  const cx = 178;
+  const rx = 122; // half-width of isometric diamond
+  const ry = 50; // half-height of isometric diamond
+
   const slabs = [
     {
       idx: 0,
-      baseY: 250,
-      label: "MENU AI & QRIS",
+      baseY: 256,
       fillTop: "url(#slabAmberTop)",
       fillSide: "#E2E5F5",
       activeTop: "url(#slabIndigoTop)",
@@ -31,8 +37,7 @@ export function IsometricPlatformStack({
     },
     {
       idx: 1,
-      baseY: 196,
-      label: "MARGINLAB HPP",
+      baseY: 202,
       fillTop: "url(#slabEmeraldTop)",
       fillSide: "#D9EFE6",
       activeTop: "url(#slabIndigoTop)",
@@ -41,8 +46,7 @@ export function IsometricPlatformStack({
     },
     {
       idx: 2,
-      baseY: 142,
-      label: "SERVECORE POS",
+      baseY: 148,
       fillTop: "url(#slabCoreTop)",
       fillSide: "#C7CCEE",
       activeTop: "url(#slabIndigoTop)",
@@ -51,8 +55,7 @@ export function IsometricPlatformStack({
     },
     {
       idx: 3,
-      baseY: 88,
-      label: "PROFIT & AI COPILOT",
+      baseY: 94,
       fillTop: "url(#slabSkyTop)",
       fillSide: "#DCE4F7",
       activeTop: "url(#slabIndigoTop)",
@@ -61,16 +64,54 @@ export function IsometricPlatformStack({
     },
   ];
 
+  const renderSlabIcon = (idx: number, y: number, isActive: boolean) => {
+    const stroke = isActive ? "#FFFFFF" : slabs[idx]?.accent ?? "#4F46E5";
+    switch (idx) {
+      case 0: // QR / Menu Grid
+        return (
+          <g stroke={stroke} strokeWidth="1.6" fill="none">
+            <rect x={cx - 6} y={y - 6} width="5" height="5" rx="1" />
+            <rect x={cx + 1} y={y - 6} width="5" height="5" rx="1" />
+            <rect x={cx - 6} y={y + 1} width="5" height="5" rx="1" />
+            <circle cx={cx + 3.5} cy={y + 3.5} r="2" fill={stroke} stroke="none" />
+          </g>
+        );
+      case 1: // 3-Pillar Costing Bars
+        return (
+          <g fill={stroke}>
+            <rect x={cx - 6.5} y={y + 1} width="3.2" height="5.5" rx="1" />
+            <rect x={cx - 1.6} y={y - 2.5} width="3.2" height="9" rx="1" />
+            <rect x={cx + 3.3} y={y - 5.5} width="3.2" height="12" rx="1" />
+          </g>
+        );
+      case 2: // POS Hub Terminal
+        return (
+          <g stroke={stroke} strokeWidth="1.6" fill="none" strokeLinecap="round">
+            <rect x={cx - 6.5} y={y - 6} width="13" height="12" rx="2.5" />
+            <line x1={cx - 3.5} y1={y - 1.5} x2={cx + 3.5} y2={y - 1.5} />
+            <line x1={cx - 3.5} y1={y + 2.2} x2={cx + 1.5} y2={y + 2.2} />
+          </g>
+        );
+      default: // AI Sparkle
+        return (
+          <path
+            d={`M ${cx} ${y - 7} L ${cx + 2} ${y - 2} L ${cx + 7} ${y} L ${cx + 2} ${y + 2} L ${cx} ${y + 7} L ${cx - 2} ${y + 2} L ${cx - 7} ${y} L ${cx - 2} ${y - 2} Z`}
+            fill={isActive ? "#34D399" : stroke}
+          />
+        );
+    }
+  };
+
   return (
     <svg
-      viewBox="0 0 460 360"
+      viewBox="0 0 536 358"
       className="h-auto w-full select-none"
       role="img"
       aria-label="Arsitektur Platform 3D Isometrik Strata Labs"
     >
       <defs>
         <radialGradient id="isoFloorShadow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#4F46E5" stopOpacity="0.22" />
+          <stop offset="0%" stopColor="#4F46E5" stopOpacity="0.2" />
           <stop offset="65%" stopColor="#6366F1" stopOpacity="0.06" />
           <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
         </radialGradient>
@@ -102,13 +143,13 @@ export function IsometricPlatformStack({
         </linearGradient>
 
         <linearGradient id="beamVertical" x1="0%" y1="100%" x2="0%" y2="0%">
-          <stop offset="0%" stopColor="#10B981" stopOpacity="0.2" />
+          <stop offset="0%" stopColor="#10B981" stopOpacity="0.25" />
           <stop offset="50%" stopColor="#4F46E5" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#10B981" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#10B981" stopOpacity="0.95" />
         </linearGradient>
 
         <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="6" result="blur" />
+          <feGaussianBlur stdDeviation="5" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
@@ -116,17 +157,17 @@ export function IsometricPlatformStack({
         </filter>
       </defs>
 
-      {/* Subtle Isometric Dot Matrix Floor */}
-      <ellipse cx="230" cy="312" rx="160" ry="38" fill="url(#isoFloorShadow)" />
+      {/* Floor Shadow */}
+      <ellipse cx={cx} cy="316" rx="142" ry="30" fill="url(#isoFloorShadow)" />
 
       {/* Vertical Data Spine Connecting All 4 Layers */}
       <line
-        x1="230"
+        x1={cx}
         y1="62"
-        x2="230"
-        y2="275"
+        x2={cx}
+        y2="278"
         stroke="url(#beamVertical)"
-        strokeWidth="2.5"
+        strokeWidth="2.4"
         strokeDasharray="5 5"
       />
 
@@ -134,12 +175,12 @@ export function IsometricPlatformStack({
       {[0, 1.3].map((delay) => (
         <motion.circle
           key={delay}
-          cx="230"
-          r="4"
+          cx={cx}
+          r="3.8"
           fill="#10B981"
           filter="url(#softGlow)"
-          initial={{ cy: 268, opacity: 0 }}
-          animate={{ cy: [268, 72], opacity: [0, 1, 1, 0] }}
+          initial={{ cy: 270, opacity: 0 }}
+          animate={{ cy: [270, 74], opacity: [0, 1, 1, 0] }}
           transition={{
             duration: 2.6,
             delay,
@@ -149,10 +190,17 @@ export function IsometricPlatformStack({
         />
       ))}
 
-      {/* Render Bottom-to-Top So Isometric Painter's Order Is Exact */}
+      {/* Render Slabs Bottom-to-Top With Attached Right Callout Cards */}
       {slabs.map((slab) => {
         const isActive = activeLayer === slab.idx;
-        const liftY = isActive ? -10 : 0;
+        const liftY = isActive ? -8 : 0;
+        const meta = labels[slab.idx] ?? {
+          tag: `0${slab.idx + 1}`,
+          title: `Layer 0${slab.idx + 1}`,
+          metric: "Realtime",
+        };
+        const leftX = cx - rx;
+        const rightX = cx + rx;
 
         return (
           <motion.g
@@ -164,98 +212,118 @@ export function IsometricPlatformStack({
           >
             {/* Isometric Left Thickness Wall */}
             <path
-              d={`M 96 ${slab.baseY} L 230 ${slab.baseY + 56} L 230 ${slab.baseY + 72} L 96 ${slab.baseY + 16} Z`}
+              d={`M ${leftX} ${slab.baseY} L ${cx} ${slab.baseY + ry} L ${cx} ${slab.baseY + ry + 14} L ${leftX} ${slab.baseY + 14} Z`}
               fill={isActive ? "#312E81" : slab.fillSide}
               opacity={isActive ? 0.96 : 0.85}
             />
 
             {/* Isometric Right Thickness Wall */}
             <path
-              d={`M 364 ${slab.baseY} L 230 ${slab.baseY + 56} L 230 ${slab.baseY + 72} L 364 ${slab.baseY + 16} Z`}
+              d={`M ${rightX} ${slab.baseY} L ${cx} ${slab.baseY + ry} L ${cx} ${slab.baseY + ry + 14} L ${rightX} ${slab.baseY + 14} Z`}
               fill={isActive ? slab.activeSide : "#CBD0E6"}
               opacity={isActive ? 0.98 : 0.8}
             />
 
             {/* Isometric Top Diamond Surface */}
             <path
-              d={`M 230 ${slab.baseY - 56} L 364 ${slab.baseY} L 230 ${slab.baseY + 56} L 96 ${slab.baseY} Z`}
+              d={`M ${cx} ${slab.baseY - ry} L ${rightX} ${slab.baseY} L ${cx} ${slab.baseY + ry} L ${leftX} ${slab.baseY} Z`}
               fill={isActive ? slab.activeTop : slab.fillTop}
               stroke={isActive ? "#818CF8" : "#D4D8EC"}
               strokeWidth={isActive ? 1.8 : 1.1}
             />
 
-            {/* Subtle Inner Glass Frame */}
+            {/* Inner Glass Frame */}
             <path
-              d={`M 230 ${slab.baseY - 40} L 326 ${slab.baseY} L 230 ${slab.baseY + 40} L 134 ${slab.baseY} Z`}
+              d={`M ${cx} ${slab.baseY - 35} L ${cx + 86} ${slab.baseY} L ${cx} ${slab.baseY + 35} L ${cx - 86} ${slab.baseY} Z`}
               fill="none"
               stroke={isActive ? "rgba(255,255,255,0.28)" : "rgba(79,70,229,0.12)"}
               strokeWidth="1"
             />
 
-            {/* Floating Layer Emblem & Crisp Isometric Micro-Tiles */}
+            {/* Center Emblem + Recognizable Layer Icon */}
             <circle
-              cx="230"
+              cx={cx}
               cy={slab.baseY}
-              r={isActive ? 14 : 11}
+              r={isActive ? 16 : 14}
               fill={isActive ? "rgba(255,255,255,0.18)" : "#FFFFFF"}
               stroke={isActive ? "#A5B4FC" : "#DCE0F2"}
               strokeWidth="1.2"
             />
-            <circle
-              cx="230"
-              cy={slab.baseY}
-              r="4.5"
-              fill={isActive ? "#34D399" : slab.accent}
-            />
+            {renderSlabIcon(slab.idx, slab.baseY, isActive)}
 
-            {/* Mini Decorative Nodes Left & Right on Slab */}
-            <circle
-              cx="166"
-              cy={slab.baseY}
-              r="3.2"
-              fill={isActive ? "rgba(255,255,255,0.55)" : "#A5B4FC"}
-            />
-            <circle
-              cx="294"
-              cy={slab.baseY}
-              r="3.2"
-              fill={isActive ? "#34D399" : "#6EE7B7"}
-            />
-
-            {/* Crisp Right Callout Connector + Badge Pill */}
+            {/* Connector Line From Slab Right Corner -> Interactive Callout Pill */}
             <line
-              x1="364"
+              x1={rightX}
               y1={slab.baseY}
-              x2="384"
+              x2="334"
               y2={slab.baseY}
               stroke={isActive ? "#4F46E5" : "#D4D8EC"}
               strokeWidth={isActive ? 2 : 1.2}
+              strokeDasharray={isActive ? undefined : "3 3"}
             />
             <circle
-              cx="386"
+              cx="334"
               cy={slab.baseY}
-              r={isActive ? 4 : 3}
+              r={isActive ? 3.5 : 2.5}
               fill={isActive ? "#4F46E5" : "#CBD0E6"}
+            />
+
+            {/* Right-Side Interactive Callout Card (Zero Confusion!) */}
+            <rect
+              x="342"
+              y={slab.baseY - 22}
+              width="184"
+              height="44"
+              rx="12"
+              fill={isActive ? "#EEF2FF" : "#FFFFFF"}
+              stroke={isActive ? "#4F46E5" : "#E4E6F0"}
+              strokeWidth={isActive ? 1.6 : 1.1}
+            />
+            <text
+              x="354"
+              y={slab.baseY - 5}
+              fontSize="9.5"
+              fontWeight="700"
+              fill={isActive ? "#4F46E5" : "#71717A"}
+              fontFamily="Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+            >
+              {meta.tag}
+            </text>
+            <text
+              x="354"
+              y={slab.baseY + 11}
+              fontSize="11.5"
+              fontWeight="700"
+              fill={isActive ? "#18181B" : "#3F3F46"}
+              fontFamily="Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+            >
+              {meta.title}
+            </text>
+            <circle
+              cx="512"
+              cy={slab.baseY}
+              r="3.5"
+              fill={isActive ? "#10B981" : "#D4D8EC"}
             />
           </motion.g>
         );
       })}
 
-      {/* Floating Top Emerald Sparkle Halo */}
+      {/* Floating Top Sparkle Halo */}
       <motion.g
-        animate={{ y: [-3, 3, -3] }}
+        animate={{ y: [-2.5, 2.5, -2.5] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       >
         <circle
-          cx="230"
-          cy="32"
-          r="15"
+          cx={cx}
+          cy="34"
+          r="14"
           fill="#EEF2FF"
           stroke="#C7D2FE"
           strokeWidth="1.2"
         />
         <path
-          d="M230 23 L232.6 29.4 L239 32 L232.6 34.6 L230 41 L227.4 34.6 L221 32 L227.4 29.4 Z"
+          d={`M${cx} 26 L${cx + 2.4} 31.6 L${cx + 8} 34 L${cx + 2.4} 36.4 L${cx} 42 L${cx - 2.4} 36.4 L${cx - 8} 34 L${cx - 2.4} 31.6 Z`}
           fill="#4F46E5"
         />
       </motion.g>
@@ -344,14 +412,12 @@ export function IsometricSecurityVault() {
           stroke="#A5B4FC"
           strokeWidth="1.8"
         />
-        {/* Glossy Inner Shield Highlight */}
         <path
           d="M 160 32 L 204 50 V 94 C 204 126 184 148 160 159 C 136 148 116 126 116 94 V 50 Z"
           fill="none"
           stroke="rgba(255,255,255,0.28)"
           strokeWidth="1.2"
         />
-        {/* Minimal White Padlock */}
         <path
           d="M 147 92 V 82 A 13 13 0 0 1 173 82 V 92"
           fill="none"
@@ -427,7 +493,6 @@ export function IsometricAnalyticsDashboard() {
         </linearGradient>
       </defs>
 
-      {/* Tilted Frosted Dashboard Card */}
       <rect
         x="24"
         y="18"
@@ -449,7 +514,6 @@ export function IsometricAnalyticsDashboard() {
         strokeWidth="1"
       />
 
-      {/* Horizontal Grid Hairlines */}
       {[56, 86, 116, 140].map((y) => (
         <line
           key={y}
@@ -462,7 +526,6 @@ export function IsometricAnalyticsDashboard() {
         />
       ))}
 
-      {/* Ascending 3D-Styled Bars */}
       {bars.map((bar, i) => (
         <motion.rect
           key={bar.x}
@@ -480,7 +543,6 @@ export function IsometricAnalyticsDashboard() {
         />
       ))}
 
-      {/* Smooth Upward Profit Curve */}
       <motion.path
         d="M 56 122 Q 112 104 148 76 T 218 38"
         fill="none"
@@ -493,10 +555,8 @@ export function IsometricAnalyticsDashboard() {
         transition={{ duration: 1.1, ease: "easeOut" }}
       />
 
-      {/* Glowing Peak Dot */}
       <circle cx="218" cy="38" r="6" fill="#10B981" stroke="#FFFFFF" strokeWidth="2.5" />
 
-      {/* Floating Mini AI Sparkle Badge Top-Left */}
       <motion.g
         animate={{ y: [-2, 2, -2] }}
         transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}

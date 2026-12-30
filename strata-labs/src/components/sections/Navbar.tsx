@@ -39,20 +39,21 @@ export function Navbar() {
 
   return (
     <div className="sticky top-0 z-50 w-full">
-      {/* Mekari-Style Top Studio Announcement Strip */}
-      <div className="border-b border-[#E5E3F8] bg-[#F4F3FF] px-4 py-1.5 text-center">
-        <div className="mx-auto flex max-w-6xl items-center justify-center gap-2 text-[11px] font-medium text-[#3F3F46] sm:text-xs">
+      {/* Mekari-Style Top Studio Announcement Strip (Fully Clickable on Both Mobile & Desktop) */}
+      <div className="border-b border-[#E5E3F8] bg-[#F4F3FF]">
+        <Link
+          href="/site#brief"
+          className="mx-auto flex max-w-6xl items-center justify-center gap-2 px-4 py-1.5 text-[11px] font-medium text-[#3F3F46] transition-colors hover:text-indigo-700 sm:text-xs"
+        >
           <span className="inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
           <span className="truncate">{t.bio.availability}</span>
           <span className="hidden text-[#C4C6D8] sm:inline">·</span>
-          <Link
-            href="/site#brief"
-            className="hidden shrink-0 items-center gap-1 font-semibold text-indigo-700 hover:underline sm:inline-flex"
-          >
+          <span className="hidden shrink-0 items-center gap-1 font-semibold text-indigo-700 sm:inline-flex">
             {announcementCta}
             <ArrowRight className="h-3 w-3" />
-          </Link>
-        </div>
+          </span>
+          <ArrowRight className="h-3 w-3 shrink-0 text-indigo-700 sm:hidden" />
+        </Link>
       </div>
 
       <header className="border-b border-[#E8E8EC]/90 bg-white/92 backdrop-blur-md">

@@ -2,15 +2,18 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
 
 const TICKERS = [
-  { code: "BBCA", metric: "Big 4 Bank", val: "ROE 21,4%", delta: "MoS +12%", up: true },
-  { code: "ADRO", metric: "Energi", val: "Div 11,8%", delta: "DER 0,18x", up: true },
-  { code: "ICBP", metric: "Consumer", val: "NPM 14,2%", delta: "FCF +", up: true },
+  { code: "BBCA", metricId: "Big 4 Bank", metricEn: "Big 4 Bank", val: "ROE 21,4%", delta: "MoS +12%", up: true },
+  { code: "ADRO", metricId: "Energi", metricEn: "Energy", val: "Div 11,8%", delta: "DER 0,18x", up: true },
+  { code: "ICBP", metricId: "Consumer", metricEn: "Consumer", val: "NPM 14,2%", delta: "FCF +", up: true },
 ];
 
 export function EquiLensPreview({ expanded = false }: { expanded?: boolean }) {
+  const { locale } = useLanguage();
+  const isIdOrMs = locale === "id" || locale === "ms";
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-20px" });
 
@@ -25,16 +28,22 @@ export function EquiLensPreview({ expanded = false }: { expanded?: boolean }) {
       <div className="rounded-xl border border-white/90 bg-white/95 p-3.5 shadow-[0_6px_24px_rgba(79,70,229,0.06)] backdrop-blur-sm">
         <div className="flex items-center justify-between gap-2 border-b border-[#F1F1F5] pb-2.5">
           <span className="truncate text-[11px] font-semibold text-[#52525C]">
-            <span className="sm:hidden">30 Indikator · IDX</span>
-            <span className="hidden sm:inline">30 Indikator Fundamental · IDX</span>
+            <span className="sm:hidden">
+              {isIdOrMs ? "30 Indikator · IDX" : "30 Metrics · IDX"}
+            </span>
+            <span className="hidden sm:inline">
+              {isIdOrMs
+                ? "30 Indikator Fundamental · IDX"
+                : "30 Fundamental Metrics · IDX"}
+            </span>
           </span>
           <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-indigo-50 px-2.5 py-0.5 font-sans text-[11px] font-semibold tabular-nums text-indigo-700">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-            841+ Emiten
+            {isIdOrMs ? "841+ Emiten" : "841+ Stocks"}
           </span>
         </div>
 
-        {/* Strict Grid Rows — Zero Mobile Collision on 390px! */}
+        {/* Strict Grid Rows — Zero Mobile Collision on 390px */}
         <div className="mt-2 divide-y divide-[#F4F4F7]">
           {TICKERS.map((t, i) => (
             <motion.div
@@ -48,9 +57,9 @@ export function EquiLensPreview({ expanded = false }: { expanded?: boolean }) {
                 {t.code}
               </span>
               <span className="hidden truncate text-[11px] text-[#64646E] sm:inline">
-                {t.metric}
+                {isIdOrMs ? t.metricId : t.metricEn}
               </span>
-              <span className="text-right font-sans text-xs font-medium tabular-nums text-[#18181B] whitespace-nowrap sm:text-left">
+              <span className="whitespace-nowrap text-right font-sans text-xs font-medium tabular-nums text-[#18181B] sm:text-left">
                 {t.val}
               </span>
               <span
@@ -93,7 +102,7 @@ export function EquiLensPreview({ expanded = false }: { expanded?: boolean }) {
 
         {expanded && (
           <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-medium text-[#52525C]">
-            {["Altman Z-Score", "Margin of Safety", "Chart Live", "Demo Rp 100M"].map(
+            {["Altman Z-Score", "Margin of Safety", "Live Chart", "Demo Rp 100M"].map(
               (chip) => (
                 <span
                   key={chip}

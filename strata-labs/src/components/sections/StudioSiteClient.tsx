@@ -454,63 +454,89 @@ export function StudioSiteClient() {
             </div>
 
             <MobileSnapCarousel
+              key={industryFilter}
               itemCount={SERVICE_FORMATS.length}
               gridFrom="sm"
               desktopGridClassName="sm:grid-cols-2 lg:grid-cols-4 sm:gap-4"
               ariaLabel={t.sections.formatsHeading}
             >
-              {SERVICE_FORMATS.map((fmt, idx) => {
-                const locFmt = c.formats[idx];
-                const isMatched =
-                  industryFilter !== "all" &&
-                  INDUSTRY_FORMAT_MAP[industryFilter].includes(fmt.id);
-                const isDimmed = industryFilter !== "all" && !isMatched;
+              {[...SERVICE_FORMATS]
+                .map((fmt, idx) => ({ fmt, locFmt: c.formats[idx] }))
+                .sort((a, b) => {
+                  if (industryFilter === "all") return 0;
+                  const aMatch = INDUSTRY_FORMAT_MAP[industryFilter].includes(
+                    a.fmt.id
+                  )
+                    ? 0
+                    : 1;
+                  const bMatch = INDUSTRY_FORMAT_MAP[industryFilter].includes(
+                    b.fmt.id
+                  )
+                    ? 0
+                    : 1;
+                  return aMatch - bMatch;
+                })
+                .map(({ fmt, locFmt }) => {
+                  const isMatched =
+                    industryFilter !== "all" &&
+                    INDUSTRY_FORMAT_MAP[industryFilter].includes(fmt.id);
+                  const isDimmed = industryFilter !== "all" && !isMatched;
 
-                return (
-                  <a
-                    key={fmt.id}
-                    href={`?format=${encodeURIComponent(fmt.title)}#brief`}
-                    className={cn(
-                      "group relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border bg-white p-5 transition-all",
-                      isMatched
-                        ? "border-indigo-500/70 bg-gradient-to-b from-[#F5F6FF] via-white to-white shadow-[0_12px_30px_rgba(79,70,229,0.12)]"
-                        : isDimmed
-                          ? "border-[#ECECF2] opacity-60 hover:opacity-100 hover:border-indigo-300"
-                          : "border-[#E6E7EE] hover:border-indigo-300 hover:shadow-[0_10px_28px_rgba(79,70,229,0.07)]"
-                    )}
-                  >
-                    {isMatched && (
-                      <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-indigo-600" />
-                    )}
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-sans text-xs font-bold tabular-nums text-indigo-600">
-                          {fmt.number}
-                        </span>
-                        {isMatched ? (
-                          <span className="rounded-lg bg-indigo-600 px-2 py-0.5 text-[10px] font-semibold text-white">
-                            {isIdOrMs ? "Paling Cocok" : "Best Fit"}
+                  return (
+                    <button
+                      key={fmt.id}
+                      type="button"
+                      onClick={() => {
+                        window.dispatchEvent(
+                          new CustomEvent("strata-select-format", {
+                            detail: { format: fmt.title },
+                          })
+                        );
+                        document
+                          .getElementById("brief")
+                          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }}
+                      className={cn(
+                        "group relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border bg-white p-5 text-left transition-all cursor-pointer",
+                        isMatched
+                          ? "border-indigo-500/70 bg-gradient-to-b from-[#F5F6FF] via-white to-white shadow-[0_12px_30px_rgba(79,70,229,0.12)]"
+                          : isDimmed
+                            ? "border-[#ECECF2] opacity-60 hover:border-indigo-300 hover:opacity-100"
+                            : "border-[#E6E7EE] hover:border-indigo-300 hover:shadow-[0_10px_28px_rgba(79,70,229,0.07)]"
+                      )}
+                    >
+                      {isMatched && (
+                        <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-indigo-600" />
+                      )}
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-sans text-xs font-bold tabular-nums text-indigo-600">
+                            {fmt.number}
                           </span>
-                        ) : (
-                          <span className="rounded-lg bg-[#F4F5FA] px-2.5 py-0.5 text-[11px] font-medium text-[#52525C]">
-                            {locFmt.duration}
-                          </span>
-                        )}
+                          {isMatched ? (
+                            <span className="rounded-lg bg-indigo-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+                              {isIdOrMs ? "Paling Cocok" : "Best Fit"}
+                            </span>
+                          ) : (
+                            <span className="rounded-lg bg-[#F4F5FA] px-2.5 py-0.5 text-[11px] font-medium text-[#52525C]">
+                              {locFmt.duration}
+                            </span>
+                          )}
+                        </div>
+                        <h4 className="mt-3.5 text-[15px] font-bold tracking-[-0.015em] text-[#18181B]">
+                          {locFmt.title}
+                        </h4>
+                        <p className="mt-2 text-pretty text-xs leading-[1.65] text-[#52525C]">
+                          {locFmt.description}
+                        </p>
                       </div>
-                      <h4 className="mt-3.5 text-[15px] font-bold tracking-[-0.015em] text-[#18181B]">
-                        {locFmt.title}
-                      </h4>
-                      <p className="mt-2 text-pretty text-xs leading-[1.65] text-[#52525C]">
-                        {locFmt.description}
-                      </p>
-                    </div>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 group-hover:underline">
-                      {t.sections.chooseFormat}
-                      <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </a>
-                );
-              })}
+                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 group-hover:underline">
+                        {t.sections.chooseFormat}
+                        <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                    </button>
+                  );
+                })}
             </MobileSnapCarousel>
           </div>
         </section>

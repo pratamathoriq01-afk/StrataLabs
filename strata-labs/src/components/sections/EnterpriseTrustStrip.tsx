@@ -174,6 +174,11 @@ export function EnterpriseTrustStrip() {
 
           <div className="mx-auto mt-6 w-full max-w-[270px]">
             <IsometricSecurityVault />
+            <p className="mt-1 text-center text-[11px] font-semibold text-indigo-700/90">
+              {isIdOrMs
+                ? "TLS 1.3 Terenkripsi · Database Cloud Privat"
+                : "TLS 1.3 Encrypted · Private Cloud Database"}
+            </p>
           </div>
         </div>
 
@@ -204,6 +209,11 @@ export function EnterpriseTrustStrip() {
 
           <div className="mx-auto w-full max-w-[250px] sm:col-span-5">
             <IsometricAnalyticsDashboard />
+            <p className="mt-1 text-center text-[11px] font-semibold text-emerald-700">
+              {isIdOrMs
+                ? "Laba Bersih & AI Copilot Realtime"
+                : "Realtime Net Margin & AI Copilot"}
+            </p>
           </div>
         </div>
 

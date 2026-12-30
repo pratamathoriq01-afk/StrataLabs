@@ -3,9 +3,12 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Sparkles } from "lucide-react";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
 
 export function KasirPosPreview({ expanded = false }: { expanded?: boolean }) {
+  const { locale } = useLanguage();
+  const isIdOrMs = locale === "id" || locale === "ms";
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-20px" });
 
@@ -20,7 +23,9 @@ export function KasirPosPreview({ expanded = false }: { expanded?: boolean }) {
       <div className="rounded-xl border border-white/90 bg-white/95 p-3.5 shadow-[0_6px_24px_rgba(79,70,229,0.05)] backdrop-blur-sm">
         <div className="flex items-center justify-between gap-2 border-b border-[#F1F1F5] pb-2.5">
           <span className="truncate text-[11px] font-semibold text-[#52525C]">
-            Laporan Laba Rugi · SAK EMKM
+            {isIdOrMs
+              ? "Laporan Laba Rugi · SAK EMKM"
+              : "Profit & Loss Report · SAK EMKM"}
           </span>
           <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -36,7 +41,7 @@ export function KasirPosPreview({ expanded = false }: { expanded?: boolean }) {
             className="rounded-lg border border-[#F1F1F5] bg-[#F9FAFC] p-2.5"
           >
             <p className="text-[10px] font-medium text-[#64646E]">
-              Omzet Netto (Simulasi)
+              {isIdOrMs ? "Omzet Netto (Simulasi)" : "Net Revenue (Sim)"}
             </p>
             <p className="mt-0.5 font-sans text-sm font-bold tabular-nums text-[#18181B]">
               Rp 735.000
@@ -50,7 +55,7 @@ export function KasirPosPreview({ expanded = false }: { expanded?: boolean }) {
             className="rounded-lg border border-emerald-100 bg-emerald-50/50 p-2.5"
           >
             <p className="text-[10px] font-medium text-emerald-800">
-              Laba Bersih Estimasi
+              {isIdOrMs ? "Laba Bersih Estimasi" : "Est. Net Profit"}
             </p>
             <p className="mt-0.5 font-sans text-sm font-bold tabular-nums text-emerald-700">
               +Rp 428.800
@@ -67,15 +72,22 @@ export function KasirPosPreview({ expanded = false }: { expanded?: boolean }) {
           <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600" />
           <p className="text-[11px] leading-snug text-[#52525C]">
             <strong className="font-semibold text-[#18181B]">AI Copilot:</strong>{" "}
-            Bundling Ayam Geprek + Kopi Susu Aren (margin 65%) & alokasi PB1
-            otomatis (Rp 73.500).
+            {isIdOrMs
+              ? "Bundling Ayam Geprek + Kopi Susu Aren (margin 65%) & alokasi PB1 otomatis (Rp 73.500)."
+              : "Bundle Ayam Geprek + Palm Sugar Latte (65% margin) with automated PB1 tax split (Rp 73,500)."}
           </p>
         </motion.div>
 
         {expanded && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#F1F1F5] pt-2.5 text-[10px] font-medium text-[#64646E]">
-            <span>Antrean Online Realtime · Shortcut / & F2</span>
-            <span>Struk 58mm · Export CSV</span>
+            <span>
+              {isIdOrMs
+                ? "Antrean Online Realtime · Shortcut / & F2"
+                : "Realtime Online Queue · / & F2 Shortcuts"}
+            </span>
+            <span>
+              {isIdOrMs ? "Struk 58mm · Export CSV" : "58mm Receipt · CSV Export"}
+            </span>
           </div>
         )}
       </div>

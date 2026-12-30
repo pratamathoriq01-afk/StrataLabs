@@ -48,6 +48,24 @@ export function BriefFormWA() {
     }
   }, [initialFormatParam]);
 
+  // Listen for smooth no-reload format selection from #layanan cards
+  useEffect(() => {
+    const onSelectFormat = (event: Event) => {
+      const customEvent = event as CustomEvent<{ format?: string }>;
+      const requested = customEvent.detail?.format;
+      if (!requested) return;
+      const matched = BRIEF_FORMAT_OPTIONS.find(
+        (opt) => opt.toLowerCase() === requested.toLowerCase()
+      );
+      if (matched) {
+        setFormat(matched);
+      }
+    };
+    window.addEventListener("strata-select-format", onSelectFormat);
+    return () =>
+      window.removeEventListener("strata-select-format", onSelectFormat);
+  }, []);
+
   // Feature F1: Listen for Smart Savings Calculator Auto-Fill
   useEffect(() => {
     const onPrefill = (event: Event) => {

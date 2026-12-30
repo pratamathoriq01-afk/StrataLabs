@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Sparkles, QrCode } from "lucide-react";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
 
 export function MenuDigitalPreview({
@@ -10,6 +11,8 @@ export function MenuDigitalPreview({
 }: {
   expanded?: boolean;
 }) {
+  const { locale } = useLanguage();
+  const isIdOrMs = locale === "id" || locale === "ms";
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-20px" });
 
@@ -28,12 +31,14 @@ export function MenuDigitalPreview({
               Kedai Nusantara · Demo Sandbox
             </p>
             <p className="truncate text-[10px] font-medium text-[#64646E]">
-              Dine-In, Takeaway & Delivery · 24 Jam
+              {isIdOrMs
+                ? "Dine-In, Takeaway & Delivery · 24 Jam"
+                : "Dine-In, Takeaway & Delivery · 24/7"}
             </p>
           </div>
           <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
             <QrCode className="h-3 w-3" />
-            QRIS Dinamis
+            {isIdOrMs ? "QRIS Dinamis" : "Dynamic QRIS"}
           </span>
         </div>
 
@@ -48,20 +53,26 @@ export function MenuDigitalPreview({
               <Sparkles className="h-3 w-3" />
             </span>
             <div className="text-xs leading-relaxed text-[#18181B]">
-              <span className="font-semibold">Asisten Menu AI: </span>
+              <span className="font-semibold">
+                {isIdOrMs ? "Asisten Menu AI: " : "AI Menu Assistant: "}
+              </span>
               <span className="text-[#52525C]">
-                Rekomendasi terlaris:{" "}
+                {isIdOrMs ? "Rekomendasi terlaris: " : "Best-seller pick: "}
                 <strong className="font-medium text-[#18181B]">
                   Ayam Geprek Sambal Matah
                 </strong>{" "}
-                + Kopi Susu Gula Aren. Langsung tersinkron ke ServeCore POS.
+                {isIdOrMs
+                  ? "+ Kopi Susu Gula Aren. Langsung tersinkron ke ServeCore POS."
+                  : "+ Iced Palm Sugar Latte. Syncs live straight to ServeCore POS."}
               </span>
             </div>
           </div>
         </motion.div>
 
         <div className="mt-3 flex items-center justify-between text-[11px] text-[#52525C]">
-          <span className="font-medium">Pilih Menu → QRIS → POS</span>
+          <span className="font-medium">
+            {isIdOrMs ? "Pilih Menu → QRIS → POS" : "Pick Menu → QRIS → POS"}
+          </span>
           <span className="font-semibold text-emerald-700">
             Sandbox Live Sync
           </span>
@@ -70,11 +81,13 @@ export function MenuDigitalPreview({
         {expanded && (
           <div className="mt-3 grid grid-cols-2 gap-2 rounded-lg bg-[#F8F9FC] p-2.5 text-[11px]">
             <div className="text-[#64646E]">
-              Status Demo:{" "}
-              <span className="font-semibold text-emerald-700">Aktif 24 Jam</span>
+              {isIdOrMs ? "Status Demo: " : "Demo Status: "}
+              <span className="font-semibold text-emerald-700">
+                {isIdOrMs ? "Aktif 24 Jam" : "Active 24/7"}
+              </span>
             </div>
             <div className="text-right text-[#64646E]">
-              Kustomisasi:{" "}
+              {isIdOrMs ? "Kustomisasi: " : "Options: "}
               <span className="font-semibold text-[#18181B]">Level 0–3</span>
             </div>
           </div>

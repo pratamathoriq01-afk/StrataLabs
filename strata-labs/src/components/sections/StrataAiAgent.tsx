@@ -82,7 +82,7 @@ function generateGroundedReply(
       q.includes("presupuesto")
     ) {
       return {
-        text: "One-time investment depends on scope:\n• **Profit Dashboard / Lean System:** starts around **Rp 3–5M** (est. 1–2 weeks).\n• **Custom POS + AI Digital Menu Ecosystem:** around **Rp 5–10M** (est. 2–3 weeks).\n• **Operational Web App / Custom AI Agent:** tailored to your SOP.\n\nPayment terms: **50% upfront deposit**, 50% upon UAT approval & asset handover.",
+        text: "One-time investment depends on scope:\n• **Profit Dashboard / Lean System:** starts around **Rp 3–5M** (est. 1–2 weeks).\n• **Custom POS + AI Digital Menu Ecosystem:** around **Rp 5–15M** (est. 2–3 weeks).\n• **Operational Web App / Custom AI Agent:** tailored to your SOP.\n\nPayment terms: **50% upfront deposit**, 50% upon UAT approval & asset handover.",
         recommendedFormat: "Belum Yakin / Konsultasi Dulu",
       };
     }
@@ -175,7 +175,7 @@ function generateGroundedReply(
     q.includes("dp")
   ) {
     return {
-      text: "Estimasi investasi menyesuaikan kompleksitas ruang lingkup:\n• **Dashboard Profit / Sistem Ringkas:** umumnya mulai kisaran **Rp 3 – 5 Juta** (est. 1–2 minggu).\n• **Ekosistem Kasir POS + Menu Digital Custom:** kisaran **Rp 5 – 10 Juta** (est. 2–3 minggu).\n• **Web App Operasional / AI Agent Custom:** menyesuaikan kebutuhan SOP.\n\nSkema pembayaran fleksibel: **DP 50% di awal**, pelunasan 50% setelah sistem siap pakai & disetujui.",
+      text: "Estimasi investasi menyesuaikan kompleksitas ruang lingkup:\n• **Dashboard Profit / Sistem Ringkas:** umumnya mulai kisaran **Rp 3 – 5 Juta** (est. 1–2 minggu).\n• **Ekosistem Kasir POS + Menu Digital Custom:** kisaran **Rp 5 – 15 Juta** (est. 2–3 minggu).\n• **Web App Operasional / AI Agent Custom:** menyesuaikan kebutuhan SOP.\n\nSkema pembayaran fleksibel: **DP 50% di awal**, pelunasan 50% setelah sistem siap pakai & disetujui.",
       recommendedFormat: "Belum Yakin / Konsultasi Dulu",
     };
   }
@@ -304,8 +304,15 @@ export function StrataAiAgentWidget() {
 
   useEffect(() => {
     const onOpen = () => setOpen(true);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
     window.addEventListener("strata-open-ai-agent", onOpen);
-    return () => window.removeEventListener("strata-open-ai-agent", onOpen);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("strata-open-ai-agent", onOpen);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, []);
 
   useEffect(() => {

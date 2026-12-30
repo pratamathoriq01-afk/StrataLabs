@@ -18,7 +18,8 @@ const TAB_STATS: Record<
     badge: string;
     stat1Val: number;
     stat1Prefix?: string;
-    stat1Suffix?: string;
+    stat1SuffixId?: string;
+    stat1SuffixEn?: string;
   }
 > = {
   marginlab: {
@@ -29,12 +30,14 @@ const TAB_STATS: Record<
   equilens: {
     badge: "Live IDX",
     stat1Val: 841,
-    stat1Suffix: "+ Saham",
+    stat1SuffixId: "+ Saham",
+    stat1SuffixEn: "+ Stocks",
   },
   "menu-digital": {
     badge: "QRIS + AI",
     stat1Val: 8,
-    stat1Suffix: " Item Aktif",
+    stat1SuffixId: " Item Aktif",
+    stat1SuffixEn: " Active Items",
   },
   "kasir-pos": {
     badge: "POS + AI",
@@ -44,7 +47,8 @@ const TAB_STATS: Record<
 };
 
 export function HeroEngineShowcase() {
-  const { c } = useLanguage();
+  const { locale, c } = useLanguage();
+  const isIdOrMs = locale === "id" || locale === "ms";
   const containerRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -221,7 +225,7 @@ export function HeroEngineShowcase() {
                     <NumberTicker
                       value={stat.stat1Val}
                       prefix={stat.stat1Prefix}
-                      suffix={stat.stat1Suffix}
+                      suffix={isIdOrMs ? stat.stat1SuffixId : stat.stat1SuffixEn}
                     />
                   </p>
                 </div>
