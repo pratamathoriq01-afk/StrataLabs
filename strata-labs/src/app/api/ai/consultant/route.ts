@@ -132,10 +132,26 @@ export async function POST(request: Request) {
       ? `\nPreferred response locale: ${safeLocale}.`
       : "";
 
-    const contents = messages.map((m) => ({
-      role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: m.text.slice(0, 800) }],
-    }));
+    const contents: Array<{
+      role: "user" | "model";
+      parts: Array<{ text: string }>;
+    }> = [];
+    for (const m of messages) {
+      const role = m.role === "assistant" ? "model" : "user";
+      // Gemini requires conversation history to start with a "user" turn
+      if (contents.length === 0 && role !== "user") continue;
+      const text = m.text.slice(0, 800);
+      const prev = contents[contents.length - 1];
+      if (prev && prev.role === role) {
+        prev.parts.push({ text });
+      } else {
+        contents.push({ role, parts: [{ text }] });
+      }
+    }
+
+    if (contents.length === 0) {
+      return NextResponse.json({ fallback: true }, { status: 200 });
+    }
 
     const payload = JSON.stringify({
       systemInstruction: {
