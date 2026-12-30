@@ -156,74 +156,49 @@ export async function POST(request: Request) {
       return NextResponse.json({ fallback: true }, { status: 200 });
     }
 
-    const buildPayload = (withThinkingZero: boolean) =>
-      JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: `${SYSTEM_PROMPT}${localeHint}` }],
-        },
-        contents,
-        generationConfig: withThinkingZero
-          ? {
-              temperature: 0.4,
-              maxOutputTokens: 600,
-              thinkingConfig: { thinkingBudget: 0 },
-            }
-          : {
-              temperature: 0.4,
-              maxOutputTokens: 600,
-            },
-      });
+    const payload = JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: `${SYSTEM_PROMPT}${localeHint}` }],
+      },
+      contents,
+      generationConfig: {
+        temperature: 0.4,
+        maxOutputTokens: 600,
+      },
+    });
 
-    // Support both Google Cloud Auth Keys (AQ. -> Vertex AI / Gemini Platform)
-    // and Google AI Studio Developer Keys (AIza -> generativelanguage)
+    // Evergreen Gemini Flash cascade: works for both AQ. Auth Keys & AIza Developer Keys
     const endpoints: Array<{
       label: string;
       model: string;
       url: string;
-      withThinkingZero: boolean;
-    }> = apiKey.startsWith("AQ.")
-      ? [
-          {
-            label: "vertex-v1beta1-2.5",
-            model: "gemini-2.5-flash",
-            url: "https://aiplatform.googleapis.com/v1beta1/publishers/google/models/gemini-2.5-flash:generateContent",
-            withThinkingZero: true,
-          },
-          {
-            label: "vertex-v1-2.5",
-            model: "gemini-2.5-flash",
-            url: "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
-            withThinkingZero: false,
-          },
-          {
-            label: "gemini-dev-2.5",
-            model: "gemini-2.5-flash",
-            url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
-            withThinkingZero: true,
-          },
-          {
-            label: "gemini-dev-2.0",
-            model: "gemini-2.0-flash",
-            url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
-            withThinkingZero: false,
-          },
-        ]
-      : [
-          {
-            label: "gemini-dev-2.5",
-            model: "gemini-2.5-flash",
-            url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
-            withThinkingZero: true,
-          },
-          {
-            label: "gemini-dev-2.0",
-            model: "gemini-2.0-flash",
-            url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
-            withThinkingZero: false,
-          },
-        ];
+    }> = [
+      {
+        label: "flash-latest",
+        model: "gemini-flash-latest",
+        url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
+      },
+      {
+        label: "3.5-flash-lite",
+        model: "gemini-3.5-flash-lite",
+        url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      },
+      {
+        label: "2.5-flash",
+        model: "gemini-2.5-flash",
+        url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      },
+    ];
 
-    let lastStatus = "unknown";
+    if (apiKey.startsWith("AQ.")) {
+      endpoints.push({
+        label: "vertex-2.5-flash",
+        model: "gemini-2.5-flash",
+        url: "https://aiplatform.googleapis.com/v1beta1/publishers/google/models/gemini-2.5-flash:generateContent",
+      });
+    }
+
+    const attemptCodes: string[] = [];
 
     for (const endpoint of endpoints) {
       const controller = new AbortController();
@@ -236,12 +211,12 @@ export async function POST(request: Request) {
             "x-goog-api-key": apiKey,
           },
           signal: controller.signal,
-          body: buildPayload(endpoint.withThinkingZero),
+          body: payload,
         });
         clearTimeout(timeout);
 
         if (!res.ok) {
-          lastStatus = `${endpoint.label}:${res.status}`;
+          attemptCodes.push(`${endpoint.label}:${res.status}`);
           console.warn(`[Strata AI] ${endpoint.label} HTTP ${res.status}`);
           continue;
         }
@@ -265,15 +240,16 @@ export async function POST(request: Request) {
             { status: 200 }
           );
         }
+        attemptCodes.push(`${endpoint.label}:empty`);
       } catch {
         clearTimeout(timeout);
-        lastStatus = `${endpoint.label}:timeout`;
+        attemptCodes.push(`${endpoint.label}:timeout`);
         continue;
       }
     }
 
     return NextResponse.json(
-      { fallback: true, reason: lastStatus },
+      { fallback: true, reason: attemptCodes.join(",") || "unknown" },
       { status: 200 }
     );
   } catch {
