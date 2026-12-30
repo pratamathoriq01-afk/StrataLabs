@@ -181,25 +181,29 @@ export function SavingsCalculator() {
               </div>
             </div>
 
-            {/* Deep Indigo Enterprise Savings Card (Replaces Pitch-Black Box) */}
-            <div className="mt-3.5 rounded-2xl bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#4338CA] p-4 text-white shadow-[0_14px_34px_rgba(49,46,129,0.22)] sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+            {/* Unified Obsidian Charcoal Savings Card (Zero Blue-on-Blue Clash) */}
+            <div className="relative mt-3.5 overflow-hidden rounded-2xl border border-[#242634] bg-[#14151C] p-4 text-white shadow-[0_14px_34px_rgba(20,21,28,0.16)] sm:p-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-indigo-500/15 blur-2xl"
+              />
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
                   <TrendingDown className="h-3.5 w-3.5 shrink-0" />
                   {calc.netSavingsLabel}
                 </span>
-                <span className="shrink-0 whitespace-nowrap rounded-md bg-white/10 px-2 py-0.5 font-sans text-[11px] font-medium tabular-nums text-indigo-100">
+                <span className="shrink-0 whitespace-nowrap rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 font-sans text-[11px] font-medium tabular-nums text-zinc-300">
                   {outlets} {calc.outletUnit} · {years} {calc.yearUnit}
                 </span>
               </div>
-              <p className="mt-2 font-sans text-2xl font-extrabold tracking-tight tabular-nums text-white sm:text-3xl">
+              <p className="relative z-10 mt-2 font-sans text-2xl font-extrabold tracking-tight tabular-nums text-white sm:text-3xl">
                 <NumberTicker
                   value={netSavings}
                   prefix="Rp "
                   durationMs={380}
                 />
               </p>
-              <p className="mt-1 text-xs text-indigo-100/80">
+              <p className="relative z-10 mt-1 text-xs text-zinc-400">
                 {calc.netSavingsSub}
               </p>
             </div>

@@ -29,20 +29,30 @@ const INITIAL_MESSAGE: ChatMessage = {
   text: `Halo! Saya **Strata AI Consultant**. Sebelum lanjut chat langsung ke Mas ${SITE_CONFIG.FOUNDER_NAME}, silakan tanya apa saja di sini, mulai dari rekomendasi sistem sesuai jenis usaha, perbandingan dengan Majoo/Moka, estimasi budget, hingga skema beli putus.`,
 };
 
-function renderSimpleBold(text: string) {
+function renderFormattedText(text: string) {
   return text.split("\n").map((line, lineIdx) => {
-    const parts = line.split(/(\*\*.*?\*\*)/g);
+    const trimmed = line.trim();
+    if (!trimmed) return <div key={lineIdx} className="h-1.5" />;
+    const parts = line.split(/(\*\*.*?\*\*|\*[^*\n]+\*)/g);
     return (
       <p key={lineIdx} className={lineIdx > 0 ? "mt-1.5" : undefined}>
-        {parts.map((part, pIdx) =>
-          part.startsWith("**") && part.endsWith("**") ? (
-            <strong key={pIdx} className="font-semibold text-[#141416]">
-              {part.slice(2, -2)}
-            </strong>
-          ) : (
-            <span key={pIdx}>{part}</span>
-          )
-        )}
+        {parts.map((part, pIdx) => {
+          if (part.startsWith("**") && part.endsWith("**")) {
+            return (
+              <strong key={pIdx} className="font-semibold text-[#141416]">
+                {part.slice(2, -2)}
+              </strong>
+            );
+          }
+          if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+            return (
+              <em key={pIdx} className="italic text-[#3F3F46]">
+                {part.slice(1, -1)}
+              </em>
+            );
+          }
+          return <span key={pIdx}>{part}</span>;
+        })}
       </p>
     );
   });
@@ -77,6 +87,7 @@ export function StrataAiAgentWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [isLiveGemini, setIsLiveGemini] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { ...INITIAL_MESSAGE, text: c.ai.welcome },
   ]);
@@ -139,14 +150,20 @@ export function StrataAiAgentWidget() {
       });
 
       if (res.ok) {
-        const data = (await res.json()) as { reply?: string; fallback?: boolean };
+        const data = (await res.json()) as {
+          reply?: string;
+          fallback?: boolean;
+          provider?: string;
+        };
         if (data.reply && !data.fallback) {
+          setIsLiveGemini(true);
           setMessages((prev) => [
             ...prev,
             {
               id: `a-${Date.now()}`,
               role: "assistant",
               text: data.reply as string,
+              recommendedFormat: localFallback.recommendedFormat,
               demoLink: localFallback.demoLink,
             },
           ]);
@@ -198,7 +215,7 @@ export function StrataAiAgentWidget() {
             "group relative inline-flex h-[52px] w-[52px] items-center justify-center rounded-full border transition-all hover:scale-[1.04] active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2",
             open
               ? "border-[#E2E4EC] bg-white text-[#18181B] shadow-[0_10px_28px_rgba(24,24,27,0.12)]"
-              : "border-indigo-400/40 bg-gradient-to-br from-[#4F46E5] to-[#3730A3] text-white shadow-[0_12px_30px_rgba(79,70,229,0.34)]"
+              : "border-indigo-500/40 bg-indigo-600 text-white shadow-[0_10px_28px_rgba(79,70,229,0.28)] hover:bg-indigo-700"
           )}
         >
           {open ? (
@@ -236,9 +253,16 @@ export function StrataAiAgentWidget() {
                   <Sparkles className="h-4 w-4 text-white" />
                 </span>
                 <div>
-                  <p className="text-sm font-bold text-[#18181B]">
-                    Strata AI Consultant
-                  </p>
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-sm font-bold text-[#18181B]">
+                      Strata AI Consultant
+                    </p>
+                    {isLiveGemini && (
+                      <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[9.5px] font-bold text-emerald-700">
+                        Gemini Live
+                      </span>
+                    )}
+                  </div>
                   <p className="text-[11px] font-medium text-emerald-700">
                     {c.ai.statusOnline}
                   </p>
@@ -289,14 +313,23 @@ export function StrataAiAgentWidget() {
                     )}
                   >
                     {msg.role === "assistant"
-                      ? renderSimpleBold(msg.text)
+                      ? renderFormattedText(msg.text)
                       : msg.text}
                   </div>
 
                   {msg.role === "assistant" && msg.demoLink && (
                     <a
                       href={msg.demoLink.href}
-                      onClick={() => setOpen(false)}
+                      onClick={() => {
+                        if (msg.recommendedFormat) {
+                          window.dispatchEvent(
+                            new CustomEvent("strata-select-format", {
+                              detail: { format: msg.recommendedFormat },
+                            })
+                          );
+                        }
+                        setOpen(false);
+                      }}
                       className="inline-flex items-center gap-1 rounded-full border border-[#DCE0F7] bg-white px-3 py-1 text-[11px] font-semibold text-indigo-700 hover:border-indigo-500"
                     >
                       {msg.demoLink.label}

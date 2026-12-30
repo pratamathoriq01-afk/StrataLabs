@@ -573,7 +573,7 @@ export function StudioSiteClient() {
             <BlurFade className="min-w-0">
               <Suspense
                 fallback={
-                  <div className="h-[460px] rounded-3xl bg-[#1E1B4B]" />
+                  <div className="h-[460px] rounded-3xl bg-[#14151C]" />
                 }
               >
                 <BriefFormWA />

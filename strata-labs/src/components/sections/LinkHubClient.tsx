@@ -220,44 +220,44 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
 
             {/* RIGHT COLUMN — DEEP-INDIGO SIGNATURE BANNER + 2×2 ENTERPRISE PRODUCT CATALOG + AI CONCIERGE */}
             <div className="flex min-w-0 flex-col gap-6 lg:col-span-8">
-              {/* 1. Signature Deep-Indigo Enterprise Studio Banner (Matches /site Brand Authority) */}
+              {/* 1. Signature Obsidian Charcoal Enterprise Studio Banner (Unified Palette with Logo & /site) */}
               <BlurFade delay={0.08}>
                 <Link
                   href="/site"
-                  className="group relative block overflow-hidden rounded-[24px] border border-[#3B359A] bg-gradient-to-br from-[#1E1B4B] via-[#2D2584] to-[#4338CA] p-6 text-white shadow-[0_20px_50px_rgba(30,27,75,0.22)] transition-all hover:-translate-y-0.5 hover:shadow-[0_24px_56px_rgba(49,46,129,0.28)] sm:p-7"
+                  className="group relative block overflow-hidden rounded-[24px] border border-[#252736] bg-[#14151C] p-6 text-white shadow-[0_20px_50px_rgba(20,21,28,0.18)] transition-all hover:-translate-y-0.5 hover:border-[#34374D] hover:shadow-[0_24px_56px_rgba(20,21,28,0.24)] sm:p-7"
                 >
                   {/* Subtle Architectural Radial Glow */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-indigo-400/25 blur-3xl"
+                    className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-indigo-500/16 blur-3xl"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-emerald-400/15 blur-3xl"
+                    className="pointer-events-none absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-emerald-500/10 blur-3xl"
                   />
 
                   <div className="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
                     <div className="min-w-0 max-w-xl">
-                      <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-indigo-100 backdrop-blur-sm">
-                        <Layers className="h-3 w-3 text-emerald-300" />
+                      <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[11px] font-semibold text-zinc-200 backdrop-blur-sm">
+                        <Layers className="h-3 w-3 text-emerald-400" />
                         {t.bio.studioLabel}
                       </div>
                       <h2 className="mt-3 text-xl font-extrabold tracking-[-0.025em] text-white sm:text-2xl">
                         {SITE_CONFIG.STUDIO_NAME} Studio
                       </h2>
-                      <p className="mt-1.5 text-pretty text-xs leading-[1.68] text-indigo-100/85 sm:text-sm">
+                      <p className="mt-1.5 text-pretty text-xs leading-[1.68] text-zinc-300 sm:text-sm">
                         {t.bio.studioDesc}
                       </p>
                     </div>
 
-                    <span className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#1E1B4B] shadow-sm transition-all group-hover:bg-indigo-50">
+                    <span className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#14151C] shadow-sm transition-all group-hover:bg-zinc-100">
                       {hub.enterStudioBtn}
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </div>
 
                   {/* Clean 3-Column Glass KPI Hairline Bar (Zero Cluttered Chips) */}
-                  <div className="relative z-10 mt-6 grid grid-cols-1 gap-2.5 border-t border-white/15 pt-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/15">
+                  <div className="relative z-10 mt-6 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/10">
                     {[hub.kpiSystems, hub.kpiZeroRent, hub.kpiStandard].map(
                       (kpi, i) => (
                         <div
@@ -268,8 +268,8 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
                               : "flex items-center gap-2 sm:px-4"
                           }
                         >
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
-                          <span className="text-xs font-semibold text-white/95">
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                          <span className="text-xs font-semibold text-zinc-100">
                             {kpi}
                           </span>
                         </div>

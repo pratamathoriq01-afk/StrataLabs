@@ -59,7 +59,10 @@ function isAllowedOrigin(request: Request): boolean {
 const SYSTEM_PROMPT = `You are Strata AI Consultant, the official pre-sales AI assistant for ${SITE_CONFIG.STUDIO_NAME}, a Founder-Led Portfolio & AI Systems Studio led by ${SITE_CONFIG.FOUNDER_NAME} (based in Malang, East Java, serving Malang, Surabaya, and remote Indonesia/global).
 
 STRICT GROUNDED FACTS:
+- Founder & Owner: ${SITE_CONFIG.FOUNDER_NAME} (Financial & AI Systems Builder), founder of ${SITE_CONFIG.STUDIO_NAME}, based in Malang & East Java (serving Malang, Surabaya, remote Indonesia & global).
 - Business model: One-time payment ("Beli Putus"), 0% monthly software license fees to Strata Labs. Client owns 100% source code & private database.
+- Security & architecture: HTTPS/TLS 1.3 + HSTS, CSP Grade A+, 100% isolated private cloud DB per client, role-based access control (Owner, Admin, Cashier + staff PIN), and safe ?demo=true public sandboxes.
+- 4-Step Process & Estimation: (1) Free 15-min brief & workflow audit via WA or offline in Malang, (2) Transparent blueprint, timeline & fixed one-time quote in 1-2 business days, (3) Modular build + live staging link in 5-14 business days, (4) Deploy to client's private DB + source code handover + team onboarding & warranty.
 - Third-party costs: Standard SME operations can run on free/low-cost cloud tiers under the client's own account; client only pays third parties if using a custom domain (~Rp 200rb/yr) or high-volume AI API quota.
 - 4 Live Production Systems available to test in safe demo mode:
   1) MarginLab: SAK EMKM 3-pillar HPP & food-delivery promo margin simulator.
@@ -153,41 +156,78 @@ export async function POST(request: Request) {
       return NextResponse.json({ fallback: true }, { status: 200 });
     }
 
-    const payload = JSON.stringify({
-      systemInstruction: {
-        parts: [{ text: `${SYSTEM_PROMPT}${localeHint}` }],
-      },
-      contents,
-      generationConfig: {
-        temperature: 0.4,
-        maxOutputTokens: 600,
-        thinkingConfig: { thinkingBudget: 0 },
-      },
-    });
+    const buildPayload = (withThinkingZero: boolean) =>
+      JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: `${SYSTEM_PROMPT}${localeHint}` }],
+        },
+        contents,
+        generationConfig: withThinkingZero
+          ? {
+              temperature: 0.4,
+              maxOutputTokens: 600,
+              thinkingConfig: { thinkingBudget: 0 },
+            }
+          : {
+              temperature: 0.4,
+              maxOutputTokens: 600,
+            },
+      });
 
     // Support both Google Cloud Auth Keys (AQ. -> Vertex AI / Gemini Platform)
     // and Google AI Studio Developer Keys (AIza -> generativelanguage)
-    const endpoints = apiKey.startsWith("AQ.")
+    const endpoints: Array<{
+      label: string;
+      model: string;
+      url: string;
+      withThinkingZero: boolean;
+    }> = apiKey.startsWith("AQ.")
       ? [
           {
-            label: "vertex-platform",
-            url: "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
+            label: "vertex-v1beta1-2.5",
+            model: "gemini-2.5-flash",
+            url: "https://aiplatform.googleapis.com/v1beta1/publishers/google/models/gemini-2.5-flash:generateContent",
+            withThinkingZero: true,
           },
           {
-            label: "gemini-dev",
+            label: "vertex-v1-2.5",
+            model: "gemini-2.5-flash",
+            url: "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
+            withThinkingZero: false,
+          },
+          {
+            label: "gemini-dev-2.5",
+            model: "gemini-2.5-flash",
             url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+            withThinkingZero: true,
+          },
+          {
+            label: "gemini-dev-2.0",
+            model: "gemini-2.0-flash",
+            url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+            withThinkingZero: false,
           },
         ]
       : [
           {
-            label: "gemini-dev",
+            label: "gemini-dev-2.5",
+            model: "gemini-2.5-flash",
             url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+            withThinkingZero: true,
+          },
+          {
+            label: "gemini-dev-2.0",
+            model: "gemini-2.0-flash",
+            url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+            withThinkingZero: false,
           },
         ];
 
+    let lastStatus = "unknown";
+
     for (const endpoint of endpoints) {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 9000);
+      const timeout = setTimeout(() => controller.abort(), 8500);
       try {
         const res = await fetch(endpoint.url, {
           method: "POST",
@@ -196,11 +236,12 @@ export async function POST(request: Request) {
             "x-goog-api-key": apiKey,
           },
           signal: controller.signal,
-          body: payload,
+          body: buildPayload(endpoint.withThinkingZero),
         });
         clearTimeout(timeout);
 
         if (!res.ok) {
+          lastStatus = `${endpoint.label}:${res.status}`;
           console.warn(`[Strata AI] ${endpoint.label} HTTP ${res.status}`);
           continue;
         }
@@ -220,17 +261,21 @@ export async function POST(request: Request) {
 
         if (replyText) {
           return NextResponse.json(
-            { reply: replyText, provider: "gemini-2.5-flash" },
+            { reply: replyText, provider: endpoint.model },
             { status: 200 }
           );
         }
       } catch {
         clearTimeout(timeout);
+        lastStatus = `${endpoint.label}:timeout`;
         continue;
       }
     }
 
-    return NextResponse.json({ fallback: true }, { status: 200 });
+    return NextResponse.json(
+      { fallback: true, reason: lastStatus },
+      { status: 200 }
+    );
   } catch {
     return NextResponse.json({ fallback: true }, { status: 200 });
   }

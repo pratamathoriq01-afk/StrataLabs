@@ -141,37 +141,37 @@ export function BriefFormWA() {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#4338CA] p-6 shadow-[0_24px_64px_rgba(30,27,75,0.22)] sm:p-10 lg:p-12">
-      {/* Subtle Atmospheric Glow Inside Deep-Indigo Banner */}
-      <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-indigo-400/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" />
+    <div className="relative overflow-hidden rounded-3xl border border-[#232534] bg-[#14151C] p-6 shadow-[0_24px_64px_rgba(20,21,28,0.18)] sm:p-10 lg:p-12">
+      {/* Subtle Single-Tone Ambient Aura (Zero Clashing Blue-Purple Wall) */}
+      <div className="pointer-events-none absolute -top-28 -left-24 h-72 w-72 rounded-full bg-indigo-500/14 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
 
       <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="min-w-0 text-white lg:col-span-5">
-          <p className="text-xs font-semibold text-indigo-200 sm:text-sm">
+          <p className="text-xs font-semibold text-indigo-300 sm:text-sm">
             {t.sections.briefBadge}
           </p>
           <h2 className="mt-2.5 text-balance text-[clamp(1.55rem,2.8vw,2.35rem)] font-extrabold leading-[1.16] tracking-[-0.02em] text-white">
             {t.sections.briefTitle}
           </h2>
-          <p className="mt-3 text-pretty text-sm leading-[1.68] text-indigo-100/85 sm:text-[15px]">
+          <p className="mt-3 text-pretty text-sm leading-[1.68] text-zinc-300 sm:text-[15px]">
             {t.sections.briefSub}
           </p>
 
-          <div className="mt-5 inline-flex items-start gap-2 rounded-xl border border-emerald-300/25 bg-white/10 px-3.5 py-2.5 text-xs text-white backdrop-blur-sm">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+          <div className="mt-5 inline-flex items-start gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 text-xs text-zinc-200 backdrop-blur-sm">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
             <span>
-              <strong className="font-semibold text-emerald-200">
+              <strong className="font-semibold text-emerald-300">
                 {b.riskBadgeStrong}
               </strong>{" "}
               {b.riskBadgeRest}
             </span>
           </div>
 
-          <ul className="mt-5 space-y-3 text-sm text-indigo-50">
+          <ul className="mt-5 space-y-3 text-sm text-zinc-200">
             {b.checkmarks.map((point) => (
               <li key={point} className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                 <span className="font-medium">{point}</span>
               </li>
             ))}
@@ -329,10 +329,10 @@ export function BriefFormWA() {
         </div>
       </div>
 
-      {/* Mekari Signature Crisp Accent Bar Along Bottom Edge */}
+      {/* Clean Single-Accent Subtle Bottom Hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-emerald-400 via-indigo-400 to-amber-300"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-indigo-500/60 to-transparent"
       />
     </div>
   );
