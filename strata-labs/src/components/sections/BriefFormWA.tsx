@@ -109,15 +109,26 @@ export function BriefFormWA() {
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  // Feature F4: 1-Click Copy Structured Brief Summary
+  // Feature F4: 1-Click Copy Structured Brief Summary (100% Localized in Active Language)
   const handleCopyBrief = async () => {
+    const formatIdx = BRIEF_FORMAT_OPTIONS.indexOf(
+      format as (typeof BRIEF_FORMAT_OPTIONS)[number]
+    );
+    const localizedFormat =
+      formatIdx >= 0 ? (b.formatOptions[formatIdx] ?? format) : format;
+    const budgetIdx = BUDGET_OPTIONS.indexOf(
+      budget as (typeof BUDGET_OPTIONS)[number]
+    );
+    const localizedBudget =
+      budgetIdx >= 0 ? (bx.budgetOptions[budgetIdx] ?? budget) : budget;
+
     const summaryText = [
-      `Brief Proyek Strata Labs`,
-      `Nama: ${name || "-"}`,
-      `Bisnis: ${businessName || "-"}`,
-      `Format Sistem: ${format}`,
-      `Estimasi Budget: ${budget}`,
-      `Catatan: ${notes || "-"}`,
+      `Strata Labs`,
+      `${b.nameLabel}: ${name || "-"}`,
+      `${b.bizLabel}: ${businessName || "-"}`,
+      `${b.formatLabel}: ${localizedFormat}`,
+      `${b.budgetLabel}: ${localizedBudget}`,
+      `${b.notesLabel}: ${notes || "-"}`,
     ].join("\n");
 
     try {

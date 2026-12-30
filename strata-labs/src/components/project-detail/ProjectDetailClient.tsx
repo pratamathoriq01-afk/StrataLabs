@@ -18,9 +18,10 @@ import { BlurFade } from "@/components/magicui/BlurFade";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function ProjectDetailClient({ project }: { project: ProjectItem }) {
-  const { c } = useLanguage();
+  const { c, csBody } = useLanguage();
   const cs = c.caseStudy;
   const locProj = c.projects[project.slug];
+  const body = csBody[project.slug];
   const otherProjects = PROJECTS.filter((p) => p.slug !== project.slug);
 
   return (
@@ -83,7 +84,7 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
 
           {/* 3 Key Metrics Strip */}
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {project.metrics.map((m) => (
+            {body.metrics.map((m) => (
               <div
                 key={m.label}
                 className="rounded-2xl border border-[#E6E7EE] bg-white px-5 py-4"
@@ -98,10 +99,10 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
             ))}
           </div>
 
-          {project.demoNote && (
+          {body.demoNote && (
             <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#E6E8F7] bg-[#F4F5FC] px-4 py-3 text-xs leading-relaxed text-[#464860]">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
-              <span>{project.demoNote}</span>
+              <span>{body.demoNote}</span>
             </div>
           )}
         </BlurFade>
@@ -115,28 +116,28 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <BlurFade delay={0.12}>
             <div className="h-full rounded-[24px] border border-[#E8E8EC] bg-white p-6 sm:p-7">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64646E]">
+              <p className="text-xs font-semibold text-[#64646E]">
                 {cs.problemEyebrow}
               </p>
-              <h2 className="mt-2 text-xl font-bold tracking-[-0.02em] text-[#141416]">
+              <h2 className="mt-2 text-xl font-bold tracking-[-0.02em] text-[#18181B]">
                 {cs.problemTitle}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#64646E]">
-                {project.problem}
+              <p className="mt-3 text-sm leading-relaxed text-[#52525C]">
+                {body.problem}
               </p>
             </div>
           </BlurFade>
 
           <BlurFade delay={0.16}>
             <div className="h-full rounded-[24px] border border-[#E8E8EC] bg-white p-6 sm:p-7">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-600">
+              <p className="text-xs font-semibold text-indigo-600">
                 {cs.solutionEyebrow}
               </p>
-              <h2 className="mt-2 text-xl font-bold tracking-[-0.02em] text-[#141416]">
+              <h2 className="mt-2 text-xl font-bold tracking-[-0.02em] text-[#18181B]">
                 {cs.solutionTitle}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#64646E]">
-                {project.solution}
+              <p className="mt-3 text-sm leading-relaxed text-[#52525C]">
+                {body.solution}
               </p>
             </div>
           </BlurFade>
@@ -145,20 +146,20 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
         {/* Fitur Utama */}
         <BlurFade delay={0.18} className="mt-8">
           <div className="rounded-[24px] border border-[#E8E8EC] bg-white p-6 sm:p-8">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-600">
+            <p className="text-xs font-semibold text-indigo-600">
               {cs.featuresEyebrow}
             </p>
-            <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.03em] text-[#141416]">
+            <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.02em] text-[#18181B]">
               {cs.featuresTitle}
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {project.features.map((feat) => (
+              {body.features.map((feat) => (
                 <div
                   key={feat}
                   className="flex items-start gap-3 rounded-2xl border border-[#F0F0F4] bg-[#FAFAFC] p-4"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                  <p className="text-sm leading-relaxed text-[#141416]">
+                  <p className="text-sm leading-relaxed text-[#18181B]">
                     {feat}
                   </p>
                 </div>
@@ -175,23 +176,23 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-700">
+                <p className="text-xs font-semibold text-indigo-700">
                   {cs.prodEyebrow}
                 </p>
-                <h2 className="mt-1 text-xl font-bold tracking-[-0.02em] text-[#141416]">
+                <h2 className="mt-1 text-xl font-bold tracking-[-0.02em] text-[#18181B]">
                   {cs.prodTitle}
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#64646E]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#52525C]">
                   {cs.prodSub}
                 </p>
               </div>
             </div>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {project.productionSpecs.map((spec) => (
+              {body.productionSpecs.map((spec) => (
                 <div
                   key={spec}
-                  className="flex items-start gap-2.5 rounded-xl border border-white/90 bg-white/85 px-4 py-3 text-sm font-medium text-[#141416] shadow-2xs"
+                  className="flex items-start gap-2.5 rounded-xl border border-white/90 bg-white/85 px-4 py-3 text-sm font-medium text-[#18181B] shadow-2xs"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
                   <span>{spec}</span>

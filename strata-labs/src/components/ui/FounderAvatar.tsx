@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { SITE_CONFIG } from "@/data/config";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
 
 interface FounderAvatarProps {
@@ -16,6 +17,7 @@ export function FounderAvatar({
   className,
   priority = false,
 }: FounderAvatarProps) {
+  const { v8 } = useLanguage();
   const [imgError, setImgError] = useState(false);
 
   if (variant === "portrait") {
@@ -61,8 +63,8 @@ export function FounderAvatar({
               <p className="text-sm font-semibold tracking-[-0.01em] text-[#141416]">
                 {SITE_CONFIG.FOUNDER_NAME} · {SITE_CONFIG.FOUNDER_ROLE}
               </p>
-              <p className="mt-0.5 font-mono text-[11px] text-[#64646E]">
-                {SITE_CONFIG.LOCATION} · 4 Live Systems
+              <p className="mt-0.5 text-[11px] font-medium text-[#64646E]">
+                {SITE_CONFIG.LOCATION} · {v8.heroProofs[0]?.value ?? "4 Sistem"}
               </p>
             </div>
             <span className="flex h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15" />
