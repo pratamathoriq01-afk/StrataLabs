@@ -93,7 +93,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       ctaWa: "Konsultasi WA",
     },
     bio: {
-      availability: "Slot Proyek Q1 2027 Tersedia",
+      availability: "Slot Proyek Tersedia",
       tagline:
         "Sistem bisnis, dashboard profit, dan AI custom dengan kepemilikan penuh tanpa biaya langganan.",
       ctaWa: "Konsultasi via WhatsApp",
@@ -164,7 +164,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       ctaWa: "WhatsApp Consult",
     },
     bio: {
-      availability: "Q1 2027 Project Slots Open",
+      availability: "Project Slots Open",
       tagline:
         "Custom business systems, profit dashboards, and practical AI with zero monthly subscriptions.",
       ctaWa: "Consult via WhatsApp",
@@ -235,7 +235,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       ctaWa: "WhatsApp 咨询",
     },
     bio: {
-      availability: "2027 Q1 项目名额开放",
+      availability: "项目名额开放中",
       tagline: "定制商业系统、利润仪表盘与 AI 自动化，一次买断无月费。",
       ctaWa: "通过 WhatsApp 咨询",
       studioLabel: "主站与作品集",
@@ -303,7 +303,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       ctaWa: "WhatsApp相談",
     },
     bio: {
-      availability: "2027 Q1 案件受付中",
+      availability: "新規案件受付中",
       tagline: "業務システム、利益ダッシュボード、カスタムAIを月額不要の買い切り型で提供します。",
       ctaWa: "WhatsAppで相談する",
       studioLabel: "メインスタジオ & 実績",
@@ -371,7 +371,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       ctaWa: "WhatsApp 상담",
     },
     bio: {
-      availability: "2027 Q1 프로젝트 예약 가능",
+      availability: "프로젝트 예약 가능",
       tagline: "맞춤형 비즈니스 시스템, 수익 대시보드, AI를 월 구독료 없이 구축합니다.",
       ctaWa: "WhatsApp으로 상담하기",
       studioLabel: "메인 스튜디오 & 포트폴리오",
@@ -439,7 +439,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       ctaWa: "استشارة واتساب",
     },
     bio: {
-      availability: "مقاعد مشاريع الربع الأول 2027 متاحة",
+      availability: "مقاعد المشاريع متاحة",
       tagline: "أنظمة أعمال، لوحات أرباح، وذكاء اصطناعي مخصص بملكية كاملة دون اشتراكات شهرية.",
       ctaWa: "تواصل عبر واتساب",
       studioLabel: "الموقع الرئيسي ومعرض الأعمال",
@@ -507,7 +507,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       ctaWa: "Consulta WA",
     },
     bio: {
-      availability: "Cupos Q1 2027 Disponibles",
+      availability: "Cupos Disponibles",
       tagline:
         "Sistemas de negocio, dashboards de margen e IA a medida con propiedad total y sin suscripciones.",
       ctaWa: "Consultar por WhatsApp",
@@ -576,7 +576,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       ctaWa: "Rundingan WA",
     },
     bio: {
-      availability: "Slot Projek Q1 2027 Dibuka",
+      availability: "Slot Projek Dibuka",
       tagline:
         "Sistem perniagaan, papan pemuka untung, dan AI khas milik penuh tanpa yuran langganan.",
       ctaWa: "Runding melalui WhatsApp",

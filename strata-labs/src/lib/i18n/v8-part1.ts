@@ -198,7 +198,7 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
         `${outlets} Outlet · ${years} Thn · Hemat ${savings}`,
     },
     backToTop: "Kembali ke atas",
-    mobileSlotBadge: "Q1 2027 · Buka",
+    mobileSlotBadge: "Slot Tersedia",
   },
 
   en: {
@@ -398,7 +398,7 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
         `${outlets} Outlets · ${years} Yrs · Save ${savings}`,
     },
     backToTop: "Back to top",
-    mobileSlotBadge: "Q1 2027 · Open",
+    mobileSlotBadge: "Slots Open",
   },
 
   ms: {
@@ -598,7 +598,7 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
         `${outlets} Cawangan · ${years} Thn · Jimat ${savings}`,
     },
     backToTop: "Kembali ke atas",
-    mobileSlotBadge: "Q1 2027 · Dibuka",
+    mobileSlotBadge: "Slot Dibuka",
   },
 
   es: {
@@ -798,6 +798,6 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
         `${outlets} Locales · ${years} Años · Ahorro ${savings}`,
     },
     backToTop: "Volver arriba",
-    mobileSlotBadge: "Q1 2027 · Cupos",
+    mobileSlotBadge: "Cupos Abiertos",
   },
 };

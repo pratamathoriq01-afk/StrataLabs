@@ -189,7 +189,7 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
         `${outlets} 家门店 · ${years} 年 · 省 ${savings}`,
     },
     backToTop: "返回顶部",
-    mobileSlotBadge: "2027 Q1 · 开放",
+    mobileSlotBadge: "名额开放",
   },
 
   ja: {
@@ -380,7 +380,7 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
         `${outlets}店舗 · ${years}年 · 削減 ${savings}`,
     },
     backToTop: "トップへ戻る",
-    mobileSlotBadge: "2027 Q1 · 受付中",
+    mobileSlotBadge: "案件受付中",
   },
 
   ko: {
@@ -571,7 +571,7 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
         `${outlets}개 매장 · ${years}년 · 절감 ${savings}`,
     },
     backToTop: "맨 위로",
-    mobileSlotBadge: "2027 Q1 · 예약가능",
+    mobileSlotBadge: "예약 가능",
   },
 
   ar: {
@@ -762,6 +762,6 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
         `${outlets} فروع · ${years} سنوات · توفير ${savings}`,
     },
     backToTop: "العودة للأعلى",
-    mobileSlotBadge: "2027 Q1 · متاح",
+    mobileSlotBadge: "متاح الآن",
   },
 };

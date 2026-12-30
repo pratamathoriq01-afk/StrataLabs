@@ -34,7 +34,7 @@ export const SITE_CONFIG = {
   HANDLE: "@stratalabs.id",
   TAGLINE:
     "Sistem bisnis, dashboard profit, dan AI custom dengan kepemilikan penuh tanpa biaya langganan.",
-  AVAILABILITY_TEXT: "Slot Proyek Q1 2027 Tersedia",
+  AVAILABILITY_TEXT: "Slot Proyek Tersedia",
   /**
    * Ganti dengan nomor WhatsApp bisnis Anda dalam format internasional tanpa '+' atau spasi.
    * Contoh: "6281234567890"
