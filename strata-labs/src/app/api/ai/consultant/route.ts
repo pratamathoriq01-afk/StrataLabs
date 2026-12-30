@@ -95,7 +95,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
     if (!apiKey) {
       return NextResponse.json({ fallback: true }, { status: 200 });
     }
@@ -137,52 +137,84 @@ export async function POST(request: Request) {
       parts: [{ text: m.text.slice(0, 800) }],
     }));
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 9000);
+    const payload = JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: `${SYSTEM_PROMPT}${localeHint}` }],
+      },
+      contents,
+      generationConfig: {
+        temperature: 0.4,
+        maxOutputTokens: 600,
+        thinkingConfig: { thinkingBudget: 0 },
+      },
+    });
 
-    const res = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: `${SYSTEM_PROMPT}${localeHint}` }],
+    // Support both Google Cloud Auth Keys (AQ. -> Vertex AI / Gemini Platform)
+    // and Google AI Studio Developer Keys (AIza -> generativelanguage)
+    const endpoints = apiKey.startsWith("AQ.")
+      ? [
+          {
+            label: "vertex-platform",
+            url: "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent",
           },
-          contents,
-          generationConfig: {
-            temperature: 0.4,
-            maxOutputTokens: 320,
+          {
+            label: "gemini-dev",
+            url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
           },
-        }),
+        ]
+      : [
+          {
+            label: "gemini-dev",
+            url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+          },
+        ];
+
+    for (const endpoint of endpoints) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 9000);
+      try {
+        const res = await fetch(endpoint.url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
+          signal: controller.signal,
+          body: payload,
+        });
+        clearTimeout(timeout);
+
+        if (!res.ok) {
+          console.warn(`[Strata AI] ${endpoint.label} HTTP ${res.status}`);
+          continue;
+        }
+
+        const data = (await res.json()) as {
+          candidates?: Array<{
+            content?: { parts?: Array<{ text?: string; thought?: boolean }> };
+          }>;
+        };
+
+        const parts = data.candidates?.[0]?.content?.parts ?? [];
+        const replyText = parts
+          .filter((p) => !p.thought && typeof p.text === "string")
+          .map((p) => p.text)
+          .join("")
+          .trim();
+
+        if (replyText) {
+          return NextResponse.json(
+            { reply: replyText, provider: "gemini-2.5-flash" },
+            { status: 200 }
+          );
+        }
+      } catch {
+        clearTimeout(timeout);
+        continue;
       }
-    );
-
-    clearTimeout(timeout);
-
-    if (!res.ok) {
-      return NextResponse.json({ fallback: true }, { status: 200 });
     }
 
-    const data = (await res.json()) as {
-      candidates?: Array<{
-        content?: { parts?: Array<{ text?: string }> };
-      }>;
-    };
-
-    const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (!replyText) {
-      return NextResponse.json({ fallback: true }, { status: 200 });
-    }
-
-    return NextResponse.json(
-      { reply: replyText, provider: "gemini-2.5-flash" },
-      { status: 200 }
-    );
+    return NextResponse.json({ fallback: true }, { status: 200 });
   } catch {
     return NextResponse.json({ fallback: true }, { status: 200 });
   }
