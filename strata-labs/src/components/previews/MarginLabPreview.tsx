@@ -6,30 +6,15 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
 
 export function MarginLabPreview({ expanded = false }: { expanded?: boolean }) {
-  const { locale } = useLanguage();
-  const isIdOrMs = locale === "id" || locale === "ms";
+  const { v8 } = useLanguage();
+  const p = v8.previews.marginlab;
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-20px" });
 
   const pillars = [
-    {
-      label: isIdOrMs ? "Bahan Utama" : "Main Ingredients",
-      value: "Rp 7.850",
-      pct: 75.1,
-      bar: "bg-emerald-500",
-    },
-    {
-      label: isIdOrMs ? "BOP Variabel" : "Variable Overhead",
-      value: "Rp 1.550",
-      pct: 14.8,
-      bar: "bg-indigo-500",
-    },
-    {
-      label: isIdOrMs ? "Kemasan" : "Packaging",
-      value: "Rp 1.050",
-      pct: 10.1,
-      bar: "bg-amber-500",
-    },
+    { label: p.p1, value: "Rp 7.850", pct: 75.1, bar: "bg-emerald-500" },
+    { label: p.p2, value: "Rp 1.550", pct: 14.8, bar: "bg-indigo-500" },
+    { label: p.p3, value: "Rp 1.050", pct: 10.1, bar: "bg-amber-500" },
   ];
 
   return (
@@ -43,16 +28,14 @@ export function MarginLabPreview({ expanded = false }: { expanded?: boolean }) {
       <div className="rounded-xl border border-white/90 bg-white/95 p-3.5 shadow-[0_6px_24px_rgba(16,185,129,0.05)] backdrop-blur-sm">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F1F5] pb-2.5">
           <span className="text-[11px] font-semibold text-[#52525C]">
-            {isIdOrMs
-              ? "Kalkulator HPP 3 Pilar · SAK EMKM"
-              : "3-Pillar COGS Calculator · SAK EMKM"}
+            {p.header}
           </span>
           <motion.span
             animate={inView ? { scale: [1, 1.03, 1] } : undefined}
             transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
             className="whitespace-nowrap rounded-lg bg-emerald-50 px-2.5 py-0.5 font-sans text-[11px] font-semibold tabular-nums text-emerald-700"
           >
-            {isIdOrMs ? "Promo Aman +Rp 24.450" : "Safe Promo +Rp 24,450"}
+            {p.safePromo}
           </motion.span>
         </div>
 
@@ -83,9 +66,7 @@ export function MarginLabPreview({ expanded = false }: { expanded?: boolean }) {
 
         <div className="mt-3 flex items-center justify-between border-t border-[#F1F1F5] pt-2.5">
           <span className="text-xs font-medium text-[#52525C]">
-            {isIdOrMs
-              ? "Total HPP Murni / Porsi (Contoh)"
-              : "Pure Unit COGS / Serving (Sample)"}
+            {p.totalLabel}
           </span>
           <span className="font-sans text-sm font-bold tabular-nums text-[#18181B]">
             Rp 10.450
@@ -96,7 +77,7 @@ export function MarginLabPreview({ expanded = false }: { expanded?: boolean }) {
           <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg bg-[#F8F9FC] p-2.5 text-center">
             <div>
               <p className="text-[10px] font-medium text-[#64646E]">
-                {isIdOrMs ? "Harga Toko" : "In-Store Price"}
+                {p.storePrice}
               </p>
               <p className="font-sans text-xs font-bold tabular-nums text-[#18181B]">
                 Rp 24.900
@@ -104,14 +85,16 @@ export function MarginLabPreview({ expanded = false }: { expanded?: boolean }) {
             </div>
             <div>
               <p className="text-[10px] font-medium text-[#64646E]">
-                {isIdOrMs ? "Harga Online" : "Delivery Price"}
+                {p.onlinePrice}
               </p>
               <p className="font-sans text-xs font-bold tabular-nums text-[#18181B]">
                 Rp 32.400
               </p>
             </div>
             <div>
-              <p className="text-[10px] font-medium text-[#64646E]">Net Payout</p>
+              <p className="text-[10px] font-medium text-[#64646E]">
+                {p.netPayout}
+              </p>
               <p className="font-sans text-xs font-bold tabular-nums text-emerald-700">
                 Rp 61.760
               </p>

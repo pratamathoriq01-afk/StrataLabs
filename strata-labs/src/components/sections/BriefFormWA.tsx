@@ -24,9 +24,9 @@ interface CalculatorPrefillDetail {
 }
 
 export function BriefFormWA() {
-  const { locale, t, c } = useLanguage();
+  const { t, c, v8 } = useLanguage();
   const b = c.brief;
-  const isIdOrMs = locale === "id" || locale === "ms";
+  const bx = v8.briefExtra;
   const searchParams = useSearchParams();
   const initialFormatParam = searchParams.get("format");
 
@@ -74,30 +74,28 @@ export function BriefFormWA() {
       if (!detail) return;
 
       const formattedSavings = `Rp ${detail.netSavings.toLocaleString("id-ID")}`;
-      const summaryLine = isIdOrMs
-        ? `Simulasi kalkulator: ${detail.outlets} outlet, durasi ${detail.years} tahun (${detail.tierLabel}), estimasi hemat ${formattedSavings} (balik modal ~${detail.breakEvenMonths} bln).`
-        : `Calculator simulation: ${detail.outlets} outlet(s), ${detail.years} yr horizon (${detail.tierLabel}), est. savings ${formattedSavings} (break-even ~${detail.breakEvenMonths} mo).`;
+      const summaryLine = bx.buildSimSummary(
+        detail.outlets,
+        detail.years,
+        detail.tierLabel,
+        formattedSavings,
+        detail.breakEvenMonths
+      );
 
       setFormat(BRIEF_FORMAT_OPTIONS[1]);
       setBudget(
         detail.outlets >= 3 ? BUDGET_OPTIONS[2] : BUDGET_OPTIONS[1]
       );
       setAttachedSim(
-        isIdOrMs
-          ? `${detail.outlets} Outlet · ${detail.years} Thn · Hemat ${formattedSavings}`
-          : `${detail.outlets} Outlets · ${detail.years} Yrs · Save ${formattedSavings}`
+        bx.buildSimBadge(detail.outlets, detail.years, formattedSavings)
       );
-      setNotes((prev) =>
-        prev.trim().length > 0 && !prev.startsWith("Simulasi kalkulator:") && !prev.startsWith("Calculator simulation:")
-          ? `${summaryLine}\n\n${prev}`
-          : summaryLine
-      );
+      setNotes(summaryLine);
     };
 
     window.addEventListener("strata-prefill-calculator", onPrefill);
     return () =>
       window.removeEventListener("strata-prefill-calculator", onPrefill);
-  }, [isIdOrMs]);
+  }, [bx]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -264,9 +262,9 @@ export function BriefFormWA() {
                 onChange={(e) => setBudget(e.target.value)}
                 className="w-full rounded-xl border border-[#E2E4EC] bg-[#FAFAFC] px-3 py-2.5 text-xs text-[#18181B] outline-none transition-all focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/15 sm:px-3.5 sm:text-sm"
               >
-                {BUDGET_OPTIONS.map((opt) => (
+                {BUDGET_OPTIONS.map((opt, idx) => (
                   <option key={opt} value={opt}>
-                    {opt}
+                    {bx.budgetOptions[idx] ?? opt}
                   </option>
                 ))}
               </select>
@@ -306,12 +304,12 @@ export function BriefFormWA() {
                 {copied ? (
                   <>
                     <Check className="h-4 w-4 text-emerald-600" />
-                    <span>{isIdOrMs ? "Tersalin" : "Copied"}</span>
+                    <span>{bx.copiedBtn}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="h-4 w-4" />
-                    <span>{isIdOrMs ? "Salin Brief" : "Copy Brief"}</span>
+                    <span>{bx.copyBtn}</span>
                   </>
                 )}
               </button>

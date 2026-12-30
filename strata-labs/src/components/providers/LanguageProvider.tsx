@@ -11,6 +11,8 @@ import {
   CONTENT_DICTIONARY,
   type FullContentCopy,
 } from "@/lib/i18n/content";
+import { V8_LOCALES } from "@/lib/i18n/v8-locales";
+import type { V8LocalePack } from "@/lib/i18n/v8-types";
 
 const STORAGE_KEY = "stratalabs_locale_v1";
 
@@ -19,6 +21,7 @@ interface LanguageContextValue {
   setLocale: (code: LocaleCode) => void;
   t: UiCopy;
   c: FullContentCopy;
+  v8: V8LocalePack;
   dir: "ltr" | "rtl";
 }
 
@@ -27,6 +30,7 @@ const LanguageContext = createContext<LanguageContextValue>({
   setLocale: () => {},
   t: DICTIONARY.id,
   c: CONTENT_DICTIONARY.id,
+  v8: V8_LOCALES.id,
   dir: "ltr",
 });
 
@@ -68,6 +72,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         setLocale,
         t: DICTIONARY[locale],
         c: CONTENT_DICTIONARY[locale],
+        v8: V8_LOCALES[locale],
         dir: meta.dir,
       }}
     >

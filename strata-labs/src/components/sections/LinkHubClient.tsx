@@ -66,7 +66,7 @@ function projectSurfaceStyle(slug: ProjectSlug) {
 }
 
 export function LinkHubClient({ waUrl }: { waUrl: string }) {
-  const { t, c } = useLanguage();
+  const { t, c, v8 } = useLanguage();
   const hub = c.hub;
 
   const openAiAssistant = () => {
@@ -103,7 +103,7 @@ export function LinkHubClient({ waUrl }: { waUrl: string }) {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              <span className="sm:hidden">Q1 2027 · Open</span>
+              <span className="sm:hidden">{v8.mobileSlotBadge}</span>
               <span className="hidden sm:inline">{t.bio.availability}</span>
             </div>
             <LanguageSwitcher />

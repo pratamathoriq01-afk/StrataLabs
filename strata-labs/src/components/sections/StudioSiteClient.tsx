@@ -35,8 +35,7 @@ const INDUSTRY_FORMAT_MAP: Record<IndustryFilter, string[]> = {
 };
 
 export function StudioSiteClient() {
-  const { locale, t, c } = useLanguage();
-  const isIdOrMs = locale === "id" || locale === "ms";
+  const { t, c, v8 } = useLanguage();
   const [mobileOwnershipTab, setMobileOwnershipTab] = useState<
     "strata" | "saas"
   >("strata");
@@ -66,38 +65,14 @@ export function StudioSiteClient() {
     }
   };
 
-  const heroProofs = [
-    {
-      value: "4 Sistem",
-      label: isIdOrMs ? "Live & siap diuji" : "Live sandbox demos",
-    },
-    {
-      value: "0%",
-      label: isIdOrMs ? "Biaya sewa bulanan" : "Monthly software rent",
-    },
-    {
-      value: "841+ IDX",
-      label: isIdOrMs ? "Skala data analitik" : "Live analytics scale",
-    },
-    {
-      value: "100%",
-      label: isIdOrMs ? "Kode & DB milik klien" : "Private client IP",
-    },
-  ];
+  const heroProofs = v8.heroProofs;
 
-  const industryPills: Array<{ id: IndustryFilter; label: string }> = isIdOrMs
-    ? [
-        { id: "all", label: "Semua Bisnis" },
-        { id: "fnb", label: "Kafe & F&B" },
-        { id: "retail", label: "Retail & Grosir" },
-        { id: "b2b", label: "Analitik & B2B" },
-      ]
-    : [
-        { id: "all", label: "All Industries" },
-        { id: "fnb", label: "Cafe & F&B" },
-        { id: "retail", label: "Retail & Store" },
-        { id: "b2b", label: "Analytics & B2B" },
-      ];
+  const industryPills: Array<{ id: IndustryFilter; label: string }> = [
+    { id: "all", label: v8.industry.all },
+    { id: "fnb", label: v8.industry.fnb },
+    { id: "retail", label: v8.industry.retail },
+    { id: "b2b", label: v8.industry.b2b },
+  ];
 
   const saasCard = (
     <div className="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-[#E6E7EE] bg-white p-5 sm:p-6">
@@ -515,7 +490,7 @@ export function StudioSiteClient() {
                           </span>
                           {isMatched ? (
                             <span className="rounded-lg bg-indigo-600 px-2 py-0.5 text-[10px] font-semibold text-white">
-                              {isIdOrMs ? "Paling Cocok" : "Best Fit"}
+                              {v8.industry.bestFit}
                             </span>
                           ) : (
                             <span className="rounded-lg bg-[#F4F5FA] px-2.5 py-0.5 text-[11px] font-medium text-[#52525C]">

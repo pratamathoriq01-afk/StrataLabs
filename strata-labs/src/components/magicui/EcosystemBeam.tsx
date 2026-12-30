@@ -21,20 +21,14 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
 
 const AUTO_CYCLE_MS = 4500;
+const LAYER_ICONS = [UtensilsCrossed, Calculator, ReceiptText, Sparkles] as const;
+const LAYER_IDS = ["order", "costing", "core", "insights"] as const;
 
-/**
- * Mekari-Inspired Split Interactive Platform Architecture (v8.1):
- * - Auto-cycles smoothly every 4.5s (with hover-pause + explicit Play/Pause button)
- * - Free open/close accordion on the left (openLayer: number | null)
- * - Labeled, icon-rich 3D Isometric Platform Stack + Live Data-Flow Callout Card on the right
- */
 export function EcosystemBeam() {
-  const { locale, t, c } = useLanguage();
-  const isIdOrMs = locale === "id" || locale === "ms";
+  const { t, c, v8 } = useLanguage();
+  const arch = v8.architecture;
 
-  // Visual 3D highlight index (always 0..3 so the 3D diagram stays alive)
   const [visualLayer, setVisualLayer] = useState<number>(0);
-  // Left accordion open index (number | null so user can freely open OR close any item!)
   const [openLayer, setOpenLayer] = useState<number | null>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [isHovered, setIsHovered] = useState<boolean>(false);
@@ -53,118 +47,14 @@ export function EcosystemBeam() {
     return () => clearInterval(timer);
   }, [autoRunning]);
 
-  const layers = [
-    {
-      id: "order",
-      icon: UtensilsCrossed,
-      eyebrow: c.beam.input1Eyebrow,
-      title: c.beam.input1Title,
-      flowNote: isIdOrMs
-        ? "Aliran Data: Pesanan QRIS pelanggan langsung mengalir masuk ke antrean dapur & ServeCore POS."
-        : "Data Flow: Customer QRIS orders stream directly into the kitchen queue & ServeCore POS.",
-      desc: isIdOrMs
-        ? "Pelanggan memesan mandiri via QRIS dinamis dengan bantuan Asisten Menu AI, langsung masuk ke antrean kasir tanpa catat manual."
-        : "Customers self-order via dynamic QRIS guided by the AI Menu Assistant, streaming directly into the kitchen & cashier queue.",
-      bullets: isIdOrMs
-        ? [
-            "Mode Dine-In, Takeaway & Delivery dalam satu katalog cepat",
-            "Upselling otomatis oleh Asisten Menu AI 24/7",
-            "Sinkronisasi instan ke layar ServeCore POS",
-          ]
-        : [
-            "Dine-In, Takeaway & Delivery in one responsive catalog",
-            "Automated 24/7 upselling via AI Menu Assistant",
-            "Instant real-time sync into ServeCore POS",
-          ],
-    },
-    {
-      id: "costing",
-      icon: Calculator,
-      eyebrow: c.beam.input2Eyebrow,
-      title: c.beam.input2Title,
-      flowNote: isIdOrMs
-        ? "Aliran Data: Tiap menu yang terjual otomatis dicocokkan dengan HPP 3 pilar SAK EMKM (Rp 10.450/porsi)."
-        : "Data Flow: Every sold item automatically matches against 3-pillar SAK EMKM costing (Rp 10,450/serving).",
-      desc: isIdOrMs
-        ? "Setiap porsi yang terjual dihitung berdasarkan HPP 3 pilar SAK EMKM (bahan baku, BOP variabel, & kemasan) agar margin tidak pernah bocor."
-        : "Every dish sold is tracked against 3-pillar SAK EMKM costing (ingredients, variable overhead, & packaging) so margins stay protected.",
-      bullets: isIdOrMs
-        ? [
-            "Pemisahan otomatis bahan utama, gas/listrik, dan kemasan",
-            "Simulasi komisi & promo aplikasi pesan-antar sebelum aktif",
-            "Deteksi instan menu dengan margin tipis atau rugi",
-          ]
-        : [
-            "Automatic breakdown of ingredients, utilities, and packaging",
-            "Delivery promo & commission payout simulator before launch",
-            "Instant alerts for low-margin or loss-making items",
-          ],
-    },
-    {
-      id: "core",
-      icon: ReceiptText,
-      eyebrow: c.beam.coreEyebrow,
-      title: "ServeCore POS Hub",
-      flowNote: isIdOrMs
-        ? "Aliran Data: Seluruh transaksi tunai, QRIS, & cetak struk 58mm tersimpan aman di database privat Anda."
-        : "Data Flow: Cash, QRIS checkout, and 58mm receipts record straight into your private client database.",
-      desc: isIdOrMs
-        ? "Pusat operasional harian kasir & dapur berbasis database privat milik Anda sendiri dengan 0% biaya sewa per outlet."
-        : "Your daily cashier and kitchen operational hub running on your own private cloud database with 0% monthly software rent.",
-      bullets: isIdOrMs
-        ? [
-            "Cetak struk thermal 58mm & shortcut keyboard cepat",
-            "Pemisahan peran akses Owner, Admin, dan Kasir/Dapur",
-            "100% database privat & kode sumber milik perusahaan Anda",
-          ]
-        : [
-            "58mm thermal receipt support & fast keyboard shortcuts",
-            "Role-based access for Owner, Admin, and Cashier/Kitchen",
-            "100% private database & source code owned by your company",
-          ],
-    },
-    {
-      id: "insights",
-      icon: Sparkles,
-      eyebrow: isIdOrMs ? "Output · Keputusan" : "Output · Insights",
-      title: isIdOrMs
-        ? "Laba Rugi, PB1 & AI Copilot"
-        : "Profit Reports, PB1 & AI Copilot",
-      flowNote: isIdOrMs
-        ? "Aliran Data: Omzet netto, HPP, pajak PB1 10%, & saran bundling AI tersusun otomatis tiap hari."
-        : "Data Flow: Net revenue, COGS, 10% PB1 tax, and AI bundling tips compile automatically every day.",
-      desc: isIdOrMs
-        ? "Seluruh transaksi otomatis dirangkum menjadi laporan laba rugi harian, alokasi pajak PB1 10%, serta rekomendasi bisnis dari AI Copilot."
-        : "Every transaction rolls up into automated daily profit & loss reports, 10% PB1 tax splits, and executive AI Copilot insights.",
-      bullets: isIdOrMs
-        ? [
-            "Omzet netto, total HPP, dan laba bersih terhitung otomatis",
-            "Alokasi pajak restoran PB1 (10%) rapi dan siap audit",
-            "AI Executive Summary memberi saran bundling & stok harian",
-          ]
-        : [
-            "Net revenue, total COGS, and net profit calculated automatically",
-            "Clean 10% restaurant PB1 tax tracking ready for reporting",
-            "AI Executive Summary recommends daily bundles & stock actions",
-          ],
-    },
-  ];
+  const stackLabels: PlatformLayerLabel[] = arch.layers.map((layer) => ({
+    tag: layer.stackTag,
+    title: layer.stackTitle,
+    metric: "",
+  }));
 
-  const stackLabels: PlatformLayerLabel[] = isIdOrMs
-    ? [
-        { tag: "01 · INPUT ORDER", title: "Menu Digital AI & QRIS", metric: "8 Item" },
-        { tag: "02 · HITUNG MODAL", title: "MarginLab 3 Pilar HPP", metric: "SAK EMKM" },
-        { tag: "03 · CORE ENGINE", title: "ServeCore POS Hub", metric: "Realtime" },
-        { tag: "04 · OUTPUT OWNER", title: "Laba Rugi & AI Copilot", metric: "PB1 10%" },
-      ]
-    : [
-        { tag: "01 · ORDER INPUT", title: "AI Digital Menu & QRIS", metric: "8 Items" },
-        { tag: "02 · COST ENGINE", title: "MarginLab 3-Pillar COGS", metric: "SAK EMKM" },
-        { tag: "03 · CORE ENGINE", title: "ServeCore POS Hub", metric: "Realtime" },
-        { tag: "04 · OWNER OUTPUT", title: "Profit & AI Copilot", metric: "PB1 10%" },
-      ];
-
-  const current = layers[visualLayer] ?? layers[0];
+  const current = arch.layers[visualLayer] ?? arch.layers[0];
+  const currentId = LAYER_IDS[visualLayer] ?? "order";
 
   const handleAccordionClick = (idx: number) => {
     setVisualLayer(idx);
@@ -201,7 +91,7 @@ export function EcosystemBeam() {
           <button
             type="button"
             onClick={() => setIsPaused((p) => !p)}
-            aria-label={isPaused ? "Putar simulasi otomatis" : "Jeda simulasi otomatis"}
+            aria-label={isPaused ? arch.autoCycling : arch.paused}
             className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#F4F3FF] text-indigo-700 transition-colors hover:bg-indigo-600 hover:text-white cursor-pointer"
           >
             {isPaused ? (
@@ -212,31 +102,25 @@ export function EcosystemBeam() {
           </button>
           <span className="text-[11px] font-semibold text-[#3F3F46]">
             {isPaused
-              ? isIdOrMs
-                ? "Auto-cycle dijeda"
-                : "Auto-cycle paused"
+              ? arch.paused
               : isHovered
-                ? isIdOrMs
-                  ? "Dijeda saat diarahkan"
-                  : "Paused on hover"
-                : isIdOrMs
-                  ? "Bergerak otomatis"
-                  : "Auto-cycling"}
+                ? arch.pausedHover
+                : arch.autoCycling}
           </span>
         </div>
       </div>
 
-      {/* Split 2-Column Layout (Mekari Platform & AI Pattern) */}
+      {/* Split 2-Column Layout */}
       <div className="mt-8 grid items-center gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-10">
         {/* Left: Free Open/Close Interactive 4-Layer Accordion */}
         <div className="min-w-0 divide-y divide-[#E2E4F2] border-y border-[#E2E4F2] lg:col-span-5">
-          {layers.map((layer, idx) => {
+          {arch.layers.map((layer, idx) => {
             const isOpen = openLayer === idx;
             const isHighlighted = visualLayer === idx;
-            const Icon = layer.icon;
+            const Icon = LAYER_ICONS[idx] ?? Sparkles;
 
             return (
-              <div key={layer.id} className="relative py-4">
+              <div key={LAYER_IDS[idx]} className="relative py-4">
                 <button
                   type="button"
                   aria-expanded={isOpen}
@@ -306,7 +190,6 @@ export function EcosystemBeam() {
                   )}
                 </AnimatePresence>
 
-                {/* Thin Auto-Cycle Progress Indicator */}
                 {isHighlighted && autoRunning && (
                   <motion.span
                     key={`arch-prog-${visualLayer}`}
@@ -325,7 +208,7 @@ export function EcosystemBeam() {
           })}
         </div>
 
-        {/* Right: Labeled 3D Isometric Platform Stack + Live Data-Flow Callout Card */}
+        {/* Right: Labeled 3D Isometric Platform Stack + Live Data-Flow Callout */}
         <div className="min-w-0 lg:col-span-7">
           <div className="relative overflow-hidden rounded-3xl border border-[#E2E4F5] bg-white p-5 shadow-[0_20px_54px_rgba(49,46,129,0.08)] sm:p-6">
             <div className="flex items-center justify-between gap-2 border-b border-[#F1F2F7] pb-3.5">
@@ -336,7 +219,7 @@ export function EcosystemBeam() {
                 </span>
               </div>
               <span className="shrink-0 rounded-lg bg-[#F4F3FF] px-2.5 py-0.5 font-sans text-[11px] font-semibold tabular-nums text-indigo-700">
-                {visualLayer + 1} / {layers.length}
+                {visualLayer + 1} / {arch.layers.length}
               </span>
             </div>
 
@@ -348,17 +231,16 @@ export function EcosystemBeam() {
               />
             </div>
 
-            {/* Live Data-Flow Callout Box Explaining What Active Layer Does */}
             <AnimatePresence mode="wait">
               <motion.div
-                key={current.id}
+                key={currentId}
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
                 className="mt-3 rounded-2xl border border-[#E8EAF6] bg-[#F7F8FC] px-4 py-3"
               >
-                <p className="text-xs leading-[1.6] font-medium text-[#3F3F46]">
+                <p className="text-xs font-medium leading-[1.6] text-[#3F3F46]">
                   {current.flowNote}
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#ECEEF6] pt-2.5">
