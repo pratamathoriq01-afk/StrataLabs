@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
   UtensilsCrossed,
   Calculator,
@@ -28,21 +28,21 @@ export function EcosystemBeam() {
   const { t, c, v8 } = useLanguage();
   const arch = v8.architecture;
 
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, { amount: 0.2 });
+
   const [visualLayer, setVisualLayer] = useState<number>(0);
   const [openLayer, setOpenLayer] = useState<number | null>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [isHovered, setIsHovered] = useState<boolean>(false);
 
-  const autoRunning = !isPaused && !isHovered;
+  const autoRunning = !isPaused && !isHovered && isInView;
 
+  // Auto-cycle ONLY the 3D diagram + fixed-height flow card while in view (ZERO accordion height shift!)
   useEffect(() => {
     if (!autoRunning) return;
     const timer = setInterval(() => {
-      setVisualLayer((prev) => {
-        const next = (prev + 1) % 4;
-        setOpenLayer((currOpen) => (currOpen === null ? null : next));
-        return next;
-      });
+      setVisualLayer((prev) => (prev + 1) % 4);
     }, AUTO_CYCLE_MS);
     return () => clearInterval(timer);
   }, [autoRunning]);
@@ -68,6 +68,7 @@ export function EcosystemBeam() {
 
   return (
     <div
+      ref={sectionRef}
       id="arsitektur"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -231,32 +232,33 @@ export function EcosystemBeam() {
               />
             </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentId}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.2 }}
-                className="mt-3 rounded-2xl border border-[#E8EAF6] bg-[#F7F8FC] px-4 py-3"
-              >
-                <p className="text-xs font-medium leading-[1.6] text-[#3F3F46]">
+            {/* Fixed-Height Live Data-Flow Box (Zero Height Jump Between Layers!) */}
+            <div className="mt-3 flex min-h-[126px] flex-col justify-between rounded-2xl border border-[#E8EAF6] bg-[#F7F8FC] px-4 py-3 sm:min-h-[104px]">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={currentId}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="text-xs font-medium leading-[1.6] text-[#3F3F46]"
+                >
                   {current.flowNote}
-                </p>
-                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#ECEEF6] pt-2.5">
-                  <span className="text-[11px] font-medium text-[#64646E]">
-                    {c.beam.coreSub}
-                  </span>
-                  <a
-                    href="#brief"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:underline"
-                  >
-                    {t.sections.oneTimeCta}
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                </motion.p>
+              </AnimatePresence>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#ECEEF6] pt-2.5">
+                <span className="text-[11px] font-medium text-[#64646E]">
+                  {c.beam.coreSub}
+                </span>
+                <a
+                  href="#brief"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:underline"
+                >
+                  {t.sections.oneTimeCta}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>

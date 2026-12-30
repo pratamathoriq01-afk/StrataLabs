@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { ArrowUpRight, ArrowRight, Play, Pause } from "lucide-react";
 import { PROJECTS, type ProjectSlug } from "@/data/projects";
 import { NumberTicker } from "@/components/magicui/NumberTicker";
@@ -51,11 +51,12 @@ export function HeroEngineShowcase() {
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
+  const isInView = useInView(containerRef, { amount: 0.25 });
   const activeProject = PROJECTS[activeIndex] ?? PROJECTS[0];
   const stat = TAB_STATS[activeProject.slug];
   const locStat = c.showcase.stats[activeProject.slug];
   const locProject = c.projects[activeProject.slug];
-  const autoRunning = !isPaused && !isHovered;
+  const autoRunning = !isPaused && !isHovered && isInView;
 
   useEffect(() => {
     if (!autoRunning) return;
@@ -179,20 +180,20 @@ export function HeroEngineShowcase() {
         </div>
       </div>
 
-      {/* Single Clean White Stage (Flattened from 4 nested boxes to 2 clean layers) */}
+      {/* Single Clean White Stage With Locked Min-Height (Zero Vertical Jump / CLS=0!) */}
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative z-10 mt-3.5 touch-pan-y overflow-hidden rounded-2xl border border-[#E8EAF2] bg-white p-5 shadow-[0_12px_34px_rgba(24,24,27,0.04)] sm:mt-4 sm:p-6 lg:p-7"
+        className="relative z-10 mt-3.5 flex min-h-[600px] touch-pan-y items-center overflow-hidden rounded-2xl border border-[#E8EAF2] bg-white p-5 shadow-[0_12px_34px_rgba(24,24,27,0.04)] sm:mt-4 sm:min-h-[540px] sm:p-6 lg:min-h-[390px] lg:p-7"
       >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeProject.slug}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="grid items-center gap-6 lg:grid-cols-12"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="grid w-full items-center gap-6 lg:grid-cols-12"
           >
             <div className="min-w-0 lg:col-span-5">
               <div className="flex flex-wrap items-center gap-2">
