@@ -36,10 +36,9 @@ export const SITE_CONFIG = {
     "Sistem bisnis, dashboard profit, dan AI custom dengan kepemilikan penuh tanpa biaya langganan.",
   AVAILABILITY_TEXT: "Slot Proyek Tersedia",
   /**
-   * Ganti dengan nomor WhatsApp bisnis Anda dalam format internasional tanpa '+' atau spasi.
-   * Contoh: "6281234567890"
+   * Nomor WhatsApp Business resmi Strata Labs (format internasional tanpa '+' atau spasi).
    */
-  WHATSAPP_NUMBER: "628XXXXXXXXXX",
+  WHATSAPP_NUMBER: "6285186179937",
   /**
    * Taruh foto editorial Anda di `public/images/founder.jpg`.
    * Jika file belum tersedia, komponen otomatis menampilkan monogram "SL" yang rapi.
