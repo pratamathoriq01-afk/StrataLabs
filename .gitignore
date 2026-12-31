@@ -9,6 +9,7 @@ repos/
 **/.next/
 **/.vercel/
 **/.env*
+**/.tokens/
 !strata-video-factory/.env.example
 strata-video-factory/output/
 strata-video-factory/public/temp/
