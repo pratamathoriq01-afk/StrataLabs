@@ -9,4 +9,8 @@ repos/
 **/.next/
 **/.vercel/
 **/.env*
+!strata-video-factory/.env.example
+strata-video-factory/output/
+strata-video-factory/public/temp/
+strata-video-factory/public/demos/
 .DS_Store

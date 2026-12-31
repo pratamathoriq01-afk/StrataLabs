@@ -9,6 +9,7 @@ import {
   MessageCircle,
   ArrowRight,
   RotateCcw,
+  FileText,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/config";
 import { cn } from "@/lib/utils";
@@ -202,6 +203,44 @@ export function StrataAiAgentWidget() {
     return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(body)}`;
   };
 
+  const handleCopyChatToBrief = () => {
+    const userQuestions = messages
+      .filter((m) => m.role === "user")
+      .map((m) => `- ${m.text}`)
+      .join("\n");
+    const lastRecommended = [...messages]
+      .reverse()
+      .find((m) => Boolean(m.recommendedFormat))?.recommendedFormat;
+
+    const notes = userQuestions
+      ? `Ringkasan pertanyaan dari Strata AI Consultant:\n${userQuestions}`
+      : "Saya ingin konsultasi sistem bisnis custom beli putus dari Strata Labs.";
+
+    const payload = {
+      notes,
+      recommendedFormat: lastRecommended,
+      badge: c.ai.chatAttachedBadge,
+    };
+
+    const briefEl = document.getElementById("brief");
+    if (briefEl) {
+      window.dispatchEvent(
+        new CustomEvent("strata-prefill-chat", { detail: payload })
+      );
+      setOpen(false);
+      briefEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    try {
+      sessionStorage.setItem("strata-chat-brief", JSON.stringify(payload));
+    } catch {
+      // ignore storage quota
+    }
+    setOpen(false);
+    window.location.href = "/site#brief";
+  };
+
   return (
     <>
       {/* Floating AI Consultant Launcher: Compact 52x52 circle on BOTH Desktop & Mobile (Zero Overlap!) */}
@@ -369,20 +408,34 @@ export function StrataAiAgentWidget() {
               )}
             </div>
 
-            {/* Smart WhatsApp Handoff Strip + Input */}
+            {/* Smart Chat-to-Brief & WhatsApp Handoff Strip + Input */}
             <div className="border-t border-[#EFEFF4] bg-white p-3">
-              <a
-                href={buildHandoffWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mb-2.5 flex w-full items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/75 px-3 py-2 text-[11px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100/80"
-              >
-                <span className="flex items-center gap-1.5">
-                  <MessageCircle className="h-3.5 w-3.5 text-emerald-700" />
-                  {c.ai.waHandoff}
-                </span>
-                <ArrowRight className="h-3.5 w-3.5 text-emerald-700" />
-              </a>
+              <div className="mb-2.5 flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleCopyChatToBrief}
+                  className="flex w-full items-center justify-between rounded-xl border border-indigo-200 bg-indigo-50/75 px-3 py-2 text-[11px] font-semibold text-indigo-900 transition-colors hover:bg-indigo-100/80 cursor-pointer"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <FileText className="h-3.5 w-3.5 text-indigo-700" />
+                    {c.ai.copyToBrief}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 text-indigo-700" />
+                </button>
+
+                <a
+                  href={buildHandoffWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/75 px-3 py-2 text-[11px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100/80"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <MessageCircle className="h-3.5 w-3.5 text-emerald-700" />
+                    {c.ai.waHandoff}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 text-emerald-700" />
+                </a>
+              </div>
 
               <form
                 onSubmit={(e) => {

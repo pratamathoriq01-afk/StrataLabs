@@ -23,6 +23,12 @@ interface CalculatorPrefillDetail {
   breakEvenMonths: number;
 }
 
+interface ChatPrefillDetail {
+  notes?: string;
+  recommendedFormat?: string;
+  badge?: string;
+}
+
 export function BriefFormWA() {
   const { t, c, v8 } = useLanguage();
   const b = c.brief;
@@ -96,6 +102,42 @@ export function BriefFormWA() {
     return () =>
       window.removeEventListener("strata-prefill-calculator", onPrefill);
   }, [bx]);
+
+  // Strata AI Closer v2.0: Listen for 1-Click Chat-to-Brief Auto-Fill (same page + cross-page sessionStorage)
+  useEffect(() => {
+    const applyChatPrefill = (detail: ChatPrefillDetail | null) => {
+      if (!detail) return;
+      if (detail.recommendedFormat) {
+        const matched = BRIEF_FORMAT_OPTIONS.find(
+          (opt) => opt.toLowerCase() === detail.recommendedFormat?.toLowerCase()
+        );
+        if (matched) setFormat(matched);
+      }
+      if (detail.notes) {
+        setNotes(detail.notes);
+      }
+      setAttachedSim(detail.badge || c.ai.chatAttachedBadge);
+    };
+
+    try {
+      const stored = sessionStorage.getItem("strata-chat-brief");
+      if (stored) {
+        sessionStorage.removeItem("strata-chat-brief");
+        applyChatPrefill(JSON.parse(stored) as ChatPrefillDetail);
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    const onChatPrefill = (event: Event) => {
+      const customEvent = event as CustomEvent<ChatPrefillDetail>;
+      applyChatPrefill(customEvent.detail);
+    };
+
+    window.addEventListener("strata-prefill-chat", onChatPrefill);
+    return () =>
+      window.removeEventListener("strata-prefill-chat", onChatPrefill);
+  }, [c.ai.chatAttachedBadge]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

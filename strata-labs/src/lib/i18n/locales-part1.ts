@@ -207,7 +207,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         title: "Automasi & AI Agent Bisnis",
         duration: "Custom Scope",
         description:
-          "Asisten menu AI, ringkasan eksekutif keuangan harian otomatis, dan integrasi alur kerja cerdas berbasis data resmi bisnis Anda.",
+          "AI Sales & CS Agent 24/7, Automated Content Factory (Reels/Carousel), asisten menu AI, dan ringkasan eksekutif harian berbasis data resmi bisnis Anda.",
       },
     ],
     process: {
@@ -349,6 +349,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         "Bisa ketemu langsung di Malang / Surabaya?",
       ],
       waHandoff: "Lanjut Diskusi Ini ke WhatsApp Thoriq",
+      copyToBrief: "Salin Obrolan ke Form Brief",
+      chatAttachedBadge: "Ringkasan obrolan AI terlampir",
       inputPlaceholder: "Tanya soal kasir POS, HPP, budget, atau SOP...",
     },
     enterpriseTrust: {
@@ -611,7 +613,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         title: "Business Automation & AI Agents",
         duration: "Custom Scope",
         description:
-          "AI menu assistants, automated executive finance summaries, and intelligent workflows grounded in your official business data.",
+          "24/7 AI Sales & CS Agents, Automated Content Factories (Reels & Carousels), AI menu assistants, and executive summaries grounded in official business data.",
       },
     ],
     process: {
@@ -752,6 +754,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         "Can we meet in Malang / Surabaya or online?",
       ],
       waHandoff: "Continue This Chat on WhatsApp with Thoriq",
+      copyToBrief: "Copy Chat to Brief Form",
+      chatAttachedBadge: "AI chat summary attached",
       inputPlaceholder: "Ask about POS, COGS, budget, or custom SOP...",
     },
     enterpriseTrust: {
@@ -1014,7 +1018,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         title: "Automasi & Ejen AI Perniagaan",
         duration: "Skop Khas",
         description:
-          "Pembantu menu AI, ringkasan kewangan harian automatik dan aliran kerja pintar berasaskan data rasmi perniagaan anda.",
+          "Ejen Jualan & Khidmat Pelanggan AI 24/7, Automated Content Factory (Reels/Carousel), pembantu menu AI, dan ringkasan kewangan harian berasaskan data rasmi anda.",
       },
     ],
     process: {
@@ -1155,6 +1159,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         "Boleh berjumpa di Malang / Surabaya atau dalam talian?",
       ],
       waHandoff: "Teruskan Perbualan Ini ke WhatsApp Thoriq",
+      copyToBrief: "Salin Perbualan ke Borang Brief",
+      chatAttachedBadge: "Ringkasan perbualan AI dilampirkan",
       inputPlaceholder: "Tanya tentang POS, kos, bajet atau SOP...",
     },
     enterpriseTrust: {
@@ -1417,7 +1423,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         title: "Automatización y Agentes IA",
         duration: "Alcance a Medida",
         description:
-          "Asistentes de menú IA, resúmenes ejecutivos diarios y flujos inteligentes conectados a tus datos oficiales.",
+          "Agentes IA de ventas y soporte 24/7, fábrica automática de contenido (Reels y Carruseles), asistentes de menú y resúmenes ejecutivos diarios.",
       },
     ],
     process: {
@@ -1558,6 +1564,8 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
         "¿Podemos reunirnos en línea o presencial?",
       ],
       waHandoff: "Continuar Esta Charla por WhatsApp con Thoriq",
+      copyToBrief: "Copiar Chat al Formulario Brief",
+      chatAttachedBadge: "Resumen del chat IA adjunto",
       inputPlaceholder: "Pregunta sobre POS, costos, presupuesto o SOP...",
     },
     enterpriseTrust: {

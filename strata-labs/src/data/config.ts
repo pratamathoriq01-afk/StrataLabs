@@ -112,8 +112,9 @@ export const SERVICE_FORMATS: ServiceFormat[] = [
     shortTitle: "Automasi & AI Agent",
     duration: "Custom Scope",
     description:
-      "Asisten menu AI, ringkasan eksekutif keuangan harian otomatis, dan integrasi alur kerja cerdas berbasis data resmi bisnis Anda.",
-    bestFor: "Owner yang ingin keputusan cepat berbasis data & layanan pelanggan 24/7.",
+      "AI Sales & CS Agent 24/7, Automated Content Factory (Reels/Carousel), asisten menu AI, dan ringkasan eksekutif harian berbasis data resmi bisnis Anda.",
+    bestFor:
+      "Owner yang ingin sistem pemasaran & layanan pelanggan berjalan otomatis 24/7 berbasis data.",
   },
 ];
 

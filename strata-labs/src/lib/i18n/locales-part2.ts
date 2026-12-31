@@ -203,7 +203,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         title: "业务自动化与定制 AI 智能体",
         duration: "按需定制",
         description:
-          "AI 点餐顾问、每日财务高管摘要与基于官方数据的智能工作流集成。",
+          "24/7 AI 销售与客服智能体、自动化内容工厂（短视频与图文）、AI 点餐顾问与基于官方数据的每日财务摘要。",
       },
     ],
     process: {
@@ -335,6 +335,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         "支持线下见面或线上会议吗？",
       ],
       waHandoff: "带着本次对话转至 WhatsApp 联系 Thoriq",
+      copyToBrief: "将对话一键填入需求表单",
+      chatAttachedBadge: "已附带 AI 对话摘要",
       inputPlaceholder: "询问 POS、成本核算、预算或定制 SOP...",
     },
     enterpriseTrust: {
@@ -591,7 +593,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         title: "業務自動化 & カスタムAIエージェント",
         duration: "要件別設計",
         description:
-          "AIメニュー案内、日次財務サマリー、自社データ連携ワークフローを実装します。",
+          "24時間対応AI営業・CSエージェント、自動コンテンツ工場（Reels/カルーセル）、AIメニュー案内、日次財務サマリーを実装します。",
       },
     ],
     process: {
@@ -732,6 +734,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         "オンライン・対面での打ち合わせは可能？",
       ],
       waHandoff: "この相談内容を引き継いでWhatsAppで連絡",
+      copyToBrief: "相談内容をフォームへ自動入力",
+      chatAttachedBadge: "AI相談サマリー添付済み",
       inputPlaceholder: "POS、原価計算、予算、SOPについて質問...",
     },
     enterpriseTrust: {
@@ -988,7 +992,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         title: "업무 자동화 & 맞춤 AI 에이전트",
         duration: "맞춤 범위",
         description:
-          "AI 메뉴 추천, 일일 경영 요약, 공식 데이터 기반 지능형 워크플로우를 구축합니다.",
+          "24/7 AI 세일즈·상담 에이전트, 자동화 콘텐츠 팩토리(릴스/카드뉴스), AI 메뉴 추천 및 일일 경영 요약을 구축합니다.",
       },
     ],
     process: {
@@ -1129,6 +1133,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         "온라인 또는 오프라인 미팅이 가능한가요?",
       ],
       waHandoff: "이 상담 내용으로 WhatsApp에서 Thoriq와 이어가기",
+      copyToBrief: "상담 내용을 의뢰서 폼에 자동 입력",
+      chatAttachedBadge: "AI 상담 요약 첨부됨",
       inputPlaceholder: "POS, 원가 계산, 예산, SOP에 대해 질문하세요...",
     },
     enterpriseTrust: {
@@ -1390,7 +1396,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         title: "الأتمتة ووكلاء الذكاء الاصطناعي",
         duration: "نطاق مخصص",
         description:
-          "مساعد قائمة ذكي وملخصات مالية يومية وتدفقات عمل ذكية مرتبطة ببيانات شركتك الرسمية.",
+          "وكلاء مبيعات وخدمة عملاء بالذكاء الاصطناعي 24/7، مصنع محتوى تلقائي (ريلز وكاروسيل)، ومساعد قائمة وملخصات مالية يومية.",
       },
     ],
     process: {
@@ -1531,6 +1537,8 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
         "هل يمكن عقد اجتماع أونلاين أو حضوري؟",
       ],
       waHandoff: "أكمل هذه المحادثة عبر واتساب مع طارق",
+      copyToBrief: "نسخ المحادثة إلى نموذج المشروع",
+      chatAttachedBadge: "تم إرفاق ملخص محادثة AI",
       inputPlaceholder: "اسأل عن الكاشير، التكاليف، الميزانية أو SOP...",
     },
     enterpriseTrust: {

@@ -150,6 +150,8 @@ export interface FullContentCopy {
     quickHeading: string;
     quickQuestions: string[];
     waHandoff: string;
+    copyToBrief: string;
+    chatAttachedBadge: string;
     inputPlaceholder: string;
   };
   enterpriseTrust: {
