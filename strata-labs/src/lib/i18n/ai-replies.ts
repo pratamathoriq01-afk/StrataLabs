@@ -218,7 +218,7 @@ const REPLIES: Record<LocaleCode, Record<ReplyTopic, GroundedAiReply>> = {
       demoLink: { label: "Diskusi Langsung dengan Thoriq", href: "/site#brief" },
     },
     process: {
-      text: "Alur kerja & estimasi di **Strata Labs** sangat transparan dalam 4 tahap:\n• **1. Bedah Alur 15 Menit (Gratis):** cerita kendala SOP via WA atau tatap muka area Malang.\n• **2. Blueprint & Estimasi Pasti (1–2 Hari):** Anda terima rincian fitur, jadwal, dan harga beli putus tanpa biaya tersembunyi.\n• **3. Build & Uji Coba Live (5–14 Hari):** sistem dibangun modular dengan link staging di HP & desktop.\n• **4. Serah Terima Aset:** deploy ke database privat Anda + serah terima 100% kode & panduan tim.",
+      text: "Alur kerja & estimasi di **Strata Labs** sangat transparan dalam 4 tahap:\n• **1. Diskusi & Bedah Alur (Gratis):** cerita kendala SOP dengan santai via WA atau tatap muka area Malang tanpa dibatasi waktu.\n• **2. Blueprint & Estimasi Pasti (1–2 Hari):** Anda terima rincian fitur, jadwal, dan harga beli putus tanpa biaya tersembunyi.\n• **3. Build & Uji Coba Live (5–14 Hari):** sistem dibangun modular dengan link staging di HP & desktop.\n• **4. Serah Terima Aset:** deploy ke database privat Anda + serah terima 100% kode & panduan tim.",
       recommendedFormat: "Belum Yakin / Konsultasi Dulu",
       demoLink: { label: "Isi Form Brief Proyek", href: "/site#brief" },
     },
@@ -267,7 +267,7 @@ const REPLIES: Record<LocaleCode, Record<ReplyTopic, GroundedAiReply>> = {
       demoLink: { label: "Discuss Directly with Thoriq", href: "/site#brief" },
     },
     process: {
-      text: "Our estimation and build process runs in 4 clear steps:\n• **1. Free 15-Min Audit:** share your workflow bottlenecks via WhatsApp or meeting.\n• **2. Transparent Blueprint & Quote (1–2 Days):** fixed one-time scope, timeline, and asset ownership terms.\n• **3. Modular Build & Live Staging (5–14 Days):** test directly on mobile and desktop.\n• **4. Private Handover:** deployed to your private cloud DB with 100% source code & team onboarding.",
+      text: "Our estimation and build process runs in 4 clear steps:\n• **1. Free Open Discussion:** share your workflow bottlenecks comfortably via WhatsApp or meeting.\n• **2. Transparent Blueprint & Quote (1–2 Days):** fixed one-time scope, timeline, and asset ownership terms.\n• **3. Modular Build & Live Staging (5–14 Days):** test directly on mobile and desktop.\n• **4. Private Handover:** deployed to your private cloud DB with 100% source code & team onboarding.",
       recommendedFormat: "Belum Yakin / Konsultasi Dulu",
       demoLink: { label: "Fill Project Brief", href: "/site#brief" },
     },
@@ -316,7 +316,7 @@ const REPLIES: Record<LocaleCode, Record<ReplyTopic, GroundedAiReply>> = {
       demoLink: { label: "Bincang Terus dengan Thoriq", href: "/site#brief" },
     },
     process: {
-      text: "Proses anggaran dan pembangunan berjalan dalam 4 tahap jelas:\n• **1. Audit Percuma 15 Minit:** kongsikan cabaran SOP perniagaan anda.\n• **2. Pelan & Anggaran Tetap (1–2 Hari):** skop dan kos beli putus yang telus.\n• **3. Pembangunan & Ujian Langsung (5–14 Hari):** uji terus di telefon & desktop.\n• **4. Serahan Aset:** deploy ke pangkalan data peribadi anda dengan 100% kod sumber.",
+      text: "Proses anggaran dan pembangunan berjalan dalam 4 tahap jelas:\n• **1. Perbincangan & Audit Percuma:** kongsikan cabaran SOP perniagaan anda dengan santai tanpa had masa.\n• **2. Pelan & Anggaran Tetap (1–2 Hari):** skop dan kos beli putus yang telus.\n• **3. Pembangunan & Ujian Langsung (5–14 Hari):** uji terus di telefon & desktop.\n• **4. Serahan Aset:** deploy ke pangkalan data peribadi anda dengan 100% kod sumber.",
       recommendedFormat: "Belum Yakin / Konsultasi Dulu",
       demoLink: { label: "Isi Borang Ringkas Projek", href: "/site#brief" },
     },
@@ -364,7 +364,7 @@ const REPLIES: Record<LocaleCode, Record<ReplyTopic, GroundedAiReply>> = {
       demoLink: { label: "Hablar con Thoriq", href: "/site#brief" },
     },
     process: {
-      text: "Nuestro proceso de estimación y entrega consta de 4 pasos claros:\n• **1. Auditoría Gratuita (15 min):** revisamos tus cuellos de botella operativos.\n• **2. Plano y Presupuesto Fijo (1–2 días):** alcance claro de pago único.\n• **3. Desarrollo Modular y Staging (5–14 días):** pruebas reales en móvil y escritorio.\n• **4. Entrega Total:** despliegue en tu base de datos privada con 100% del código.",
+      text: "Nuestro proceso de estimación y entrega consta de 4 pasos claros:\n• **1. Conversación y Diagnóstico Gratis:** revisamos con calma tus cuellos de botella operativos.\n• **2. Plano y Presupuesto Fijo (1–2 días):** alcance claro de pago único.\n• **3. Desarrollo Modular y Staging (5–14 días):** pruebas reales en móvil y escritorio.\n• **4. Entrega Total:** despliegue en tu base de datos privada con 100% del código.",
       recommendedFormat: "Belum Yakin / Konsultasi Dulu",
       demoLink: { label: "Completar Brief", href: "/site#brief" },
     },
@@ -412,7 +412,7 @@ const REPLIES: Record<LocaleCode, Record<ReplyTopic, GroundedAiReply>> = {
       demoLink: { label: "直接与 Thoriq 沟通", href: "/site#brief" },
     },
     process: {
-      text: "我们的评估与交付流程分为 4 个透明阶段：\n• **1. 免费 15 分钟流程诊断：** 梳理门店与财务痛点。\n• **2. 蓝图与固定报价（1–2 天）：** 明确一次性买断范围与工期。\n• **3. 模块化开发与在线测试（5–14 天）：** 手机与电脑同步体验。\n• **4. 私有化交付：** 部署至贵司私有云数据库，移交 100% 源码并培训团队。",
+      text: "我们的评估与交付流程分为 4 个透明阶段：\n• **1. 免费深度流程沟通：** 不限时梳理门店与财务痛点。\n• **2. 蓝图与固定报价（1–2 天）：** 明确一次性买断范围与工期。\n• **3. 模块化开发与在线测试（5–14 天）：** 手机与电脑同步体验。\n• **4. 私有化交付：** 部署至贵司私有云数据库，移交 100% 源码并培训团队。",
       recommendedFormat: "Belum Yakin / Konsultasi Dulu",
       demoLink: { label: "填写项目需求单", href: "/site#brief" },
     },
@@ -460,7 +460,7 @@ const REPLIES: Record<LocaleCode, Record<ReplyTopic, GroundedAiReply>> = {
       demoLink: { label: "Thoriqに直接相談する", href: "/site#brief" },
     },
     process: {
-      text: "お見積りから納品まで4ステップで進めます：\n• **1. 15分無料ヒアリング：** 業務課題やSOPを確認。\n• **2. 設計図と固定見積（1〜2日）：** 買い切り価格とスケジュールを明示。\n• **3. モジュール開発＆テスト（5〜14日）：** スマホ・PCで確認可能。\n• **4. 資産引き渡し：** 専有クラウドDBへ公開し、100%ソースコードと運用ガイドを納品。",
+      text: "お見積りから納品まで4ステップで進めます：\n• **1. 無料ヒアリング相談：** 時間制限なく業務課題やSOPをじっくり確認。\n• **2. 設計図と固定見積（1〜2日）：** 買い切り価格とスケジュールを明示。\n• **3. モジュール開発＆テスト（5〜14日）：** スマホ・PCで確認可能。\n• **4. 資産引き渡し：** 専有クラウドDBへ公開し、100%ソースコードと運用ガイドを納品。",
       recommendedFormat: "Belum Yakin / Konsultasi Dulu",
       demoLink: { label: "相談フォームへ進む", href: "/site#brief" },
     },
@@ -508,7 +508,7 @@ const REPLIES: Record<LocaleCode, Record<ReplyTopic, GroundedAiReply>> = {
       demoLink: { label: "Thoriq와 직접 상담하기", href: "/site#brief" },
     },
     process: {
-      text: "견적 및 구축은 투명한 4단계로 진행됩니다:\n• **1. 15분 무료 워크플로우 진단:** 현장 병목과 SOP 확인.\n• **2. 설계도 및 확정 견적 (1–2일):** 숨은 비용 없는 1회 구매 조건.\n• **3. 모듈형 개발 및 스테이징 (5–14일):** 모바일·데스크톱 실시간 검증.\n• **4. 자산 인도:** 전용 DB 배포 및 100% 소스코드·팀 온보딩 제공.",
+      text: "견적 및 구축은 투명한 4단계로 진행됩니다:\n• **1. 무료 워크플로우 상담:** 시간 제한 없이 현장 병목과 SOP 확인.\n• **2. 설계도 및 확정 견적 (1–2일):** 숨은 비용 없는 1회 구매 조건.\n• **3. 모듈형 개발 및 스테이징 (5–14일):** 모바일·데스크톱 실시간 검증.\n• **4. 자산 인도:** 전용 DB 배포 및 100% 소스코드·팀 온보딩 제공.",
       recommendedFormat: "Belum Yakin / Konsultasi Dulu",
       demoLink: { label: "프로젝트 브리프 작성", href: "/site#brief" },
     },
@@ -556,7 +556,7 @@ const REPLIES: Record<LocaleCode, Record<ReplyTopic, GroundedAiReply>> = {
       demoLink: { label: "تواصل مباشرة مع Thoriq", href: "/site#brief" },
     },
     process: {
-      text: "تتم عملية التقدير والبناء في 4 خطوات واضحة:\n• **1. مراجعة مجانية (15 دقيقة):** مناقشة تحديات التشغيل.\n• **2. مخطط وسعر ثابت (1–2 يوم):** عرض تملك نهائي دون رسوم مخفية.\n• **3. تطوير وتجربة حية (5–14 يوماً):** اختبار مباشر على الجوال والحاسوب.\n• **4. تسليم الأصول:** النشر على قاعدة بياناتك الخاصة مع 100% من الكود المصدري.",
+      text: "تتم عملية التقدير والبناء في 4 خطوات واضحة:\n• **1. جلسة نقاش وتشخيص مجانية:** مناقشة تحديات التشغيل بكل أريحية دون قيود وقت.\n• **2. مخطط وسعر ثابت (1–2 يوم):** عرض تملك نهائي دون رسوم مخفية.\n• **3. تطوير وتجربة حية (5–14 يوماً):** اختبار مباشر على الجوال والحاسوب.\n• **4. تسليم الأصول:** النشر على قاعدة بياناتك الخاصة مع 100% من الكود المصدري.",
       recommendedFormat: "Belum Yakin / Konsultasi Dulu",
       demoLink: { label: "املأ ملخص المشروع", href: "/site#brief" },
     },

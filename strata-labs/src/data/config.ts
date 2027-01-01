@@ -135,7 +135,7 @@ export const BUDGET_OPTIONS = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "01",
-    title: "Kirim Brief & Diskusi 15 Menit",
+    title: "Kirim Brief & Diskusi Gratis",
     description:
       "Ceritakan kendala operasional, kebocoran margin, atau alur kerja yang ingin dirapikan via WhatsApp atau pertemuan singkat (online / tatap muka area Malang).",
   },

@@ -135,7 +135,7 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       impactMetrics: [
         { value: "1–4 周", label: "从蓝图到正式上线的模块化开发周期" },
         { value: "100% 定制", label: "完全贴合贵司 SOP、角色权限与真实业务流" },
-        { value: "15 分钟", label: "支付定金前免费流程诊断与在线模拟评估" },
+        { value: "免费沟通", label: "支付定金前免费不限时流程沟通与在线模拟评估" },
       ],
       specs: [
         {
@@ -326,7 +326,7 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       impactMetrics: [
         { value: "1〜4 週間", label: "設計図から本番稼働までのモジュラー開発目安" },
         { value: "100% 独自対応", label: "御社SOP・権限設計・現場フローに完全適合" },
-        { value: "15 分無料", label: "着手金前の無料業務診断＆ライブ試算セッション" },
+        { value: "無料相談", label: "着手金前の時間制限なし業務相談＆ライブ試算セッション" },
       ],
       specs: [
         {
@@ -517,7 +517,7 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       impactMetrics: [
         { value: "1–4주", label: "설계도부터 실전 배포까지의 모듈형 구축 기간" },
         { value: "100% 맞춤", label: "귀사 SOP, 직원 권한, 현장 워크플로우에 완벽 맞춤" },
-        { value: "15분 무료", label: "착수금 전 무료 워크플로우 진단 및 시뮬레이션" },
+        { value: "무료 상담", label: "착수금 전 시간 제한 없는 워크플로우 상담 및 시뮬레이션" },
       ],
       specs: [
         {
@@ -708,7 +708,7 @@ export const V8_PART_2: Record<"zh" | "ja" | "ko" | "ar", V8LocalePack> = {
       impactMetrics: [
         { value: "1–4 أسابيع", label: "مدة البناء المعياري من المخطط حتى التشغيل الفعلي" },
         { value: "تخصيص 100%", label: "مصمم وفق إجراءاتك وصلاحيات فريقك وسير عملك" },
-        { value: "15 دقيقة", label: "جلسة مراجعة ومحاكاة مجانية قبل أي دفعة مقدمة" },
+        { value: "مجانية", label: "جلسة نقاش ومحاكاة مفتوحة ومجانية قبل أي دفعة مقدمة" },
       ],
       specs: [
         {

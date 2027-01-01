@@ -31,9 +31,9 @@ export function buildBriefWhatsAppUrl(payload: BriefPayload) {
     `• *Format Sistem:* ${payload.format}`,
     `• *Estimasi Budget:* ${payload.budget}`,
     `• *Kebutuhan / Masalah Utama:*`,
-    payload.notes.trim() || "(Ingin diskusi 15 menit terlebih dahulu)",
+    payload.notes.trim() || "(Ingin diskusi santai terlebih dahulu)",
     "",
-    "Kapan kita bisa menjadwalkan diskusi singkat 15 menit?",
+    "Kapan kita bisa menjadwalkan sesi diskusi terkait kebutuhan bisnis ini?",
   ].join("\n");
 
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;

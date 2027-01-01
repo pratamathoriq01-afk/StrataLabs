@@ -142,8 +142,8 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
           label: "Menyesuaikan SOP, peran staf, & alur kerja nyata tim Anda",
         },
         {
-          value: "15 Menit",
-          label: "Sesi bedah alur & simulasi gratis sebelum komitmen DP",
+          value: "Gratis",
+          label: "Sesi diskusi bedah alur & simulasi santai sebelum komitmen DP",
         },
       ],
       specs: [
@@ -342,8 +342,8 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
           label: "Engineered around your exact SOP, staff roles, & workflows",
         },
         {
-          value: "15 Mins",
-          label: "Free workflow audit & live simulation before any upfront DP",
+          value: "Free",
+          label: "Open workflow discussion & live simulation before any upfront DP",
         },
       ],
       specs: [
@@ -542,8 +542,8 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
           label: "Direka mengikut SOP, peranan staf, & aliran kerja pasukan anda",
         },
         {
-          value: "15 Minit",
-          label: "Sesi semakan aliran & simulasi percuma sebelum sebarang deposit",
+          value: "Percuma",
+          label: "Sesi perbincangan aliran & simulasi santai sebelum sebarang deposit",
         },
       ],
       specs: [
@@ -742,8 +742,8 @@ export const V8_PART_1: Record<"id" | "en" | "ms" | "es", V8LocalePack> = {
           label: "Adaptado exactamente a tu SOP, roles y flujo operativo real",
         },
         {
-          value: "15 Min",
-          label: "Sesión gratuita de auditoría y simulación antes de anticipo",
+          value: "Gratis",
+          label: "Sesión abierta de conversación y simulación antes de anticipo",
         },
       ],
       specs: [

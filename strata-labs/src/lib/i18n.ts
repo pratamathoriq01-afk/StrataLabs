@@ -149,7 +149,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       briefBadge: "Diskusi proyek · Respon cepat",
       briefTitle: "Siap membangun sistem untuk bisnis Anda?",
       briefSub:
-        "Isi brief singkat berikut agar pesan Anda otomatis tersusun rapi ke WhatsApp Thoriq untuk sesi bedah alur gratis selama 15 menit.",
+        "Isi brief singkat berikut agar pesan Anda otomatis tersusun rapi ke WhatsApp Thoriq untuk sesi diskusi & bedah alur gratis tanpa batas waktu.",
       briefSubmit: "Kirim brief via WhatsApp",
       backToBio: "Kembali ke Link Bio",
       aiLauncher: "Tanya AI Strata Labs",
@@ -220,7 +220,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       briefBadge: "Project brief · Fast response",
       briefTitle: "Ready to build your own business system?",
       briefSub:
-        "Fill out this short brief to format your summary for WhatsApp and book a free 15-minute workflow audit with zero obligation.",
+        "Fill out this short brief to format your summary for WhatsApp and start a free, unhurried workflow discussion with zero obligation.",
       briefSubmit: "Send brief via WhatsApp",
       backToBio: "Back to Link Hub",
       aiLauncher: "Ask Strata AI",
@@ -288,7 +288,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       briefBadge: "项目需求 · 快速响应",
       briefTitle: "准备好构建您的专属商业系统了吗？",
       briefSub:
-        "填写简短需求，系统将自动整理并跳转 WhatsApp，免费预约 15 分钟流程诊断。",
+        "填写简短需求，系统将自动整理并跳转 WhatsApp，免费预约不限时业务流程沟通与诊断。",
       briefSubmit: "通过 WhatsApp 发送需求",
       backToBio: "返回简介导航",
       aiLauncher: "咨询 Strata AI",
@@ -356,7 +356,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       briefBadge: "お問い合わせ · 迅速対応",
       briefTitle: "ビジネスに最適なシステムを作りませんか？",
       briefSub:
-        "簡単なヒアリング内容を入力するとWhatsApp用に整形され、15分の無料業務診断をご予約いただけます。",
+        "簡単なヒアリング内容を入力するとWhatsApp用に整形され、時間制限なしの無料業務相談をご予約いただけます。",
       briefSubmit: "WhatsAppで相談を送る",
       backToBio: "リンク集へ戻る",
       aiLauncher: "Strata AIに質問",
@@ -424,7 +424,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       briefBadge: "프로젝트 문의 · 빠른 응답",
       briefTitle: "귀사에 맞는 시스템을 구축할 준비가 되셨나요?",
       briefSub:
-        "간단한 브리프를 작성하면 WhatsApp 메시지로 자동 정리되어 15분 무료 업무 진단을 바로 예약할 수 있습니다.",
+        "간단한 브리프를 작성하면 WhatsApp 메시지로 자동 정리되어 시간 부담 없는 무료 업무 상담을 바로 시작할 수 있습니다.",
       briefSubmit: "WhatsApp으로 브리프 보내기",
       backToBio: "링크 허브로 돌아가기",
       aiLauncher: "Strata AI에게 질문",
@@ -492,7 +492,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       briefBadge: "ملخص المشروع · رد سريع",
       briefTitle: "هل تريد نظاماً مماثلاً لعملك؟",
       briefSub:
-        "املأ النموذج المختصر لتنسيق رسالتك تلقائياً إلى واتساب وحجز جلسة تشخيص مجانية لمدة 15 دقيقة.",
+        "املأ النموذج المختصر لتنسيق رسالتك تلقائياً إلى واتساب لبدء جلسة نقاش وتشخيص مجانية ومرنة دون قيود زمنية.",
       briefSubmit: "إرسال الملخص عبر واتساب",
       backToBio: "العودة لصفحة الروابط",
       aiLauncher: "اسأل Strata AI",
@@ -561,7 +561,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       briefBadge: "Brief de proyecto · Respuesta rápida",
       briefTitle: "¿Listo para construir tu propio sistema?",
       briefSub:
-        "Completa este breve formulario para enviar un resumen estructurado por WhatsApp y agendar 15 minutos de diagnóstico gratis.",
+        "Completa este breve formulario para enviar un resumen estructurado por WhatsApp y conversar gratis sobre tu flujo de trabajo sin límite de tiempo.",
       briefSubmit: "Enviar brief por WhatsApp",
       backToBio: "Volver al Bio Hub",
       aiLauncher: "Preguntar a Strata AI",
@@ -630,7 +630,7 @@ export const DICTIONARY: Record<LocaleCode, UiCopy> = {
       briefBadge: "Ringkasan projek · Pantas",
       briefTitle: "Ingin sistem serupa untuk perniagaan anda?",
       briefSub:
-        "Isi ringkasan singkat ini agar mesej anda diformat kemas ke WhatsApp untuk sesi audit aliran kerja percuma selama 15 minit.",
+        "Isi ringkasan singkat ini agar mesej anda diformat kemas ke WhatsApp untuk sesi perbincangan & audit aliran kerja percuma tanpa had masa.",
       briefSubmit: "Hantar brief via WhatsApp",
       backToBio: "Kembali ke Pautan Bio",
       aiLauncher: "Tanya Strata AI",

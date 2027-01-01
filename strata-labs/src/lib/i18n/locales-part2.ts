@@ -220,7 +220,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       startStep1Btn: "从阶段 01 开始",
       steps: [
         {
-          title: "提交需求与 15 分钟诊断",
+          title: "提交需求与免费深度沟通",
           summary: "通过 WhatsApp 或简短通话，梳理您的运营痛点与利润流失环节。",
           duration: "15–30 分钟（免费）",
           clientPrep: "简单介绍当前销售流程、小票/菜单示例以及最耗时的日常工作。",
@@ -293,11 +293,11 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       },
     ],
     brief: {
-      riskBadgeStrong: "免费 15 分钟流程诊断与演示",
+      riskBadgeStrong: "免费不限时流程沟通与演示",
       riskBadgeRest: "无需提前付定金，方案完全契合后再决定合作。",
       checkmarks: [
         "创始人 24 小时内亲自回复沟通",
-        "免费 15 分钟流程与利润诊断会议",
+        "免费流程与利润深度沟通会议",
         "清晰功能蓝图与买断报价，零前期绑定",
       ],
       nameLabel: "您的姓名",
@@ -610,7 +610,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       startStep1Btn: "STEP 01から始める",
       steps: [
         {
-          title: "ヒアリング & 15分無料相談",
+          title: "ヒアリング & 無料個別相談",
           summary:
             "現在の業務課題や利益漏れポイントをWhatsAppまたは短時間の通話で共有いただきます。",
           duration: "15–30分（無料）",
@@ -691,12 +691,12 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       },
     ],
     brief: {
-      riskBadgeStrong: "15分間の業務診断・デモ体験が無料",
+      riskBadgeStrong: "時間制限なしの業務相談・デモ体験が無料",
       riskBadgeRest:
         "着手金不要です。提案内容にご納得いただいた場合のみ進行します。",
       checkmarks: [
         "代表より24時間以内に直接ご返信",
-        "15分間の業務フロー無料診断セッション",
+        "時間制限なしの業務フロー無料相談セッション",
         "明朗な設計案とお見積り（無理な営業なし）",
       ],
       nameLabel: "お名前",
@@ -1009,7 +1009,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       startStep1Btn: "01단계부터 시작하기",
       steps: [
         {
-          title: "브리프 접수 & 15분 무료 진단",
+          title: "브리프 접수 & 무료 오픈 상담",
           summary:
             "운영 병목이나 마진 누수 지점을 WhatsApp 또는 짧은 미팅으로 공유해 주세요.",
           duration: "15–30분 (무료)",
@@ -1090,12 +1090,12 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       },
     ],
     brief: {
-      riskBadgeStrong: "15분 무료 업무 진단 및 시뮬레이션",
+      riskBadgeStrong: "시간 제한 없는 무료 업무 상담 및 시뮬레이션",
       riskBadgeRest:
         "착수금 부담 없이, 청사진이 딱 맞을 때만 진행하시면 됩니다.",
       checkmarks: [
         "파운더가 24시간 이내 직접 회신",
-        "15분 무료 업무 흐름 및 마진 진단",
+        "시간 부담 없는 무료 업무 흐름 및 마진 상담",
         "부담 없는 투명 청사진 및 일시불 견적 제공",
       ],
       nameLabel: "성함",
@@ -1413,7 +1413,7 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       startStep1Btn: "ابدأ من المرحلة 01",
       steps: [
         {
-          title: "إرسال الملخص وجلسة 15 دقيقة",
+          title: "إرسال الملخص وجلسة نقاش مجانية",
           summary:
             "شارك التحديات التشغيلية أو تسرب الأرباح عبر واتساب أو مكالمة سريعة.",
           duration: "15–30 دقيقة (مجاناً)",
@@ -1494,12 +1494,12 @@ export const CONTENT_PART_2: Record<"zh" | "ja" | "ko" | "ar", FullContentCopy> 
       },
     ],
     brief: {
-      riskBadgeStrong: "15 دقيقة مجانية لتشخيص العمل والمحاكاة",
+      riskBadgeStrong: "جلسة نقاش وتشخيص مجانية دون حد زمني",
       riskBadgeRest:
         "قبل أي دفعة، ولا تستمر إلا إذا كان المخطط مناسباً تماماً لعملك.",
       checkmarks: [
         "رد مباشر من المؤسس خلال 24 ساعة",
-        "جلسة تشخيص مجانية لمدة 15 دقيقة",
+        "جلسة نقاش وتشخيص مجانية ومفتوحة",
         "مخطط واضح وعرض سعر نهائي دون أي التزام مسبق",
       ],
       nameLabel: "الاسم الكامل",

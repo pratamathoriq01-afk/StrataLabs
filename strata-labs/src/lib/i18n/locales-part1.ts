@@ -224,7 +224,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       startStep1Btn: "Mulai dari Tahap 01",
       steps: [
         {
-          title: "Kirim Brief & Diskusi 15 Menit",
+          title: "Kirim Brief & Diskusi Gratis",
           summary:
             "Ceritakan kendala operasional, kebocoran margin, atau alur kerja yang ingin dirapikan via WhatsApp atau pertemuan singkat (online / tatap muka area Malang).",
           duration: "15–30 Menit (Gratis)",
@@ -306,12 +306,12 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       },
     ],
     brief: {
-      riskBadgeStrong: "Gratis 15 menit bedah alur & simulasi",
+      riskBadgeStrong: "Gratis diskusi bedah alur & simulasi",
       riskBadgeRest:
         "sebelum komitmen DP. Anda hanya lanjut jika blueprint benar-benar cocok.",
       checkmarks: [
         "Respon langsung Founder maksimal 1×24 jam",
-        "Sesi bedah alur kerja gratis 15 menit (online / tatap muka Malang)",
+        "Sesi diskusi & bedah alur kerja gratis (online / tatap muka Malang)",
         "Blueprint fitur & estimasi beli putus jelas tanpa kewajiban lanjut",
       ],
       nameLabel: "Nama Lengkap",
@@ -630,7 +630,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       startStep1Btn: "Start at Stage 01",
       steps: [
         {
-          title: "Send Brief & 15-Min Discovery",
+          title: "Send Brief & Open Discovery",
           summary:
             "Share operational bottlenecks, margin leaks, or workflows to streamline via WhatsApp or a brief online/in-person session.",
           duration: "15–30 Mins (Free)",
@@ -711,12 +711,12 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       },
     ],
     brief: {
-      riskBadgeStrong: "Free 15-min workflow audit & simulation",
+      riskBadgeStrong: "Free open workflow discussion & simulation",
       riskBadgeRest:
         "before any deposit. You only proceed if the blueprint fits your business.",
       checkmarks: [
         "Direct founder reply within 24 hours",
-        "Free 15-min workflow audit (online or in-person East Java)",
+        "Free open workflow discussion (online or in-person East Java)",
         "Clear feature blueprint & fixed quote with zero obligation",
       ],
       nameLabel: "Full Name",
@@ -1035,7 +1035,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       startStep1Btn: "Mula dari Tahap 01",
       steps: [
         {
-          title: "Hantar Brief & Sesi 15 Minit",
+          title: "Hantar Brief & Sesi Perbincangan",
           summary:
             "Kongsikan kekangan operasi, kebocoran margin atau aliran kerja melalui WhatsApp atau panggilan singkat.",
           duration: "15–30 Minit (Percuma)",
@@ -1116,12 +1116,12 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       },
     ],
     brief: {
-      riskBadgeStrong: "Audit aliran & simulasi 15 minit percuma",
+      riskBadgeStrong: "Perbincangan aliran & simulasi percuma",
       riskBadgeRest:
         "sebelum sebarang deposit. Anda hanya teruskan jika pelannya benar-benar sesuai.",
       checkmarks: [
         "Maklum balas terus Pengasas dalam 24 jam",
-        "Sesi audit aliran kerja percuma 15 minit",
+        "Sesi perbincangan & audit aliran kerja percuma",
         "Pelan ciri & anggaran telus tanpa komitmen awal",
       ],
       nameLabel: "Nama Penuh",
@@ -1440,7 +1440,7 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       startStep1Btn: "Empezar en Fase 01",
       steps: [
         {
-          title: "Brief y Diagnóstico de 15 Min",
+          title: "Brief y Conversación Gratis",
           summary:
             "Comparte tus cuellos de botella, fugas de margen o flujos por WhatsApp o una breve videollamada.",
           duration: "15–30 Min (Gratis)",
@@ -1521,12 +1521,12 @@ export const CONTENT_PART_1: Record<"id" | "en" | "ms" | "es", FullContentCopy> 
       },
     ],
     brief: {
-      riskBadgeStrong: "15 min gratis de auditoría y simulación",
+      riskBadgeStrong: "Conversación y simulación gratuita sin límite",
       riskBadgeRest:
         "antes de cualquier anticipo. Solo avanzas si el plan encaja con tu negocio.",
       checkmarks: [
         "Respuesta directa del fundador en menos de 24 h",
-        "Auditoría gratuita de flujos de 15 minutos",
+        "Sesión abierta y gratuita de diagnóstico de flujos",
         "Blueprint y presupuesto fijo sin compromiso inicial",
       ],
       nameLabel: "Nombre Completo",
